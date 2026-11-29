@@ -699,6 +699,89 @@
     .hbar-label { grid-column: 1 / -1; }
     .dash-date { display: block; min-width: 0; }
   }
+
+  /* ---- Sổ tay đầu tư ---- */
+  .hb-wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 22px; align-items: start; margin-top: 12px; }
+  .hb-side { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
+  .hb-input { width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+  .hb-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .hb-my { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .hb-my-title { font-weight: 700; color: var(--accent); font-size: 14px; }
+  .hb-q { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--text-muted); }
+  .hb-q select { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); max-width: 100%; }
+  .hb-only { font-size: 12.5px; display: flex; gap: 6px; align-items: center; color: var(--text); }
+  .hb-reset, .hb-print { font: inherit; font-size: 13px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+  .hb-print { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .hb-toc { display: flex; flex-direction: column; gap: 1px; font-size: 13px; }
+  .hb-toc a { color: var(--text); text-decoration: none; padding: 5px 8px; border-radius: 6px; line-height: 1.35; display: block; }
+  .hb-toc a:hover { background: var(--surface-alt); }
+  .hb-toc-part { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--text-muted); margin: 10px 8px 3px; }
+  .hb-toc-n { display: inline-block; min-width: 34px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .hb-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: middle; }
+  .hb-dot.hb-yes { background: var(--accent); }
+  .hb-dot.hb-maybe { background: var(--accent-warm); }
+  .hb-main { min-width: 0; }
+  .hb-head h2 { margin: 0 0 6px; font-size: 22px; }
+  .hb-head p { margin: 0 0 10px; color: var(--text-muted); font-size: 14px; }
+  .hb-part { font-size: 17px; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent); }
+  .hb-sec { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; box-shadow: var(--shadow); scroll-margin-top: 12px; }
+  .hb-sec.hb-off { opacity: .55; }
+  .hb-sec h3 { margin: 0 0 10px; font-size: 16.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .hb-sec ul, .hb-sec ol { padding-left: 20px; line-height: 1.55; font-size: 14px; }
+  .hb-sec p { font-size: 14px; line-height: 1.55; }
+  .hb-num { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .hb-link { margin-left: auto; font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-muted); border-radius: 6px; padding: 1px 8px; cursor: pointer; }
+  .hb-tag { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .hb-tag.hb-yes { background: var(--accent-soft); color: var(--accent); }
+  .hb-tag.hb-maybe { background: var(--accent-warm-soft); color: var(--accent-warm); }
+  .hb-tag.hb-no { background: var(--surface-alt); color: var(--text-muted); }
+  .hb-muted { color: var(--text-muted); font-size: 12.5px; }
+  .hb-found { margin: 6px 0 10px; }
+  .hb-plan { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; padding: 12px 18px; margin: 12px 0 6px; }
+  .hb-plan h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--accent); }
+  .hb-plan ol { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 14px; }
+  .hb-plan a { color: var(--text); font-weight: 600; }
+  .hb-card { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 10px 0; background: var(--surface); }
+  .hb-card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; margin-bottom: 6px; }
+  .hb-code { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 2px 7px; }
+  .hb-mode { font-size: 11.5px; color: var(--accent-warm); background: var(--accent-warm-soft); border-radius: 999px; padding: 2px 9px; }
+  .hb-card h4 { margin: 12px 0 4px; font-size: 13.5px; }
+  .hb-facts { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 12px; margin: 8px 0; font-size: 13.5px; }
+  .hb-facts dt { color: var(--text-muted); }
+  .hb-facts dd { margin: 0; }
+  .hb-list li { margin-bottom: 3px; }
+  .hb-steps { list-style: none; padding-left: 0 !important; margin: 4px 0; }
+  .hb-steps li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px; }
+  .hb-step-d { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .hb-form { font: inherit; font-size: 12px; font-weight: 600; border: 1px solid var(--accent); color: var(--accent); background: var(--surface); border-radius: 6px; padding: 1px 7px; cursor: pointer; margin: 1px 2px 1px 0; }
+  .hb-go { margin-top: 8px; font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .hb-flow { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .hb-flow-btn { width: 100%; text-align: left; font: inherit; display: grid; grid-template-columns: 28px 1fr; gap: 2px 8px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); color: var(--text); cursor: pointer; }
+  .hb-flow-btn:hover { border-color: var(--accent); }
+  .hb-flow-n { grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .hb-flow-t { font-weight: 600; font-size: 13.5px; }
+  .hb-flow-d { font-size: 12px; color: var(--text-muted); }
+  .hb-law { border-bottom: 1px solid var(--border); padding: 6px 0; }
+  .hb-law summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .hb-count { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+  .hb-law ul { margin: 6px 0; }
+  .hb-form-table td, .hb-form-table th { font-size: 13px; vertical-align: top; }
+  .hb-flash td { background: var(--accent-warm-soft) !important; transition: background .3s; }
+  .hb-main mark { background: var(--accent-warm-soft); color: inherit; border-radius: 3px; padding: 0 1px; }
+  @media (max-width: 900px) {
+    .hb-wrap { grid-template-columns: 1fr; }
+    .hb-side { position: static; max-height: none; }
+    .hb-toc { max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 4px; }
+    .hb-facts { grid-template-columns: 1fr; }
+    .hb-steps li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media print {
+    .top, .tabs, footer, .hb-side, .hb-link, .hb-go, .hb-form-table + *, #hbFormSearch { display: none !important; }
+    .hb-wrap { display: block; }
+    .hb-sec, .hb-card { box-shadow: none; break-inside: avoid-page; }
+    .hb-sec.hb-off { display: none; }
+    body { background: #fff; }
+  }
   .timeline-step-link { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; background: none; border: 0; padding: 0; font: inherit; text-align: left; }
   @media (max-width: 600px) {
     .timeline-table th:nth-child(3), .timeline-table td:nth-child(3) { display: none; }
@@ -1039,6 +1122,7 @@
 
   <nav class="tabs" id="tabs">
     <button class="tab" data-view="overview" data-active="true">Tổng quan</button>
+    <button class="tab" data-view="handbook" data-active="false">Sổ tay đầu tư</button>
     <button class="tab" data-view="lookup" data-active="false">Tra cứu văn bản</button>
     <button class="tab" data-view="process" data-active="false">Quy trình thực hiện dự án</button>
     <button class="tab" data-view="incentive" data-active="false">Ưu đãi theo địa bàn (Đồng Tháp)</button>
@@ -1046,6 +1130,7 @@
   </nav>
 
   <div id="dashView"></div>
+  <div id="handbookView" style="display:none"></div>
 
   <div id="lookupView" style="display:none">
     <div class="controls">
@@ -1622,6 +1707,23 @@ const DATA = [
     `
   },
   {
+    id: "tt-55-2026",
+    files: [{ ref: "Thông tư 55/2026/TT-BTC kèm Phụ lục mẫu văn bản (file Word)", url: "docs/tt-55-2026-tt-btc.doc", detail: "Tải toàn văn Thông tư và các mẫu văn bản (.doc)." }],
+    cat: "nd",
+    parentLaw: "nghi-dinh-96",
+    code: "Thông tư 55/2026/TT-BTC",
+    title: "Mẫu văn bản, báo cáo về hoạt động đầu tư tại Việt Nam và xúc tiến đầu tư",
+    date: "Ban hành 15/5/2026, hiệu lực từ ngày ký — thay Thông tư 03/2021/TT-BKHĐT và Thông tư 25/2023/TT-BKHĐT",
+    summary: "Phụ lục I: 29 mẫu văn bản cho nhà đầu tư (đề nghị thực hiện dự án I.1.1, đề xuất dự án I.1.3, đề nghị chấp thuận nhà đầu tư I.1.4, đề nghị cấp IRC I.1.5, điều chỉnh dự án I.1.8…), mẫu quyết định, Giấy chứng nhận và báo cáo định kỳ; Phụ lục II: mẫu về xúc tiến đầu tư. Bảng tra từng mẫu theo điều, khoản NĐ 96/2026 có trong Sổ tay đầu tư (mục 2.7).",
+    body: `
+      <div class="note">Bảng tra mẫu có thể lọc theo từ khóa trong tab <b>Sổ tay đầu tư</b> → mục 2.7.</div>
+    `,
+    legal: [
+      { ref: "Điều 3, Thông tư 55/2026/TT-BTC", url: "docs/tt-55-2026-tt-btc.doc", detail: "Phạm vi các phụ lục mẫu.", quote: "1. Mẫu văn bản, báo cáo liên quan đến hoạt động đầu tư tại Việt Nam quy định tại Phụ lục I. 2. Mẫu văn bản, báo cáo liên quan đến hoạt động xúc tiến đầu tư quy định tại Phụ lục II." },
+      { ref: "Khoản 1 Điều 5, Thông tư 55/2026/TT-BTC", url: "docs/tt-55-2026-tt-btc.doc", detail: "Hiệu lực và văn bản bị thay thế.", quote: "1. Thông tư này có hiệu lực thi hành kể từ ngày ký và thay thế Thông tư số 03/2021/TT-BKHĐT ngày 09 tháng 4 năm 2021 của Bộ trưởng Bộ Kế hoạch và Đầu tư quy định mẫu văn bản, báo cáo liên quan đến hoạt động đầu tư tại Việt Nam, đầu tư từ Việt Nam ra nước ngoài và xúc tiến đầu tư, Thông tư số 25/2023/TT-BKHĐT ngày 31 tháng 12 năm 2023 ..." }
+    ]
+  },
+  {
     id: "nq-56-2026-dt",
     cat: "lienquan",
     parentLaw: "nd-103-2024",
@@ -2053,7 +2155,7 @@ const DATA = [
     summary: "Quy hoạch, thành lập, mở rộng KCN, KKT; đầu tư kinh doanh hạ tầng KCN; chính sách ưu đãi KCN hỗ trợ, KCN chuyên ngành, KCN sinh thái — căn cứ khi xúc tiến dự án vào KCN.",
     body: `
       <p>Dự án trong KCN, KKT: Ban quản lý các KCN/KKT là cơ quan đăng ký đầu tư (Điều 27 Luật Đầu tư 2025).</p>
-      <p><b>Nhiệm vụ của Ban Quản lý KCN đối với dự án trong KCN (khoản 2 Điều 68):</b> cơ quan đăng ký đầu tư; thẩm định dự án, thiết kế xây dựng và kiểm tra công trình (vai trò cơ quan chuyên môn về xây dựng); cấp giấy phép lao động cho người nước ngoài; tiếp nhận khung giá, phí sử dụng hạ tầng; giám sát dự án — xem tab "Quy trình thực hiện dự án", chế độ <b>Trong KCN</b>. File PDF toàn văn đã lưu kèm trang web.</p>
+      <p><b>Nhiệm vụ của Ban Quản lý Khu kinh tế đối với dự án trong KCN (khoản 2 Điều 68):</b> cơ quan đăng ký đầu tư; thẩm định dự án, thiết kế xây dựng và kiểm tra công trình (vai trò cơ quan chuyên môn về xây dựng); cấp giấy phép lao động cho người nước ngoài; tiếp nhận khung giá, phí sử dụng hạ tầng; giám sát dự án — xem tab "Quy trình thực hiện dự án", chế độ <b>Trong KCN</b>. File PDF toàn văn đã lưu kèm trang web.</p>
       <div class="note">Bộ Tài chính đang dự thảo nghị định thay thế Nghị định 35/2022/NĐ-CP — theo dõi khi ban hành.</div>
     `
   },
@@ -2210,7 +2312,7 @@ const resultCount = document.getElementById('resultCount');
 const emptyState = document.getElementById('emptyState');
 
 const LAW_FIELDS = [
-  { id: "dau-tu", label: "Luật Đầu tư", ids: ["luat-2025", "luat-24-2026", "nghi-dinh-96", "quy-ho-tro-dau-tu", "tham-quyen", "irc-erc", "nganh-uu-dai", "uu-dai-dac-biet", "dieu-kien-kinh-doanh", "quy-trinh-xuc-tien", "so-tay-dau-tu"] },
+  { id: "dau-tu", label: "Luật Đầu tư", ids: ["luat-2025", "luat-24-2026", "nghi-dinh-96", "tt-55-2026", "quy-ho-tro-dau-tu", "tham-quyen", "irc-erc", "nganh-uu-dai", "uu-dai-dac-biet", "dieu-kien-kinh-doanh", "quy-trinh-xuc-tien", "so-tay-dau-tu"] },
   { id: "dau-thau", label: "Luật Đấu thầu", ids: ["luat-dau-thau", "nd-214-2025", "nd-349-2026", "tt-dau-thau-mau", "nd-274-2026", "nq-40-46-2026-dt"] },
   { id: "dat-dai", label: "Luật Đất đai", ids: ["luat-dat-dai", "nq-254-2025", "nd-102-2024", "nd-103-2024", "nq-56-2026-dt", "nd-151-2025", "dt-qd-72-2026", "nq-66-3-2025"] },
   { id: "dau-gia", label: "Luật Đấu giá tài sản", ids: ["luat-dau-gia", "nd-172-2024"] },
@@ -2244,7 +2346,7 @@ const STATUS = {
   "nd-274-2026": "hieuluc", "nq-40-46-2026-dt": "hieuluc", "luat-kd-bds": "suadoi", "nd-96-2024-bds": "suadoi", "luat-nha-o": "suadoi",
   "nd-95-100-2024": "suadoi", "nq-201-2025": "hieuluc", "dt-nha-o-xa-hoi": "hieuluc", "luat-dau-gia": "suadoi", "nd-172-2024": "hieuluc",
   "nd-35-2022": "hieuluc", "nd-32-2024-ccn": "suadoi", "luat-pccc": "suadoi", "luat-ppp": "suadoi", "nd-377-2026": "hieuluc", "qd-1410-2026-dt": "hieuluc",
-  "nq-254-2025": "hieuluc", "nd-151-2025": "suadoi", "dt-qd-72-2026": "hieuluc", "nq-66-3-2025": "het", "so-tay-dau-tu": "thamkhao"
+  "nq-254-2025": "hieuluc", "nd-151-2025": "suadoi", "dt-qd-72-2026": "hieuluc", "nq-66-3-2025": "het", "so-tay-dau-tu": "thamkhao", "tt-55-2026": "hieuluc"
 };
 const STATUS_LABEL = { hieuluc: "Còn hiệu lực", suadoi: "Đã sửa đổi", sap: "Sắp có hiệu lực", het: "Hết hiệu lực", thamkhao: "Tài liệu tổng hợp" };
 const STATUS_NOTE = { "luat-24-2026": "Sắp có hiệu lực 01/3/2027", "luat-dat-dai": "Áp dụng đến 30/6/2027 — luật sửa đổi đã thông qua", "nq-66-3-2025": "Hết áp dụng (QH sử dụng đất quốc gia đã điều chỉnh)" };
@@ -2422,7 +2524,7 @@ const PROCESS_DATA = [
       summary: "Ghi nhận nhu cầu của nhà đầu tư; kiểm tra ngành nghề có điều kiện/hạn chế với nhà đầu tư nước ngoài; xác định địa bàn, ngành nghề ưu đãi để tư vấn đúng chính sách.",
       when: "Mọi dự án",
       days: "Tư vấn",
-      authority: "Sở Tài chính tỉnh Đồng Tháp — đầu mối xúc tiến, hướng dẫn thủ tục đầu tư; Ban Quản lý các khu công nghiệp nếu dự án trong KCN",
+      authority: "Sở Tài chính tỉnh Đồng Tháp — đầu mối xúc tiến, hướng dẫn thủ tục đầu tư; Ban Quản lý Khu kinh tế tỉnh nếu dự án trong KCN",
       duration: "Tư vấn trực tiếp — không phải thủ tục hành chính",
       tasks: [
         "Ghi nhận ngành nghề, quy mô vốn, địa điểm dự kiến của nhà đầu tư.",
@@ -2446,7 +2548,7 @@ const PROCESS_DATA = [
     cat: "luat",
     summary: "Xác định dự án có phải chấp thuận chủ trương không, sau đó làm các thủ tục tương ứng: chấp thuận chủ trương, thành lập doanh nghiệp (ERC), giấy chứng nhận đăng ký đầu tư (IRC).",
     days: "3–38 ngày",
-    authority: "Sở Tài chính / Ban Quản lý các khu công nghiệp tỉnh Đồng Tháp",
+    authority: "Sở Tài chính / Ban Quản lý Khu kinh tế tỉnh Đồng Tháp",
     subs: [
       {
       title: "Xác định lộ trình & thẩm quyền chấp thuận chủ trương",
@@ -2454,7 +2556,7 @@ const PROCESS_DATA = [
       summary: "Xác định dự án thuộc thẩm quyền Quốc hội, Thủ tướng Chính phủ hay Chủ tịch UBND cấp tỉnh để trình đúng cấp, tránh chậm hồ sơ do trình sai thẩm quyền.",
       when: "Mọi dự án — làm đầu tiên để chọn lộ trình",
       days: "Xác định ngay",
-      authority: "Sở Tài chính / Ban Quản lý các khu công nghiệp tỉnh Đồng Tháp",
+      authority: "Sở Tài chính / Ban Quản lý Khu kinh tế tỉnh Đồng Tháp",
       duration: "Xác định ngay khi có thông tin quy mô, địa điểm, nguồn đất",
       tasks: [
         "Kiểm tra dự án có thuộc diện phải chấp thuận chủ trương đầu tư hay không.",
@@ -2471,9 +2573,9 @@ const PROCESS_DATA = [
       cat: "nd",
       summary: "Với dự án thuộc diện phải chấp thuận chủ trương, chuẩn bị hồ sơ và theo dõi thời hạn thẩm định liên ngành. Dự án không thuộc diện này bỏ qua bước con 2.2.",
       when: "Dự án thuộc Điều 24 Luật Đầu tư (giao/cho thuê đất không đấu giá, chuyển mục đích sử dụng đất, quy mô lớn…)",
-      days: "26–38 ngày",
-      authority: "Sở Tài chính (dự án ngoài KCN) / Ban Quản lý các khu công nghiệp (trong KCN) — trình UBND tỉnh",
-      duration: "26 ngày (thẩm quyền UBND cấp tỉnh) · 38 ngày (thẩm quyền Thủ tướng Chính phủ)",
+      days: "17–38 ngày",
+      authority: "Sở Tài chính (dự án ngoài KCN) / Ban Quản lý Khu kinh tế tỉnh (trong KCN) — trình UBND tỉnh",
+      duration: "17 ngày (thẩm quyền Chủ tịch UBND tỉnh: 14 ngày thẩm định kể từ ngày nhận hồ sơ hợp lệ — đã gồm 02 ngày gửi lấy ý kiến và 07 ngày các sở góp ý — và 03 ngày quyết định, khoản 7, 8 Điều 35 NĐ 96/2026) · 38 ngày (thẩm quyền Thủ tướng Chính phủ)",
       tasks: [
         "Soạn văn bản đề nghị thực hiện dự án (kèm cam kết chịu chi phí, rủi ro nếu không được chấp thuận).",
         "Chuẩn bị tài liệu pháp lý và năng lực tài chính của nhà đầu tư.",
@@ -2509,7 +2611,7 @@ const PROCESS_DATA = [
       summary: "Bắt buộc với dự án của nhà đầu tư nước ngoài và tổ chức kinh tế có vốn nước ngoài chi phối. Nhà đầu tư trong nước không bắt buộc — nếu có nhu cầu vẫn được cấp, và có thể làm song song với thủ tục môi trường, xây dựng.",
       when: "Bắt buộc: nhà đầu tư nước ngoài, tổ chức kinh tế có vốn nước ngoài chi phối · Tùy chọn: nhà đầu tư trong nước",
       days: "5–10 ngày",
-      authority: "Sở Tài chính (dự án ngoài KCN) / Ban Quản lý các khu công nghiệp (dự án trong KCN)",
+      authority: "Sở Tài chính (dự án ngoài KCN) / Ban Quản lý Khu kinh tế tỉnh (dự án trong KCN)",
       duration: "05 ngày làm việc (sau khi có quyết định chấp thuận chủ trương) · 10 ngày làm việc (dự án không thuộc diện chấp thuận chủ trương)",
       tasks: [
         "Nộp đề xuất dự án đầu tư: mục tiêu, quy mô, vốn đầu tư và phương án huy động vốn, địa điểm, tiến độ, hiện trạng sử dụng đất/rừng/biển (nếu có).",
@@ -2815,7 +2917,7 @@ const PROCESS_DATA = [
     cat: "luat",
     summary: "Theo dõi tiến độ, điều chỉnh dự án, chuyển nhượng, ngừng hoặc chấm dứt hoạt động theo Luật Đầu tư.",
     days: "Suốt dự án",
-    authority: "Sở Tài chính / Ban Quản lý các khu công nghiệp",
+    authority: "Sở Tài chính / Ban Quản lý Khu kinh tế tỉnh",
     subs: [
       {
       title: "Giám sát, điều chỉnh & báo cáo trong quá trình thực hiện",
@@ -2823,7 +2925,7 @@ const PROCESS_DATA = [
       summary: "Theo dõi tiến độ triển khai so với cam kết tại IRC/chủ trương đầu tư; thực hiện điều chỉnh khi dự án thay đổi thuộc các trường hợp bắt buộc theo luật.",
       when: "Mọi dự án",
       days: "Suốt dự án",
-      authority: "Sở Tài chính / Ban Quản lý các khu công nghiệp tỉnh Đồng Tháp",
+      authority: "Sở Tài chính / Ban Quản lý Khu kinh tế tỉnh Đồng Tháp",
       duration: null,
       tasks: [
         "Theo dõi tiến độ giải ngân, xây dựng so với cam kết trong hồ sơ dự án.",
@@ -2851,7 +2953,7 @@ const Q68 = {
   h: "h) Kiểm tra, giám sát, đánh giá việc thực hiện mục tiêu đầu tư quy định tại Quyết định chấp thuận chủ trương đầu tư, Giấy chứng nhận đăng ký đầu tư, tiến độ góp vốn và triển khai dự án đầu tư; việc thực hiện các điều khoản cam kết đối với các dự án được hưởng ưu đãi đầu tư và việc chấp hành quy định của pháp luật về xây dựng, lao động, ... phòng chống cháy nổ, an ninh, trật tự, bảo vệ môi trường đối với các dự án tại khu công nghiệp, khu kinh tế;"
 };
 const L68 = (pt, detail) => ({ ref: `Điểm ${pt === 'd' ? 'đ' : pt} khoản 2 Điều 68, Nghị định 35/2022/NĐ-CP`, url: ND35_URL, detail, quote: Q68[pt] });
-const BQL = "Ban Quản lý các khu công nghiệp tỉnh Đồng Tháp";
+const BQL = "Ban Quản lý Khu kinh tế tỉnh Đồng Tháp";
 
 const PROCESS_KCN = {
   groups: {
@@ -2859,24 +2961,24 @@ const PROCESS_KCN = {
     2: { days: "3–15 ngày", authority: BQL + " · Sở Tài chính (ERC)" },
     3: { days: "Theo hợp đồng", authority: "Doanh nghiệp hạ tầng KCN", summary: "Trong KCN, nhà đầu tư thuê lại đất đã có hạ tầng của doanh nghiệp đầu tư hạ tầng KCN — không làm thủ tục giao đất, cho thuê đất với Nhà nước." },
     4: { authority: "Sở Nông nghiệp và Môi trường / UBND theo phân cấp · " + BQL + " (giám sát môi trường trong KCN)" },
-    5: { days: "18–34 ngày", authority: BQL + " (vai trò cơ quan chuyên môn xây dựng) · Công an tỉnh (PCCC)", summary: "KCN đã có quy hoạch chi tiết và hạ tầng nên thường bỏ qua quy hoạch tổng mặt bằng, đấu nối; Ban Quản lý KCN thẩm định dự án, thiết kế và kiểm tra nghiệm thu thay Sở Xây dựng." },
+    5: { days: "18–34 ngày", authority: BQL + " (vai trò cơ quan chuyên môn xây dựng) · Công an tỉnh (PCCC)", summary: "KCN đã có quy hoạch chi tiết và hạ tầng nên thường bỏ qua quy hoạch tổng mặt bằng, đấu nối; Ban Quản lý Khu kinh tế thẩm định dự án, thiết kế và kiểm tra nghiệm thu thay Sở Xây dựng." },
     6: { authority: "Bộ, ngành chuyên môn · Thuế tỉnh · " + BQL + " (giấy phép lao động)" },
     7: { authority: BQL }
   },
   subs: {
-    "1.1": { authority: BQL + " (đầu mối cho dự án trong KCN); Sở Tài chính phối hợp xúc tiến", tasksAdd: ["Giới thiệu KCN còn quỹ đất, giá thuê lại đất và phí sử dụng hạ tầng — khung giá do doanh nghiệp hạ tầng đăng ký với Ban Quản lý KCN."], legalAdd: [L68('g', "Ban Quản lý KCN tiếp nhận đăng ký khung giá, phí sử dụng hạ tầng KCN.")] },
+    "1.1": { authority: BQL + " (đầu mối cho dự án trong KCN); Sở Tài chính phối hợp xúc tiến", tasksAdd: ["Giới thiệu KCN còn quỹ đất, giá thuê lại đất và phí sử dụng hạ tầng — khung giá do doanh nghiệp hạ tầng đăng ký với Ban Quản lý Khu kinh tế."], legalAdd: [L68('g', "Ban Quản lý Khu kinh tế tiếp nhận đăng ký khung giá, phí sử dụng hạ tầng KCN.")] },
     "2.1": { authority: BQL, tasksAdd: ["Dự án sản xuất thuê lại đất trong KCN thường KHÔNG thuộc diện chấp thuận chủ trương (không đề nghị Nhà nước giao, cho thuê đất) — chuyển thẳng 2.3, 2.4."] },
     "2.2": { authority: BQL + " chấp thuận chủ trương (dự án thuộc thẩm quyền UBND tỉnh, phù hợp quy hoạch)", when: "Ít gặp trong KCN — chỉ khi dự án thuộc Điều 24 Luật Đầu tư", legalAdd: [{ ref: "Khoản 4 Điều 25, Luật 143/2025/QH15", url: "docs/luat-dau-tu-2025-so-143-2025-qh15.pdf", detail: "Dự án thuộc thẩm quyền UBND tỉnh thực hiện trong KCN, phù hợp quy hoạch: Ban Quản lý chấp thuận chủ trương.", quote: "4. Đối với dự án đầu tư quy định tại khoản 3 Điều này thực hiện tại khu công nghiệp, khu chế xuất, khu công nghệ cao, khu công nghệ số tập trung, khu kinh tế phù hợp với quy hoạch đã được cấp có thẩm quyền phê duyệt thì Ban quản lý khu công nghiệp, khu chế xuất, khu công nghệ cao, khu kinh tế chấp thuận chủ trương đầu tư." }] },
-    "2.3": { tasksAdd: ["ERC vẫn làm tại Sở Tài chính (cơ quan đăng ký kinh doanh) — Ban Quản lý KCN không cấp ERC."] },
-    "2.4": { authority: BQL, legalAdd: [L68('b', "Ban Quản lý KCN là cơ quan đăng ký đầu tư đối với dự án trong KCN.")] },
+    "2.3": { tasksAdd: ["ERC vẫn làm tại Sở Tài chính (cơ quan đăng ký kinh doanh) — Ban Quản lý Khu kinh tế không cấp ERC."] },
+    "2.4": { authority: BQL, legalAdd: [L68('b', "Ban Quản lý Khu kinh tế là cơ quan đăng ký đầu tư đối với dự án trong KCN.")] },
     "3.1": { skip: "Không áp dụng trong KCN — đất KCN đã được Nhà nước giao, cho thuê cho doanh nghiệp hạ tầng; nhà đầu tư thứ cấp thuê lại đất (xem 3.3)." },
     "3.2": { skip: "Không áp dụng trong KCN — nhà đầu tư không tự thỏa thuận với người dân mà thuê lại đất của doanh nghiệp hạ tầng (xem 3.3)." },
-    "4.1": { tasksAdd: ["Trong KCN: nước thải phải đấu nối vào hệ thống xử lý nước thải tập trung của KCN theo quy định của KCN; hỏi Ban Quản lý KCN về nơi nộp hồ sơ môi trường theo phân cấp, ủy quyền hiện hành của tỉnh."], legalAdd: [L68('e', "Ban Quản lý KCN thực hiện trách nhiệm bảo vệ môi trường trong KCN theo pháp luật về bảo vệ môi trường.")] },
+    "4.1": { tasksAdd: ["Trong KCN: nước thải phải đấu nối vào hệ thống xử lý nước thải tập trung của KCN theo quy định của KCN; hỏi Ban Quản lý Khu kinh tế về nơi nộp hồ sơ môi trường theo phân cấp, ủy quyền hiện hành của tỉnh."], legalAdd: [L68('e', "Ban Quản lý Khu kinh tế thực hiện trách nhiệm bảo vệ môi trường trong KCN theo pháp luật về bảo vệ môi trường.")] },
     "5.1": { skip: "Thường không phải làm trong KCN — KCN đã có quy hoạch chi tiết và hạ tầng kỹ thuật; đấu nối điện, nước, giao thông nội khu theo hướng dẫn của doanh nghiệp hạ tầng." },
-    "5.2": { authority: BQL + " (thẩm định dự án, thiết kế xây dựng trong KCN)", legalAdd: [L68('c', "Ban Quản lý KCN thẩm định dự án, thiết kế, dự toán và thực hiện nhiệm vụ của cơ quan chuyên môn về xây dựng đối với công trình trong KCN.")] },
-    "5.4": { authority: BQL + " (kiểm tra công tác nghiệm thu) · Công an tỉnh (nghiệm thu PCCC)", legalAdd: [L68('c', "Ban Quản lý KCN kiểm tra các công trình xây dựng trong KCN.")] },
-    "6.3": { authority: BQL, legalAdd: [L68('d', "Ban Quản lý KCN cấp giấy phép lao động cho người nước ngoài làm việc trong KCN.")] },
-    "7.1": { authority: BQL, legalAdd: [L68('h', "Ban Quản lý KCN kiểm tra, giám sát dự án trong KCN.")] }
+    "5.2": { authority: BQL + " (thẩm định dự án, thiết kế xây dựng trong KCN)", legalAdd: [L68('c', "Ban Quản lý Khu kinh tế thẩm định dự án, thiết kế, dự toán và thực hiện nhiệm vụ của cơ quan chuyên môn về xây dựng đối với công trình trong KCN.")] },
+    "5.4": { authority: BQL + " (kiểm tra công tác nghiệm thu) · Công an tỉnh (nghiệm thu PCCC)", legalAdd: [L68('c', "Ban Quản lý Khu kinh tế kiểm tra các công trình xây dựng trong KCN.")] },
+    "6.3": { authority: BQL, legalAdd: [L68('d', "Ban Quản lý Khu kinh tế cấp giấy phép lao động cho người nước ngoài làm việc trong KCN.")] },
+    "7.1": { authority: BQL, legalAdd: [L68('h', "Ban Quản lý Khu kinh tế kiểm tra, giám sát dự án trong KCN.")] }
   }
 };
 
@@ -2887,14 +2989,14 @@ PROCESS_DATA[2].subs.push({
   summary: "Nhà đầu tư ký hợp đồng thuê lại đất (hoặc nhà xưởng xây sẵn) với doanh nghiệp đầu tư kinh doanh hạ tầng KCN. Không làm thủ tục giao đất, cho thuê đất, chuyển mục đích với Nhà nước.",
   when: "Mọi dự án sản xuất, kinh doanh đặt trong KCN",
   days: "Theo hợp đồng",
-  authority: "Doanh nghiệp hạ tầng KCN (giá thuê, phí hạ tầng theo khung đã đăng ký với Ban Quản lý KCN)",
+  authority: "Doanh nghiệp hạ tầng KCN (giá thuê, phí hạ tầng theo khung đã đăng ký với Ban Quản lý Khu kinh tế)",
   duration: "Theo thỏa thuận giữa hai bên",
   tasks: [
     "Khảo sát vị trí, diện tích, giá thuê lại đất và phí sử dụng hạ tầng; thỏa thuận nguyên tắc với doanh nghiệp hạ tầng (thường dùng trong hồ sơ xin IRC).",
     "Ký hợp đồng thuê lại đất có hạ tầng hoặc thuê nhà xưởng xây sẵn.",
     "Đất thuê lại không hưởng miễn, giảm tiền thuê đất của Nhà nước — giá theo hợp đồng; ưu đãi địa bàn KCN chủ yếu là ưu đãi thuế."
   ],
-  legal: [L68('g', "Ban Quản lý KCN tiếp nhận đăng ký khung giá và phí sử dụng hạ tầng của doanh nghiệp hạ tầng KCN.")]
+  legal: [L68('g', "Ban Quản lý Khu kinh tế tiếp nhận đăng ký khung giá và phí sử dụng hạ tầng của doanh nghiệp hạ tầng KCN.")]
 });
 
 const Q35 = {
@@ -2914,7 +3016,7 @@ const PROCESS_HT = {
     3: { days: "Theo tiến độ GPMB", authority: "Sở Nông nghiệp và Môi trường → UBND tỉnh; UBND cấp xã (bồi thường)", summary: "Nhà nước thu hồi đất, bồi thường, giải phóng mặt bằng rồi giao đất, cho thuê đất cho chủ đầu tư hạ tầng; chuyển mục đích sử dụng đất (kể cả đất lúa)." },
     4: { days: "Theo thẩm định ĐTM", authority: "Sở Nông nghiệp và Môi trường / Bộ Nông nghiệp và Môi trường (tùy quy mô)", summary: "Hạ tầng KCN thường thuộc diện lập báo cáo ĐTM; phải đầu tư hệ thống thu gom, xử lý nước thải tập trung và xin giấy phép môi trường trước khi vận hành." },
     5: { days: "34–49 ngày", authority: "UBND tỉnh (quy hoạch xây dựng KCN) · Sở Xây dựng / " + BQL + " (thẩm định) · Công an tỉnh (PCCC)", summary: "Quy hoạch phân khu (chi tiết nếu cần) xây dựng KCN được duyệt là cơ sở lập dự án; thẩm định báo cáo nghiên cứu khả thi hạ tầng, PCCC hạ tầng, thi công và nghiệm thu." },
-    6: { authority: BQL + " (khung giá thuê, phí hạ tầng) · Thuế tỉnh", summary: "Đăng ký khung giá cho thuê lại đất, phí sử dụng hạ tầng với Ban Quản lý KCN; bắt đầu cho thuê lại đất cho nhà đầu tư thứ cấp." },
+    6: { authority: BQL + " (khung giá thuê, phí hạ tầng) · Thuế tỉnh", summary: "Đăng ký khung giá cho thuê lại đất, phí sử dụng hạ tầng với Ban Quản lý Khu kinh tế; bắt đầu cho thuê lại đất cho nhà đầu tư thứ cấp." },
     7: { authority: BQL, summary: "Theo dõi tiến độ, tỷ lệ lấp đầy; giai đoạn sau (nếu phân kỳ) chỉ được chấp thuận khi giai đoạn trước lấp đầy tối thiểu 60% hoặc hoàn thành hạ tầng." }
   },
   subs: {
@@ -2922,14 +3024,14 @@ const PROCESS_HT = {
     "2.1": { authority: "Sở Tài chính", when: "Luôn thuộc diện chấp thuận chủ trương", tasksAdd: ["Dự án hạ tầng KCN thuộc khoản 14 Điều 24 → thẩm quyền Chủ tịch UBND tỉnh (khoản 3 Điều 25)."], legalAdd: [L24K14] },
     "2.2": { authority: "Sở Tài chính thẩm định → Chủ tịch UBND tỉnh chấp thuận chủ trương", when: "Bắt buộc với dự án hạ tầng KCN", tasksAdd: ["Hồ sơ phải giải trình đáp ứng điều kiện Điều 9 và điều kiện nhà đầu tư tại khoản 1 Điều 10 NĐ 35/2022 (kinh doanh bất động sản, được giao đất/cho thuê đất).", "Chọn nhà đầu tư: chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư, hoặc đấu thầu lựa chọn nhà đầu tư theo tiêu chuẩn tại khoản 2 Điều 10.", "Phân kỳ đầu tư: mỗi giai đoạn làm thủ tục chủ trương, IRC riêng."], legalAdd: [L24K14, L35("Khoản 2 Điều 8", "d8k2", "Trình tự đầu tư hạ tầng KCN — hồ sơ chủ trương phải giải trình điều kiện Điều 9, Điều 10."), L35("Điều 10", "d10", "Điều kiện đối với nhà đầu tư hạ tầng KCN; tiêu chuẩn khi đấu thầu.")] },
     "2.3": { when: "Khi thành lập doanh nghiệp mới làm chủ đầu tư hạ tầng" },
-    "2.4": { authority: BQL + " (nếu nhà đầu tư nước ngoài, hoặc trong nước có nhu cầu)", legalAdd: [L68('b', "Ban Quản lý KCN là cơ quan đăng ký đầu tư đối với dự án trong KCN.")] },
+    "2.4": { authority: BQL + " (nếu nhà đầu tư nước ngoài, hoặc trong nước có nhu cầu)", legalAdd: [L68('b', "Ban Quản lý Khu kinh tế là cơ quan đăng ký đầu tư đối với dự án trong KCN.")] },
     "3.1": { authority: "Sở Nông nghiệp và Môi trường → UBND tỉnh (thu hồi, giao đất, cho thuê đất); UBND cấp xã (bồi thường, hỗ trợ, tái định cư)", when: "Hạ tầng KCN — Nhà nước thu hồi đất rồi giao, cho thuê cho chủ đầu tư", tasksAdd: ["Lập, phê duyệt phương án bồi thường, hỗ trợ, tái định cư; nhà đầu tư ứng vốn GPMB theo thỏa thuận.", "Chuyển mục đích sử dụng đất trồng lúa (nếu có) theo quy định; nộp tiền thuê đất theo quyết định cho thuê."] },
     "3.2": { skip: "Thường không áp dụng — đất xây dựng hạ tầng KCN thuộc trường hợp Nhà nước thu hồi đất (xem 3.1)." },
     "4.1": { tasksAdd: ["Hạ tầng KCN thường thuộc nhóm dự án phải lập ĐTM — tra Phụ lục III, IV NĐ 08/2022/NĐ-CP theo quy mô diện tích.", "Phải đầu tư hệ thống thu gom, xử lý nước thải tập trung của KCN; xin giấy phép môi trường trước khi vận hành."] },
     "5.1": { authority: "UBND tỉnh lập, phê duyệt quy hoạch chung/phân khu xây dựng KCN (lấy ý kiến bộ, ngành nếu KCN từ 200 ha)", when: "Bắt buộc với hạ tầng KCN (thay cho quy hoạch tổng mặt bằng)", tasksAdd: ["Quy hoạch phân khu xây dựng KCN được duyệt là cơ sở lập hồ sơ dự án và chấp thuận chủ trương; KCN từ 500 ha hoặc nhiều chủ đầu tư phải có quy hoạch cho toàn khu."], legalAdd: [L35("Điều 7", "d7", "Quy hoạch xây dựng KCN: quy hoạch chung, phân khu, chi tiết; là cơ sở lập dự án và chấp thuận chủ trương.")] },
     "5.2": { authority: "Sở Xây dựng hoặc " + BQL + " (theo phân cấp — điểm c khoản 2 Điều 68 NĐ 35/2022)" },
     "5.4": { authority: "Sở Xây dựng / " + BQL + " (kiểm tra nghiệm thu) · Công an tỉnh (nghiệm thu PCCC)" },
-    "6.1": { authority: BQL, when: "Trước khi cho thuê lại đất", tasksAdd: ["Đăng ký khung giá cho thuê lại đất và các loại phí sử dụng hạ tầng với Ban Quản lý KCN.", "Kinh doanh hạ tầng KCN là kinh doanh bất động sản — đáp ứng điều kiện của pháp luật kinh doanh bất động sản."], legalAdd: [L68('g', "Ban Quản lý KCN tiếp nhận đăng ký khung giá và phí sử dụng hạ tầng.")] },
+    "6.1": { authority: BQL, when: "Trước khi cho thuê lại đất", tasksAdd: ["Đăng ký khung giá cho thuê lại đất và các loại phí sử dụng hạ tầng với Ban Quản lý Khu kinh tế.", "Kinh doanh hạ tầng KCN là kinh doanh bất động sản — đáp ứng điều kiện của pháp luật kinh doanh bất động sản."], legalAdd: [L68('g', "Ban Quản lý Khu kinh tế tiếp nhận đăng ký khung giá và phí sử dụng hạ tầng.")] },
     "6.3": { authority: BQL },
     "7.1": { authority: BQL, tasksAdd: ["Báo cáo tiến độ đầu tư hạ tầng, tỷ lệ lấp đầy; giai đoạn sau chỉ được chấp thuận khi giai đoạn trước lấp đầy tối thiểu 60% hoặc hoàn thành hạ tầng (khoản 4 Điều 8 NĐ 35/2022)."], legalAdd: [L35("Khoản 4 Điều 8", "d8k4", "Điều kiện chuyển giai đoạn đầu tư hạ tầng KCN: lấp đầy tối thiểu 60% hoặc hoàn thành hạ tầng.")] }
   }
@@ -2980,7 +3082,7 @@ function renderProcessMode() {
       <button type="button" data-mode="kcn_ht" data-active="${processMode === 'kcn_ht'}">Đầu tư hạ tầng KCN</button>
     </div>
     <span class="mode-hint">${processMode === 'kcn'
-      ? '<b>Nhà đầu tư thứ cấp</b> (sản xuất, kinh doanh trong KCN đã có hạ tầng). Đầu mối chính: <b>Ban Quản lý các khu công nghiệp tỉnh</b> — cấp IRC, thẩm định xây dựng, kiểm tra nghiệm thu, giấy phép lao động (khoản 2 Điều 68 NĐ 35/2022). Đất: thuê lại của doanh nghiệp hạ tầng.'
+      ? '<b>Nhà đầu tư thứ cấp</b> (sản xuất, kinh doanh trong KCN đã có hạ tầng). Đầu mối chính: <b>Ban Quản lý Khu kinh tế tỉnh</b> — cấp IRC, thẩm định xây dựng, kiểm tra nghiệm thu, giấy phép lao động (khoản 2 Điều 68 NĐ 35/2022). Đất: thuê lại của doanh nghiệp hạ tầng.'
       : processMode === 'kcn_ht'
         ? '<b>Chủ đầu tư hạ tầng KCN</b> (xây dựng và kinh doanh kết cấu hạ tầng KCN). Luôn phải chấp thuận chủ trương của UBND tỉnh (khoản 14 Điều 24 Luật Đầu tư); điều kiện tại Điều 9, 10 NĐ 35/2022; Nhà nước thu hồi, giao, cho thuê đất; phải có quy hoạch xây dựng KCN và ĐTM.'
         : 'Đầu mối chính: <b>Sở Tài chính</b>, Sở Nông nghiệp và Môi trường, Sở Xây dựng, Công an tỉnh, UBND cấp xã. Dự án trong cụm công nghiệp (CCN) theo trường hợp này, đất thuê lại của chủ đầu tư hạ tầng CCN.'}</span>`;
@@ -3119,16 +3221,16 @@ const TIMELINE_SAMPLES = {
     title: "Lộ trình mẫu ĐẦU TƯ HẠ TẦNG KCN — tổng thời gian dự kiến",
     sub: "Tình huống: doanh nghiệp trong nước đầu tư xây dựng và kinh doanh hạ tầng một KCN (dưới 500 ha) có trong Danh mục KCN của Quy hoạch tỉnh, đã có quy hoạch phân khu xây dựng; chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư.",
     rows: [
-      { g: 2, s: 2, task: "Chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư", agency: "Sở Tài chính → Chủ tịch UBND tỉnh", days: 26 },
+      { g: 2, s: 2, task: "Chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư", agency: "Sở Tài chính → Chủ tịch UBND tỉnh", days: 17 },
       { g: 2, s: 3, task: "Thành lập doanh nghiệp dự án (ERC)", agency: "Sở Tài chính", days: 3 },
       { g: 3, s: 1, task: "Thu hồi đất, bồi thường, giải phóng mặt bằng; giao đất, cho thuê đất", agency: "UBND cấp xã, Sở Nông nghiệp và Môi trường → UBND tỉnh", days: 0, parallel: true },
       { g: 4, s: 2, task: "Lập, thẩm định báo cáo đánh giá tác động môi trường (ĐTM)", agency: "Sở / Bộ Nông nghiệp và Môi trường", days: 0, parallel: true },
-      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi hạ tầng (được miễn giấy phép xây dựng)", agency: "Sở Xây dựng / Ban Quản lý KCN", days: 16 },
+      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi hạ tầng (được miễn giấy phép xây dựng)", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế", days: 16 },
       { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC", agency: "Công an tỉnh", days: 6 },
-      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành hạ tầng", agency: "Sở Xây dựng / Ban Quản lý KCN", days: 12, optional: true },
-      { g: 6, s: 1, task: "Đăng ký khung giá cho thuê lại đất, phí sử dụng hạ tầng", agency: "Ban Quản lý các KCN", days: 0, parallel: true }
+      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành hạ tầng", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế", days: 12, optional: true },
+      { g: 6, s: 1, task: "Đăng ký khung giá cho thuê lại đất, phí sử dụng hạ tầng", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 0, parallel: true }
     ],
-    noteExtra: "Khoảng {core} ngày làm việc cho các thủ tục có thời hạn cố định (tối đa {max} ngày kể cả kiểm tra nghiệm thu hoàn thành) — <b>chưa gồm thời gian bồi thường, giải phóng mặt bằng và thẩm định ĐTM</b>, thường là phần kéo dài nhất của dự án hạ tầng KCN. Nhà đầu tư nước ngoài cộng thêm IRC tại Ban Quản lý KCN (05 ngày sau chủ trương)."
+    noteExtra: "Khoảng {core} ngày làm việc cho các thủ tục có thời hạn cố định (tối đa {max} ngày kể cả kiểm tra nghiệm thu hoàn thành) — <b>chưa gồm thời gian bồi thường, giải phóng mặt bằng và thẩm định ĐTM</b>, thường là phần kéo dài nhất của dự án hạ tầng KCN. Nhà đầu tư nước ngoài cộng thêm IRC tại Ban Quản lý Khu kinh tế (05 ngày sau chủ trương)."
   },
   ngoai: {
     title: "Lộ trình mẫu NGOÀI KCN — tổng thời gian dự kiến",
@@ -3152,14 +3254,14 @@ const TIMELINE_SAMPLES = {
     rows: [
       { g: 3, s: 3, task: "Thỏa thuận, ký hợp đồng thuê lại đất với doanh nghiệp hạ tầng KCN", agency: "Doanh nghiệp hạ tầng KCN", days: 0, parallel: true },
       { g: 2, s: 3, task: "Thành lập doanh nghiệp (ERC) — làm trước IRC", agency: "Sở Tài chính", days: 3 },
-      { g: 2, s: 4, task: "Giấy chứng nhận đăng ký đầu tư (IRC) — bắt buộc với nhà đầu tư nước ngoài", agency: "Ban Quản lý các KCN", days: 10 },
-      { g: 4, s: 4, task: "Đăng ký môi trường / giấy phép môi trường theo nhóm dự án; đấu nối nước thải vào trạm xử lý tập trung của KCN", agency: "Theo phân cấp — hỏi Ban Quản lý KCN", days: 0, parallel: true },
-      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi (được miễn giấy phép xây dựng)", agency: "Ban Quản lý các KCN", days: 16, optional: true },
+      { g: 2, s: 4, task: "Giấy chứng nhận đăng ký đầu tư (IRC) — bắt buộc với nhà đầu tư nước ngoài", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 10 },
+      { g: 4, s: 4, task: "Đăng ký môi trường / giấy phép môi trường theo nhóm dự án; đấu nối nước thải vào trạm xử lý tập trung của KCN", agency: "Theo phân cấp — hỏi Ban Quản lý Khu kinh tế", days: 0, parallel: true },
+      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi (được miễn giấy phép xây dựng)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 16, optional: true },
       { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC", agency: "Công an tỉnh", days: 6 },
-      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)", agency: "Ban Quản lý các KCN", days: 12 },
-      { g: 6, s: 3, task: "Giấy phép lao động cho chuyên gia nước ngoài (làm song song)", agency: "Ban Quản lý các KCN", days: 0, parallel: true }
+      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 12 },
+      { g: 6, s: 3, task: "Giấy phép lao động cho chuyên gia nước ngoài (làm song song)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 0, parallel: true }
     ],
-    noteExtra: "Khoảng {core} ngày làm việc nếu dự án không thuộc diện Ban Quản lý thẩm định báo cáo nghiên cứu khả thi; tối đa khoảng {max} ngày nếu phải thẩm định. So với ngoài KCN, dự án trong KCN bỏ được thủ tục đất đai, quy hoạch tổng mặt bằng, đấu nối hạ tầng và làm phần lớn thủ tục tại một đầu mối là Ban Quản lý KCN."
+    noteExtra: "Khoảng {core} ngày làm việc nếu dự án không thuộc diện Ban Quản lý thẩm định báo cáo nghiên cứu khả thi; tối đa khoảng {max} ngày nếu phải thẩm định. So với ngoài KCN, dự án trong KCN bỏ được thủ tục đất đai, quy hoạch tổng mặt bằng, đấu nối hạ tầng và làm phần lớn thủ tục tại một đầu mối là Ban Quản lý Khu kinh tế."
   }
 };
 
@@ -3745,7 +3847,7 @@ const WIZ_PRESETS = [
   { key: "che_bien", label: "Nhà máy chế biến nông sản, thủy sản (gạo, cá tra…)", state: { investorType: "trong_nuoc", landMethod: "dat_dan_dung_muc_dich", nganh: ["A.II.2"], moiTruong: "co", loaiCongTrinh: "nha_xuong" },
     note: "Chế biến, bảo quản nông, thủy sản thuộc ngành <b>đặc biệt ưu đãi</b> (mục A.II.2 Phụ lục II NĐ 96/2026). Nhà máy quy mô vừa thường chỉ cần <b>đăng ký môi trường</b>; nhà xưởng diện tích sàn trên 2.000 m², khối tích trên 15.000 m³ phải <b>thẩm định thiết kế PCCC</b>. Kinh doanh xuất khẩu gạo cần Giấy chứng nhận đủ điều kiện của Bộ Công Thương (NĐ 107/2018/NĐ-CP)." },
   { key: "giay_da_kcn", label: "Giày da, may mặc trong khu công nghiệp (nhà đầu tư nước ngoài)", state: { investorType: "nuoc_ngoai", inKCN: true, zone: "kcn", landMethod: "thue_lai_kcn", nganh: [], moiTruong: "co", loaiCongTrinh: "nha_xuong" },
-    note: "Giày dép, da thành phẩm <b>không có</b> trong Phụ lục II NĐ 96/2026. Hàng dệt may, sợi có ở mục B.II.9 (ưu đãi) — cần đối chiếu sản phẩm cụ thể. Nếu sản xuất nguyên phụ liệu thuộc Danh mục sản phẩm công nghiệp hỗ trợ ưu tiên phát triển thì là <b>đặc biệt ưu đãi</b> (A.I.3). Dù không thuộc ngành ưu đãi, dự án trong KCN vẫn hưởng <b>ưu đãi theo địa bàn</b>. Ban Quản lý các KCN là cơ quan đăng ký đầu tư." },
+    note: "Giày dép, da thành phẩm <b>không có</b> trong Phụ lục II NĐ 96/2026. Hàng dệt may, sợi có ở mục B.II.9 (ưu đãi) — cần đối chiếu sản phẩm cụ thể. Nếu sản xuất nguyên phụ liệu thuộc Danh mục sản phẩm công nghiệp hỗ trợ ưu tiên phát triển thì là <b>đặc biệt ưu đãi</b> (A.I.3). Dù không thuộc ngành ưu đãi, dự án trong KCN vẫn hưởng <b>ưu đãi theo địa bàn</b>. Ban Quản lý Khu kinh tế tỉnh là cơ quan đăng ký đầu tư." },
   { key: "khu_do_thi", label: "Khu đô thị, khu dân cư (đấu thầu chọn nhà đầu tư)", state: { investorType: "trong_nuoc", landMethod: "dau_thau_ndt", nganh: [], moiTruong: "co", loaiCongTrinh: "chung_cu", datTMDV: true, bds: true },
     note: "Đồng Tháp: dự án đấu thầu khi khu đô thị từ 1 đơn vị ở trở lên hoặc từ <b>20 ha</b>, khu dân cư nông thôn từ <b>3 ha</b> (NQ 40/2026/NQ-HĐND); khu đất phải có trong Danh mục khu đất đấu thầu (NQ 24/NQ-HĐND, sửa bởi NQ 46/NQ-HĐND). Trình tự lựa chọn nhà đầu tư theo NĐ 274/2026/NĐ-CP. Khu đô thị thương mại không thuộc ngành ưu đãi (chỉ khu đô thị chức năng phục vụ công nhân — B.III.2). Nếu nhà đầu tư tự nhận quyền sử dụng đất để làm nhà ở, khu đô thị thì chọn khoản 11 Điều 24 ở Bước 1." },
   { key: "tttm", label: "Trung tâm thương mại, siêu thị, kho logistics", state: { investorType: "trong_nuoc", landMethod: "dau_gia", nganh: ["B.III.5"], moiTruong: "", loaiCongTrinh: "khac", datTMDV: true },
@@ -3831,9 +3933,9 @@ function computeRoadmap() {
   const fdi = wizardState.investorType === 'nuoc_ngoai';
   const items = [];
   const add = (code, task, agency, days, kind, note) => items.push({ code, task, agency, days, kind, note });
-  if (auth.tier !== 'none') add('2.2', `Chấp thuận chủ trương đầu tư (${AUTHORITY_LABEL[auth.tier]})`, auth.tier === 'banql' ? 'Ban Quản lý các KCN' : 'Sở Tài chính → UBND tỉnh', auth.tier === 'ttg' ? 38 : auth.tier === 'qh' ? null : 26, 'must');
+  if (auth.tier !== 'none') add('2.2', `Chấp thuận chủ trương đầu tư (${AUTHORITY_LABEL[auth.tier]})`, auth.tier === 'banql' ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Tài chính → UBND tỉnh', auth.tier === 'ttg' ? 38 : auth.tier === 'qh' ? null : 17, 'must');
   if (fdi) add('2.3', 'Thành lập doanh nghiệp (ERC) — làm trước IRC', 'Sở Tài chính', 3, 'must');
-  if (fdi) add('2.4', 'Giấy chứng nhận đăng ký đầu tư (IRC) — bắt buộc', wizardState.inKCN ? 'Ban Quản lý các KCN' : 'Sở Tài chính', auth.tier !== 'none' ? 5 : 10, 'must');
+  if (fdi) add('2.4', 'Giấy chứng nhận đăng ký đầu tư (IRC) — bắt buộc', wizardState.inKCN ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Tài chính', auth.tier !== 'none' ? 5 : 10, 'must');
   else add('2.4', 'Giấy chứng nhận đăng ký đầu tư (IRC) — không bắt buộc, làm nếu có nhu cầu (song song)', 'Sở Tài chính', 10, 'parallel');
   const lm = wizardState.landMethod;
   if (lm === 'dat_dan_dung_muc_dich') { add('3.2', 'UBND tỉnh chấp thuận thỏa thuận nhận quyền sử dụng đất', 'Sở Nông nghiệp và Môi trường → UBND tỉnh', 15, 'must'); add('3.2', 'Công chứng hợp đồng, đăng ký biến động đất đai', 'Văn phòng Đăng ký đất đai', 15, 'must'); }
@@ -3844,11 +3946,11 @@ function computeRoadmap() {
   if (wizardState.moiTruong === 'co') add('4.1–4.4', 'Thủ tục môi trường: đăng ký môi trường, giấy phép môi trường hoặc ĐTM tùy nhóm dự án', 'UBND cấp xã / Sở Nông nghiệp và Môi trường', null, 'info', 'đăng ký môi trường: nộp trước thi công');
   if (!wizardState.inKCN && lm !== 'thue_lai_kcn') add('5.1', 'Quy hoạch tổng mặt bằng (nếu khu đất chưa có quy hoạch chi tiết)', 'UBND cấp xã/phường', 15, 'maybe');
   if (!wizardState.inKCN && lm !== 'thue_lai_kcn') add('5.1', 'Đấu nối đường tỉnh (nếu có)', 'Sở Xây dựng', 5, 'maybe');
-  add('5.2', 'Thẩm định Báo cáo nghiên cứu khả thi (nếu quy mô lớn hoặc có công trình ảnh hưởng lớn đến an toàn cộng đồng) — được miễn giấy phép xây dựng', wizardState.inKCN ? 'Ban Quản lý các KCN' : 'Sở Xây dựng', 16, 'maybe');
+  add('5.2', 'Thẩm định Báo cáo nghiên cứu khả thi (nếu quy mô lớn hoặc có công trình ảnh hưởng lớn đến an toàn cộng đồng) — được miễn giấy phép xây dựng', wizardState.inKCN ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Xây dựng', 16, 'maybe');
   add('5.3', 'Thẩm định thiết kế về PCCC (nếu thuộc diện)', 'Công an tỉnh', 6, 'maybe');
-  add('5.4', 'Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)', wizardState.inKCN ? 'Ban Quản lý các KCN' : 'Sở Xây dựng', 12, 'maybe');
+  add('5.4', 'Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)', wizardState.inKCN ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Xây dựng', 12, 'maybe');
   if (wizardState.conditional || wizardState.preset === 'che_bien') add('6.1', 'Giấy phép, giấy chứng nhận đủ điều kiện kinh doanh của ngành', 'Bộ, ngành / sở chuyên ngành', wizardState.preset === 'che_bien' ? 15 : null, 'maybe', wizardState.preset === 'che_bien' ? 'nếu xuất khẩu gạo' : 'tùy ngành');
-  if (fdi) add('6.3', 'Giấy phép lao động cho chuyên gia nước ngoài (nếu có)', wizardState.inKCN ? 'Ban Quản lý các KCN' : 'Sở Nội vụ', null, 'info');
+  if (fdi) add('6.3', 'Giấy phép lao động cho chuyên gia nước ngoài (nếu có)', wizardState.inKCN ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Nội vụ', null, 'info');
   const min = items.filter(i => i.kind === 'must' && i.days).reduce((a, i) => a + i.days, 0);
   const max = min + items.filter(i => i.kind === 'maybe' && i.days).reduce((a, i) => a + i.days, 0);
   return { items, min, max };
@@ -3941,7 +4043,7 @@ function renderWizard() {
     </div>
     <h4 style="margin-top:14px;">Dự án có đặt trong khu, cụm công nghiệp hoặc khu kinh tế không?</h4>
     <div class="wizard-fields">
-      ${[['', 'Không — đặt ngoài các khu, cụm'], ['kcn', 'Trong khu công nghiệp, khu chế xuất (đầu mối: Ban Quản lý các KCN)'], ['ccn', 'Trong cụm công nghiệp (đầu mối: các sở như ngoài KCN)'], ['kkt', 'Trong khu kinh tế, khu công nghệ cao (đầu mối: Ban Quản lý)']].map(([v, l]) => `
+      ${[['', 'Không — đặt ngoài các khu, cụm'], ['kcn', 'Trong khu công nghiệp, khu chế xuất (đầu mối: Ban Quản lý Khu kinh tế tỉnh)'], ['ccn', 'Trong cụm công nghiệp (đầu mối: các sở như ngoài KCN)'], ['kkt', 'Trong khu kinh tế, khu công nghệ cao (đầu mối: Ban Quản lý)']].map(([v, l]) => `
         <label class="wizard-check"><input type="radio" name="wizZone" data-zone="${v}" ${wizardState.zone === v ? 'checked' : ''} /><span>${l}</span></label>`).join('')}
     </div>
     <h4 style="margin-top:14px;">Quy mô vốn & lao động (để xét thêm ưu đãi ngoài ngành/địa bàn)</h4>
@@ -4278,6 +4380,7 @@ renderWizard();
 
 /* ---------------- Tổng quan ---------------- */
 const DASH_UPDATES = [
+  { d: "29/11/2026", k: "Trang web", t: "Sổ tay đầu tư tỉnh Đồng Tháp — hướng dẫn thủ tục theo từng trường hợp, bảng mẫu văn bản Thông tư 55/2026/TT-BTC", id: "tt-55-2026" },
   { d: "21/11/2026", k: "Quốc hội thông qua", t: "Luật Đất đai (sửa đổi) — hiệu lực 01/7/2027; Luật Đất đai 2024 áp dụng đến 30/6/2027", id: "luat-dat-dai" },
   { d: "01/3/2027", k: "Sắp hiệu lực", t: "Luật sửa đổi, bổ sung Luật Đầu tư (2026) — thay Phụ lục IV, cắt giảm 62 ngành, nghề kinh doanh có điều kiện", id: "luat-24-2026" },
   { d: "05/10/2026", k: "Hiệu lực", t: "Nghị quyết 56/2026/NQ-HĐND tỉnh Đồng Tháp — miễn tiền thuê đất cho dự án xã hội hóa, phi lợi nhuận", id: "nq-56-2026-dt" },
@@ -4362,7 +4465,7 @@ function renderDashboard() {
     { v: nCore + nUd, l: 'ngành nghề ưu đãi', s: `${nCore} đặc biệt ưu đãi · ${nUd} ưu đãi (Phụ lục II NĐ 96/2026)`, go: 'wizard' }
   ];
   el.innerHTML = `
-    <p class="process-intro">Tóm tắt nhanh môi trường đầu tư tỉnh <b>Đồng Tháp</b> theo các văn bản đang lưu trên trang (Quy hoạch tỉnh — QĐ 1410/QĐ-UBND, địa bàn ưu đãi — QĐ 1717/QĐ-UBND, Luật Đầu tư 2025 và các nghị định). Bấm vào ô số liệu để mở mục chi tiết.</p>
+    <p class="process-intro">Tóm tắt nhanh môi trường đầu tư tỉnh <b>Đồng Tháp</b> theo các văn bản đang lưu trên trang (Quy hoạch tỉnh — QĐ 1410/QĐ-UBND, địa bàn ưu đãi — QĐ 1717/QĐ-UBND, Luật Đầu tư 2025 và các nghị định). Bấm vào ô số liệu để mở mục chi tiết. Hướng dẫn thủ tục đầy đủ theo từng trường hợp: tab <b>Sổ tay đầu tư</b>.</p>
     <div class="dash-tiles">
       ${tiles.map(t => `<button type="button" class="dash-tile" data-go="${t.go}"><span class="dash-num">${t.v.toLocaleString('vi-VN')}</span><span class="dash-lbl">${t.l}</span><span class="dash-sub">${t.s}</span></button>`).join('')}
     </div>
@@ -4371,7 +4474,7 @@ function renderDashboard() {
       ${barChart('chartCcn', 'Cụm công nghiệp theo tình trạng — diện tích quy hoạch (ha)', g.ccnG.map(x => ({ label: x.label, v: x.ha, text: `${fmtHa(x.ha)} ha · ${x.n} CCN`, tip: `${x.label}: ${x.n} CCN, ${fmtHa(x.ha)} ha` })), 'ha', 'Nguồn: Phụ lục IV, Quyết định 1410/QĐ-UBND. Nhóm bổ sung mới gồm cả 3 CCN đề xuất mở rộng.')}
       ${rangeChart('chartTime', 'Thời gian giải quyết thủ tục — lộ trình mẫu (ngày làm việc)', [
         { label: 'Trong KCN — nhà đầu tư thứ cấp', min: 31, max: 47, tip: 'ERC, IRC, PCCC, nghiệm thu; thêm 16 ngày nếu Ban Quản lý thẩm định báo cáo nghiên cứu khả thi' },
-        { label: 'Đầu tư hạ tầng KCN', min: 51, max: 63, tip: 'Chưa gồm thời gian bồi thường, giải phóng mặt bằng và thẩm định ĐTM' },
+        { label: 'Đầu tư hạ tầng KCN', min: 42, max: 54, tip: 'Chưa gồm thời gian bồi thường, giải phóng mặt bằng và thẩm định ĐTM' },
         { label: 'Ngoài KCN — đất tự thỏa thuận', min: 64, max: 84, tip: 'Chấp thuận nhận QSDĐ, đăng ký biến động, thẩm định BCNCKT, PCCC, nghiệm thu; thêm 20 ngày nếu phải lập quy hoạch tổng mặt bằng, đấu nối' }
       ], 'Chưa gồm thời gian nhà đầu tư chuẩn bị hồ sơ và thi công. Chi tiết từng bước ở tab "Quy trình thực hiện dự án".')}
       <section class="dash-chart">
@@ -4382,7 +4485,7 @@ function renderDashboard() {
           <li><b>Chế biến, bảo quản nông, thủy sản là ngành đặc biệt ưu đãi</b> (mục A.II.2 Phụ lục II NĐ 96/2026) — tại xã đặc biệt khó khăn: thuế TNDN 10% trong 15 năm, miễn tiền thuê đất toàn bộ thời gian thuê.</li>
           <li><b>Dự án trong KCN, CCN</b> hưởng ưu đãi như địa bàn khó khăn; trong khu kinh tế như địa bàn đặc biệt khó khăn (khoản 7 Điều 22 NĐ 96/2026).</li>
           <li><b>${g.kcnG[2].n} KCN ưu tiên kêu gọi đầu tư</b> với ${fmtHa(g.kcnG[2].ha)} ha; ${g.ccnG[2].n + g.ccnG[3].n} CCN đang kêu gọi hoặc bổ sung mới.</li>
-          <li><b>Nhà đầu tư thứ cấp trong KCN</b> làm phần lớn thủ tục tại một đầu mối là Ban Quản lý các KCN, nhanh hơn khoảng một nửa so với ngoài KCN.</li>
+          <li><b>Nhà đầu tư thứ cấp trong KCN</b> làm phần lớn thủ tục tại một đầu mối là Ban Quản lý Khu kinh tế tỉnh, nhanh hơn khoảng một nửa so với ngoài KCN.</li>
         </ul>
       </section>
     </div>
@@ -4413,6 +4516,443 @@ function renderDashboard() {
 }
 renderDashboard();
 
+/* ---------------- Sổ tay đầu tư ---------------- */
+const HB_UPDATED = "29/11/2026";
+const HB_DOC = {
+  L143: "docs/luat-dau-tu-2025-so-143-2025-qh15.pdf",
+  N96: "docs/nd-96-2026-nd-cp.pdf",
+  TT55: "docs/tt-55-2026-tt-btc.doc",
+  QD1410: "docs/dong-thap-qd-1410-2026-quy-hoach-tinh.pdf"
+};
+
+// Mẫu văn bản dành cho nhà đầu tư — Phụ lục I Thông tư 55/2026/TT-BTC (căn cứ: điều, khoản NĐ 96/2026/NĐ-CP)
+const TT55_FORMS = [
+  { c: "I.1.1", t: "Văn bản đề nghị thực hiện dự án đầu tư", b: "Điểm a khoản 1 Điều 32 (chấp thuận chủ trương); khoản 1 Điều 39 (IRC dự án không thuộc diện chủ trương); khoản 1, 5 Điều 47 (thủ tục đầu tư đặc biệt)", g: "Xin chủ trương, IRC" },
+  { c: "I.1.2", t: "Đề xuất dự án đầu tư (dự án do cơ quan có thẩm quyền lập)", b: "Điểm b khoản 2 Điều 32", g: "Xin chủ trương, IRC" },
+  { c: "I.1.3", t: "Đề xuất dự án đầu tư", b: "Điểm d khoản 1 Điều 32; khoản 1 Điều 39; khoản 1, 5 Điều 47", g: "Xin chủ trương, IRC" },
+  { c: "I.1.4", t: "Văn bản đề nghị chấp thuận nhà đầu tư", b: "Điểm a khoản 1 Điều 31", g: "Xin chủ trương, IRC" },
+  { c: "I.1.5", t: "Văn bản đề nghị cấp Giấy chứng nhận đăng ký đầu tư (dự án đã chấp thuận chủ trương và trúng đấu giá, trúng thầu; dự án chấp thuận nhà đầu tư)", b: "Khoản 2 Điều 38", g: "Xin chủ trương, IRC" },
+  { c: "I.1.6", t: "Đề nghị điều chỉnh tiến độ, thời hạn hoạt động khi chậm được bàn giao đất", b: "Điểm a khoản 3 Điều 53; điểm a khoản 5 Điều 54; điểm a khoản 1 Điều 56", g: "Điều chỉnh dự án" },
+  { c: "I.1.7", t: "Đề nghị cập nhật địa điểm thực hiện dự án theo sắp xếp đơn vị hành chính, chính quyền địa phương hai cấp", b: "Điểm a khoản 3 Điều 53; điểm a khoản 5 Điều 54; điểm a khoản 1 Điều 56", g: "Điều chỉnh dự án" },
+  { c: "I.1.8", t: "Văn bản đề nghị điều chỉnh dự án đầu tư (điều chỉnh chung)", b: "Điều 48; điểm a khoản 1 Điều 52; khoản 1 Điều 53; khoản 1 Điều 54; khoản 2 Điều 56", g: "Điều chỉnh dự án" },
+  { c: "I.1.8.a", t: "Điều chỉnh dự án — chuyển nhượng một phần hoặc toàn bộ dự án", b: "Điều 57", g: "Điều chỉnh dự án" },
+  { c: "I.1.8.b", t: "Điều chỉnh dự án — nhận chuyển nhượng dự án là tài sản bảo đảm", b: "Điểm a khoản 3 Điều 58", g: "Điều chỉnh dự án" },
+  { c: "I.1.8.c", t: "Điều chỉnh dự án — chia, tách, sáp nhập dự án", b: "Điểm a khoản 3 Điều 59", g: "Điều chỉnh dự án" },
+  { c: "I.1.8.d", t: "Điều chỉnh dự án — chia, tách, hợp nhất, sáp nhập, chuyển đổi loại hình tổ chức kinh tế; thành lập tổ chức kinh tế thực hiện dự án", b: "Điểm a khoản 2 Điều 60", g: "Điều chỉnh dự án" },
+  { c: "I.1.8.e", t: "Điều chỉnh dự án — dùng quyền sử dụng đất, tài sản gắn liền với đất của dự án để góp vốn vào doanh nghiệp", b: "Điểm a khoản 3 Điều 61", g: "Điều chỉnh dự án" },
+  { c: "I.1.8.g", t: "Điều chỉnh dự án — dùng quyền sử dụng đất, tài sản gắn liền với đất của dự án để hợp tác kinh doanh", b: "Điểm a khoản 3 Điều 62", g: "Điều chỉnh dự án" },
+  { c: "I.1.8.h", t: "Điều chỉnh dự án theo bản án, quyết định của tòa án, trọng tài", b: "Điểm a khoản 2 Điều 63", g: "Điều chỉnh dự án" },
+  { c: "I.1.9", t: "Báo cáo tình hình thực hiện dự án", b: "Khoản 2 Điều 39; điểm b khoản 1 Điều 52; khoản 2 Điều 56 và các điều 57, 59, 61, 62, 64", g: "Điều chỉnh dự án" },
+  { c: "I.1.10", t: "Văn bản đề nghị gia hạn thời hạn hoạt động của dự án", b: "Điểm a khoản 2 Điều 64", g: "Gia hạn, ngừng, chấm dứt" },
+  { c: "I.1.11", t: "Thông báo tự quyết định ngừng hoạt động dự án", b: "Điểm a khoản 3 Điều 65", g: "Gia hạn, ngừng, chấm dứt" },
+  { c: "I.1.12", t: "Thông báo tự quyết định chấm dứt hoạt động dự án", b: "Điểm a, b khoản 2 Điều 66", g: "Gia hạn, ngừng, chấm dứt" },
+  { c: "I.1.13", t: "Đăng ký góp vốn, mua cổ phần, mua phần vốn góp của nhà đầu tư nước ngoài", b: "Điểm a khoản 3 Điều 76", g: "Nhà đầu tư nước ngoài" },
+  { c: "I.1.14", t: "Đăng ký thành lập văn phòng điều hành của nhà đầu tư nước ngoài trong hợp đồng BCC", b: "Điểm a khoản 2 Điều 78", g: "Nhà đầu tư nước ngoài" },
+  { c: "I.1.15", t: "Đề nghị điều chỉnh Giấy chứng nhận đăng ký hoạt động văn phòng điều hành", b: "Điểm a khoản 2 Điều 79", g: "Nhà đầu tư nước ngoài" },
+  { c: "I.1.16", t: "Thông báo chấm dứt hoạt động văn phòng điều hành", b: "Điểm a khoản 2 Điều 80", g: "Nhà đầu tư nước ngoài" },
+  { c: "I.1.17", t: "Đề nghị cấp lại Giấy chứng nhận đăng ký đầu tư", b: "Khoản 1 Điều 44", g: "Cấp lại, hiệu đính IRC" },
+  { c: "I.1.18", t: "Đề nghị hiệu đính thông tin Giấy chứng nhận đăng ký đầu tư", b: "Khoản 2 Điều 44", g: "Cấp lại, hiệu đính IRC" },
+  { c: "I.1.19", t: "Đề nghị nộp lại Giấy chứng nhận đăng ký đầu tư", b: "Điều 45", g: "Cấp lại, hiệu đính IRC" },
+  { c: "I.1.20", t: "Đề nghị đổi Giấy chứng nhận đăng ký đầu tư", b: "Điểm a khoản 1 Điều 109", g: "Cấp lại, hiệu đính IRC" },
+  { c: "I.1.21", t: "Đề nghị áp dụng biện pháp bảo đảm đầu tư", b: "Khoản 3 Điều 4", g: "Khác" },
+  { c: "I.1.22", t: "Văn bản phản ánh vướng mắc, kiến nghị", b: "Khoản 6 Điều 9", g: "Khác" },
+  { c: "I.3.1", t: "Báo cáo quý về tình hình thực hiện dự án đầu tư", b: "Điểm a khoản 2 Điều 47 Luật Đầu tư; khoản 2 Điều 94", g: "Báo cáo định kỳ" },
+  { c: "I.3.2", t: "Báo cáo năm về tình hình thực hiện dự án đầu tư", b: "Điểm a khoản 2 Điều 47 Luật Đầu tư; khoản 3 Điều 94", g: "Báo cáo định kỳ" },
+  { c: "I.3.3", t: "Báo cáo trước khi thực hiện dự án (dự án không thuộc diện cấp IRC)", b: "Khoản 5 Điều 47 Luật Đầu tư; điểm a khoản 1 Điều 96", g: "Báo cáo định kỳ" }
+];
+const TT55_BY_CODE = new Map(TT55_FORMS.map(f => [f.c, f]));
+
+const HB_LEGAL = {
+  dieu18: { ref: "Điều 18, Luật Đầu tư 143/2025/QH15", url: HB_DOC.L143, detail: "Các hình thức đầu tư.", quote: "1. Đầu tư thành lập tổ chức kinh tế. 2. Đầu tư góp vốn, mua cổ phần, mua phần vốn góp. 3. Thực hiện dự án đầu tư. 4. Đầu tư theo hình thức hợp đồng BCC. 5. Các hình thức đầu tư, loại hình tổ chức kinh tế mới theo quy định của Chính phủ." },
+  dieu19k2: { ref: "Khoản 2 Điều 19, Luật Đầu tư 143/2025/QH15", url: HB_DOC.L143, detail: "Nhà đầu tư nước ngoài thành lập tổ chức kinh tế trước khi làm IRC.", quote: "2. Nhà đầu tư nước ngoài được thành lập tổ chức kinh tế thực hiện dự án đầu tư trước khi thực hiện thủ tục cấp, điều chỉnh Giấy chứng nhận đăng ký đầu tư và phải đáp ứng điều kiện tiếp cận thị trường đối với nhà đầu tư nước ngoài quy định tại Điều 8 của Luật này khi thực hiện thủ tục thành lập tổ chức kinh tế." },
+  dieu20k1: { ref: "Khoản 1 Điều 20, Luật Đầu tư 143/2025/QH15", url: HB_DOC.L143, detail: "Tổ chức kinh tế phải làm thủ tục như nhà đầu tư nước ngoài.", quote: "1. Tổ chức kinh tế phải đáp ứng điều kiện và thực hiện thủ tục đầu tư theo quy định đối với nhà đầu tư nước ngoài khi đầu tư góp vốn, mua cổ phần, mua phần vốn góp của tổ chức kinh tế khác; thực hiện dự án đầu tư khác nếu tổ chức kinh tế đó thuộc một trong các trường hợp sau đây: a) Có nhà đầu tư nước ngoài nắm giữ trên 50% vốn điều lệ hoặc có đa số thành viên hợp danh là cá nhân nước ngoài đối với tổ chức kinh tế là công ty hợp danh; b) Có tổ chức kinh tế quy định tại điểm a khoản này nắm giữ trên 50% vốn điều lệ; c) Có nhà đầu tư nước ngoài và tổ chức kinh tế quy định tại điểm a khoản này nắm giữ trên 50% vốn điều lệ." },
+  dieu26: { ref: "Khoản 1, 2 Điều 26, Luật Đầu tư 143/2025/QH15", url: HB_DOC.L143, detail: "Dự án phải và không phải cấp Giấy chứng nhận đăng ký đầu tư.", quote: "1. Các dự án phải thực hiện thủ tục cấp Giấy chứng nhận đăng ký đầu tư bao gồm: a) Dự án đầu tư của nhà đầu tư nước ngoài; b) Dự án đầu tư của tổ chức kinh tế quy định tại khoản 1 Điều 20 của Luật này. 2. Các dự án không phải thực hiện thủ tục cấp Giấy chứng nhận đăng ký đầu tư bao gồm: a) Dự án đầu tư của nhà đầu tư trong nước; b) Dự án đầu tư của tổ chức kinh tế quy định tại khoản 2 Điều 20 của Luật này; c) Đầu tư theo hình thức góp vốn, mua cổ phần, mua phần vốn góp của tổ chức kinh tế." },
+  dieu8: { ref: "Khoản 1, 2 Điều 8, Luật Đầu tư 143/2025/QH15", url: HB_DOC.L143, detail: "Điều kiện tiếp cận thị trường đối với nhà đầu tư nước ngoài.", quote: "1. Nhà đầu tư nước ngoài được áp dụng điều kiện tiếp cận thị trường như quy định đối với nhà đầu tư trong nước, trừ trường hợp quy định tại khoản 2 Điều này. 2. Căn cứ luật, nghị quyết của Quốc hội, pháp lệnh, nghị quyết của Ủy ban Thường vụ Quốc hội, nghị định của Chính phủ và điều ước quốc tế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên, Chính phủ công bố Danh mục ngành, nghề hạn chế tiếp cận thị trường đối với nhà đầu tư nước ngoài, bao gồm: a) Ngành, nghề chưa được tiếp cận thị trường; b) Ngành, nghề tiếp cận thị trường có điều kiện." },
+  dieu23: { ref: "Khoản 1, 3, 4 Điều 23, Luật Đầu tư 143/2025/QH15", url: HB_DOC.L143, detail: "Ba hình thức lựa chọn nhà đầu tư; các trường hợp chấp thuận nhà đầu tư.", quote: "1. Lựa chọn nhà đầu tư được tiến hành thông qua một trong các hình thức sau đây: a) Đấu giá quyền sử dụng đất theo quy định của pháp luật về đất đai; b) Đấu thầu lựa chọn nhà đầu tư theo quy định của pháp luật về đấu thầu; c) Chấp thuận nhà đầu tư theo quy định tại khoản 3 và khoản 4 Điều này. ... 3. Cơ quan có thẩm quyền thực hiện thủ tục chấp thuận nhà đầu tư trong các trường hợp sau đây: a) Đấu giá quyền sử dụng đất hai lần không thành theo quy định của Luật Đất đai; b) Chỉ có một nhà đầu tư đáp ứng điều kiện mời quan tâm ... 4. Đối với dự án đầu tư thuộc diện chấp thuận chủ trương đầu tư, cơ quan có thẩm quyền chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư không thông qua đấu giá quyền sử dụng đất, đấu thầu lựa chọn nhà đầu tư trong các trường hợp sau đây: a) Nhà đầu tư đang có quyền sử dụng đất, trừ trường hợp Nhà nước thu hồi đất ...; b) Nhà đầu tư nhận chuyển nhượng, nhận góp vốn, thuê quyền sử dụng đất nông nghiệp để thực hiện dự án đầu tư sản xuất, kinh doanh phi nông nghiệp không thuộc trường hợp Nhà nước thu hồi đất theo quy định của pháp luật về đất đai; c) Nhà đầu tư thực hiện dự án đầu tư trong khu công nghiệp, khu công nghệ cao, khu công nghệ số tập trung; d) Nhà đầu tư thực hiện dự án thuộc trường hợp được Nhà nước giao đất, cho thuê đất không đấu giá quyền sử dụng đất, không đấu thầu lựa chọn nhà đầu tư thực hiện dự án có sử dụng đất theo quy định của pháp luật." },
+  dieu28: { ref: "Khoản 1, 2 Điều 28, Luật Đầu tư 143/2025/QH15", url: HB_DOC.L143, detail: "Thủ tục đầu tư đặc biệt.", quote: "1. Nhà đầu tư được quyền lựa chọn đăng ký đầu tư theo quy định tại Điều này đối với dự án đầu tư tại khu công nghiệp, khu chế xuất, khu công nghệ cao, khu công nghệ số tập trung, khu thương mại tự do, trung tâm tài chính quốc tế và khu chức năng trong khu kinh tế, trừ dự án phải chấp thuận chủ trương đầu tư theo quy định của Chính phủ. 2. Dự án đăng ký đầu tư theo quy định của Điều này không phải thực hiện thủ tục chấp thuận chủ trương đầu tư, thẩm định công nghệ, lập báo cáo đánh giá tác động môi trường, lập quy hoạch chi tiết, cấp Giấy phép xây dựng và các thủ tục để được phê duyệt, chấp thuận, cho phép trong lĩnh vực xây dựng, phòng cháy, chữa cháy. Nhà đầu tư phải có văn bản cam kết đáp ứng điều kiện, tiêu chuẩn, quy chuẩn theo quy định của pháp luật về xây dựng, bảo vệ môi trường, phòng cháy, chữa cháy; ..." },
+  dieu28k3: { ref: "Khoản 3 Điều 28, Luật Đầu tư 143/2025/QH15", url: HB_DOC.L143, detail: "Thông báo khởi công khi làm thủ tục đầu tư đặc biệt.", quote: "3. Trước khi khởi công xây dựng, nhà đầu tư gửi cơ quan nhà nước có thẩm quyền về quản lý trật tự xây dựng tại địa phương và Ban quản lý khu công nghiệp, khu chế xuất, khu công nghệ cao, khu kinh tế văn bản thông báo khởi công kèm theo các tài liệu sau đây: a) Báo cáo kinh tế - kỹ thuật đầu tư xây dựng gồm các nội dung theo quy định của pháp luật về xây dựng do nhà đầu tư tổ chức lập, thẩm định và phê duyệt; b) Báo cáo kết quả thẩm tra Báo cáo kinh tế - kỹ thuật đầu tư xây dựng do tổ chức, cá nhân đủ điều kiện theo quy định của pháp luật thực hiện thẩm tra về an toàn công trình, bảo vệ môi trường, phòng cháy, chữa cháy; sự tuân thủ tiêu chuẩn, quy chuẩn kỹ thuật." },
+  nd96d32k1: { ref: "Khoản 1 Điều 32, Nghị định 96/2026/NĐ-CP", url: HB_DOC.N96, detail: "Hồ sơ đề nghị chấp thuận chủ trương đầu tư do nhà đầu tư đề xuất.", quote: "1. Hồ sơ đề nghị chấp thuận chủ trương đầu tư dự án đầu tư do nhà đầu tư đề xuất bao gồm: a) Văn bản đề nghị thực hiện dự án đầu tư, gồm cả cam kết chịu mọi chi phí, rủi ro nếu dự án không được chấp thuận; b) Tài liệu về tư cách pháp lý của nhà đầu tư; c) Tài liệu chứng minh năng lực tài chính của nhà đầu tư gồm ít nhất một trong các tài liệu sau: báo cáo tài chính 02 năm gần nhất của nhà đầu tư, cam kết hỗ trợ tài chính của công ty mẹ, cam kết hỗ trợ tài chính của tổ chức tài chính, bảo lãnh về năng lực tài chính của nhà đầu tư hoặc tài liệu khác chứng minh năng lực tài chính của nhà đầu tư; d) Đề xuất dự án đầu tư ...; đ) Trường hợp dự án đầu tư không đề nghị Nhà nước giao đất, cho thuê đất, cho phép chuyển mục đích sử dụng đất thì nộp bản sao giấy tờ về quyền sử dụng đất hoặc bản sao tài liệu khác xác định quyền sử dụng địa điểm để thực hiện dự án đầu tư; e) Nội dung giải trình về công nghệ sử dụng trong dự án đầu tư đối với dự án thuộc diện thẩm định về công nghệ theo quy định của pháp luật về chuyển giao công nghệ (nếu có); g) Hợp đồng BCC đối với dự án đầu tư theo hình thức hợp đồng BCC; h) Tài liệu khác liên quan đến dự án đầu tư, yêu cầu về điều kiện, năng lực của nhà đầu tư theo quy định của pháp luật (nếu có)." },
+  nd96d35: { ref: "Khoản 7, 8 Điều 35, Nghị định 96/2026/NĐ-CP", url: HB_DOC.N96, detail: "Trình tự, thời hạn chấp thuận chủ trương đầu tư của Chủ tịch UBND tỉnh.", quote: "b) Trong thời hạn 02 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ theo quy định tại điểm a khoản này, cơ quan đăng ký đầu tư gửi hồ sơ lấy ý kiến thẩm định của các sở, Ủy ban nhân dân cấp xã nơi dự kiến thực hiện dự án và các cơ quan tại địa phương có liên quan ...; c) Trong thời hạn 07 ngày làm việc kể từ ngày nhận được đề nghị của cơ quan đăng ký đầu tư, cơ quan được lấy ý kiến có ý kiến thẩm định về nội dung thuộc phạm vi quản lý nhà nước của mình, gửi cơ quan đăng ký đầu tư. ... d) Trong thời hạn 14 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ theo quy định tại điểm a khoản này, cơ quan đăng ký đầu tư lập báo cáo thẩm định ..., trình Chủ tịch Ủy ban nhân dân cấp tỉnh. 8. Trong thời hạn 03 ngày làm việc kể từ ngày nhận được hồ sơ và báo cáo thẩm định, Chủ tịch Ủy ban nhân dân cấp tỉnh xem xét chấp thuận chủ trương đầu tư ..." },
+  nd96d30k4: { ref: "Khoản 4 Điều 30, Nghị định 96/2026/NĐ-CP", url: HB_DOC.N96, detail: "Các trường hợp chấp thuận nhà đầu tư.", quote: "4. Việc chấp thuận nhà đầu tư theo quy định tại khoản 3 Điều 23 Luật Đầu tư được thực hiện trong các trường hợp sau: a) Đã tổ chức đấu giá quyền sử dụng đất 02 lần mà chỉ có một nhà đầu tư đăng ký tham gia hoặc có nhà đầu tư đề nghị thực hiện dự án sau khi tổ chức đấu giá 02 lần mà không có người tham gia theo quy định của Luật Đất đai; b) Đã thực hiện thủ tục mời quan tâm nhưng chỉ có một nhà đầu tư đăng ký và đáp ứng điều kiện mời quan tâm hoặc nhiều nhà đầu tư đăng ký nhưng chỉ có một nhà đầu tư đáp ứng điều kiện mời quan tâm theo quy định của pháp luật về đấu thầu; c) Cơ quan nhà nước có thẩm quyền tổ chức đấu giá, đấu thầu có trách nhiệm xem xét việc đáp ứng các điều kiện quy định tại các điểm a và b khoản này và có văn bản thông báo cho cơ quan đăng ký đầu tư và nhà đầu tư (nếu có) trong thời hạn 05 ngày làm việc kể từ ngày đấu giá không thành lần 2 hoặc hết hạn thực hiện thủ tục mời quan tâm ..." },
+  nd96d38: { ref: "Khoản 1, 2 Điều 38, Nghị định 96/2026/NĐ-CP", url: HB_DOC.N96, detail: "IRC cho dự án đã có quyết định chấp thuận chủ trương / trúng đấu giá, trúng thầu: 05 ngày làm việc.", quote: "a) Căn cứ Quyết định chấp thuận chủ trương đầu tư, Quyết định chấp thuận điều chỉnh chủ trương đầu tư, cơ quan đăng ký đầu tư cấp, điều chỉnh Giấy chứng nhận đăng ký đầu tư trong thời hạn 05 ngày làm việc kể từ ngày nhận được Quyết định chấp thuận chủ trương đầu tư, Quyết định chấp thuận điều chỉnh chủ trương đầu tư; ... 2. Đối với dự án đầu tư đã được chấp thuận chủ trương đầu tư và nhà đầu tư đã trúng đấu giá, trúng thầu; dự án đầu tư thuộc diện chấp thuận nhà đầu tư theo quy định tại khoản 3 Điều 23 Luật Đầu tư và thuộc diện cấp Giấy chứng nhận đăng ký đầu tư, nhà đầu tư nộp văn bản đề nghị cấp Giấy chứng nhận đăng ký đầu tư cho cơ quan đăng ký đầu tư để được cấp Giấy chứng nhận đăng ký đầu tư trong thời hạn 05 ngày làm việc kể từ ngày cơ quan đăng ký đầu tư nhận được văn bản đề nghị." },
+  nd96d39: { ref: "Khoản 1, 3 Điều 39, Nghị định 96/2026/NĐ-CP", url: HB_DOC.N96, detail: "IRC cho dự án không thuộc diện chấp thuận chủ trương: 10 ngày làm việc.", quote: "1. Nhà đầu tư nộp 01 bộ hồ sơ đề nghị cấp Giấy chứng nhận đăng ký đầu tư gồm những nội dung quy định tại khoản 1 Điều 32 của Nghị định này cho cơ quan đăng ký đầu tư. ... 3. Cơ quan đăng ký đầu tư lấy ý kiến các cơ quan quản lý nhà nước tại địa phương trong trường hợp cần thiết và cấp Giấy chứng nhận đăng ký đầu tư cho nhà đầu tư trong thời hạn 10 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ khi dự án đáp ứng các điều kiện sau: a) Không thuộc ngành, nghề cấm đầu tư kinh doanh theo quy định tại Điều 6 của Luật Đầu tư và điều ước quốc tế về đầu tư; b) Có địa điểm thực hiện dự án đầu tư được xác định ...; c) Dự án đầu tư phù hợp với quy hoạch ...; d) Đáp ứng điều kiện về suất đầu tư trên một diện tích đất do Ủy ban nhân dân cấp tỉnh quy định ... (nếu có), số lượng lao động sử dụng (nếu có); đ) Đáp ứng điều kiện tiếp cận thị trường đối với nhà đầu tư nước ngoài; e) Đáp ứng điều kiện về sử dụng công nghệ đối với dự án thuộc diện lấy ý kiến về công nghệ (nếu có) theo quy định của pháp luật về chuyển giao công nghệ." },
+  nd96d47: { ref: "Khoản 1, 5 Điều 47, Nghị định 96/2026/NĐ-CP", url: HB_DOC.N96, detail: "Hồ sơ, thời hạn thủ tục đầu tư đặc biệt: 15 ngày làm việc.", quote: "1. Hồ sơ đăng ký đầu tư gồm tài liệu quy định tại các điểm a, b, c, d, đ, g và h khoản 1 Điều 32 của Nghị định này, trong đó văn bản đề nghị thực hiện dự án đầu tư bao gồm cam kết đáp ứng điều kiện, tiêu chuẩn, quy chuẩn theo quy định của pháp luật về xây dựng, bảo vệ môi trường, chuyển giao công nghệ, phòng cháy, chữa cháy; ... 5. ... a) Nhà đầu tư nộp 01 bộ hồ sơ đăng ký cấp Giấy chứng nhận đăng ký đầu tư quy định tại khoản 1 và khoản 2 Điều này cho Ban quản lý khu công nghiệp, khu chế xuất, khu công nghệ cao, khu kinh tế. b) Trong thời hạn 15 ngày làm việc kể từ ngày nhận được hồ sơ, Ban quản lý khu công nghiệp, khu chế xuất, khu công nghệ cao, khu kinh tế đánh giá hồ sơ theo quy định tại khoản 3 Điều này và cấp Giấy chứng nhận đăng ký đầu tư;" },
+  qd1410: { ref: "Điều 1, Quyết định 1410/QĐ-UBND (13/5/2026)", url: HB_DOC.QD1410, detail: "Phạm vi quy hoạch và tầm nhìn 2050 của tỉnh Đồng Tháp.", quote: "Phạm vi, ranh giới điều chỉnh quy hoạch bao gồm toàn bộ ranh giới hành chính tỉnh Đồng Tháp có diện tích tự nhiên là 5.938,64 km2. ... 2. Tầm nhìn đến năm 2050 Trở thành trung tâm nông nghiệp hiện đại và du lịch sinh thái của vùng đồng bằng sông Cửu Long, là địa phương thuộc nhóm dẫn đầu cả nước trong một số lĩnh vực nông nghiệp, phát triển công nghiệp tiên tiến." }
+};
+
+const HB_Q = [
+  { k: "nd", label: "Nhà đầu tư", opts: [["tn", "Trong nước"], ["nn", "Nước ngoài, hoặc doanh nghiệp có trên 50% vốn nước ngoài"]] },
+  { k: "dd", label: "Dự án đặt ở đâu", opts: [["ngoai", "Ngoài KCN (kể cả trong cụm công nghiệp)"], ["kcn", "Trong KCN — nhà đầu tư thứ cấp"], ["kcn_ht", "Đầu tư hạ tầng KCN"]] },
+  { k: "dat", label: "Đất thực hiện dự án", opts: [["giao", "Nhà nước giao, cho thuê (đất công, đấu giá, đấu thầu)"], ["thoathuan", "Tự thỏa thuận nhận chuyển nhượng, thuê, góp vốn"], ["dangco", "Đã có quyền sử dụng đất"], ["thuelai", "Thuê lại đất, nhà xưởng trong KCN, CCN"]] },
+  { k: "xd", label: "Có xây dựng công trình", opts: [["co", "Có"], ["khong", "Không — thuê nhà xưởng có sẵn"]] }
+];
+let hbState = { nd: "", dd: "", dat: "", xd: "", only: false };
+let hbQuery = "";
+
+function hbForms(codes) {
+  return codes.map(c => { const f = TT55_BY_CODE.get(c); return `<button type="button" class="hb-form" data-hb-form="${c}" title="${f ? f.t : ''}">Mẫu ${c}</button>`; }).join(' ');
+}
+function hbCard(o) {
+  return `<div class="hb-card">
+    <div class="hb-card-head"><b>${o.title}</b>${o.badge ? `<span class="hb-mode">${o.badge}</span>` : ''}</div>
+    ${o.lead ? `<p>${o.lead}</p>` : ''}
+    <dl class="hb-facts">
+      ${o.agency ? `<dt>Nộp hồ sơ tại</dt><dd>${o.agency}</dd>` : ''}
+      ${o.time ? `<dt>Thời hạn</dt><dd>${o.time}</dd>` : ''}
+      ${o.result ? `<dt>Kết quả</dt><dd>${o.result}</dd>` : ''}
+      ${o.forms ? `<dt>Mẫu văn bản</dt><dd>${hbForms(o.forms)} <span class="hb-muted">(Thông tư 55/2026/TT-BTC)</span></dd>` : ''}
+    </dl>
+    ${o.dossier ? `<h4>Hồ sơ</h4><ol class="hb-list">${o.dossier.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}
+    ${o.steps ? `<h4>Trình tự</h4><ol class="hb-steps">${o.steps.map(s => `<li><span class="hb-step-d">${s.d || ''}</span><span>${s.t}</span></li>`).join('')}</ol>` : ''}
+    ${o.legal ? `<h4>Căn cứ pháp lý</h4>${renderLegalList(o.legal)}` : ''}
+    ${o.note ? `<div class="note">${o.note}</div>` : ''}
+    ${o.proc ? `<button type="button" class="hb-go" data-hb-proc="${o.proc}" data-hb-mode="${o.procMode || 'ngoai'}">Xem bước ${o.proc} trong sơ đồ Quy trình →</button>` : ''}
+  </div>`;
+}
+function hbProc(code, mode) {
+  const [g, s] = code.split('.').map(n => Number(n) - 1);
+  const keep = processMode;
+  mode = mode || hbState.dd || 'ngoai';
+  processMode = mode;
+  const sub = effSub(g, s);
+  processMode = keep;
+  return `<div class="hb-card">
+    <div class="hb-card-head"><span class="hb-code">Bước ${code}</span><b>${sub.title}</b>${mode && mode !== 'ngoai' ? `<span class="hb-mode">${MODE_LABEL[mode]}</span>` : ''}</div>
+    ${sub.skip ? `<div class="note"><b>Không áp dụng:</b> ${sub.skip}</div>` : ''}
+    <p>${sub.summary}</p>
+    <dl class="hb-facts">
+      ${sub.authority ? `<dt>Cơ quan</dt><dd>${sub.authority}</dd>` : ''}
+      ${sub.duration ? `<dt>Thời hạn</dt><dd>${sub.duration}</dd>` : ''}
+      ${sub.when ? `<dt>Áp dụng khi</dt><dd>${sub.when}</dd>` : ''}
+    </dl>
+    <h4>Việc cần làm</h4><ol class="hb-list">${sub.tasks.map(t => `<li>${t}</li>`).join('')}</ol>
+    <h4>Căn cứ pháp lý</h4>${renderLegalList(sub.legal)}
+    ${sub.note ? `<div class="note">${sub.note}</div>` : ''}
+    <button type="button" class="hb-go" data-hb-proc="${code}" data-hb-mode="${mode || 'ngoai'}">Xem trong sơ đồ Quy trình →</button>
+  </div>`;
+}
+function hbDoc(id, label) { return `<button type="button" class="timeline-step-link" data-open-doc="${id}">${label}</button>`; }
+function hbGo(view, label) { return `<button type="button" class="timeline-step-link" data-hb-tab="${view}">${label}</button>`; }
+
+const HB_SECTIONS = [
+  /* ---------- PHẦN I ---------- */
+  { id: "hb-tinh", part: "I", num: "1.1", title: "Đồng Tháp — vị trí, quy mô, tầm nhìn", html: () => `
+    <ul>
+      <li>Từ <b>01/7/2025</b>, tỉnh Đồng Tháp và tỉnh Tiền Giang hợp nhất thành tỉnh Đồng Tháp (Nghị quyết 202/2025/QH15). Diện tích tự nhiên <b>5.938,64 km²</b>.</li>
+      <li>Vị trí: phía Bắc giáp Tây Ninh; Đông Bắc giáp TP. Hồ Chí Minh; phía Đông giáp Biển Đông; phía Nam giáp Vĩnh Long và Cần Thơ; phía Tây giáp An Giang; Tây Bắc giáp Campuchia (Quy hoạch tỉnh — QĐ 1410/QĐ-UBND).</li>
+      <li><b>Tầm nhìn 2050:</b> trung tâm nông nghiệp hiện đại và du lịch sinh thái của vùng ĐBSCL, phát triển công nghiệp tiên tiến.</li>
+      <li><b>Mục tiêu 2026–2030:</b> GRDP tăng bình quân 9,5%/năm (phấn đấu 10%); vốn đầu tư toàn xã hội khoảng 750–800 nghìn tỷ đồng; xuất khẩu 14,8 tỷ USD năm 2030; 22.500 doanh nghiệp thành lập mới; 12.200 căn nhà ở xã hội.</li>
+    </ul>
+    <h4>Căn cứ</h4>${renderLegalList([HB_LEGAL.qd1410])}
+    <p>Toàn văn: ${hbDoc('qd-1410-2026-dt', 'Quyết định 1410/QĐ-UBND điều chỉnh Quy hoạch tỉnh')} · số liệu tóm tắt ở ${hbGo('overview', 'trang Tổng quan')}.</p>` },
+  { id: "hb-khu", part: "I", num: "1.2", title: "Khu kinh tế, khu công nghiệp, cụm công nghiệp", html: () => { const g = dashGroups(); return `
+    <p>Theo Quy hoạch tỉnh (QĐ 1410/QĐ-UBND): <b>${g.kcn.length} KCN</b> (${fmtHa(g.kcnHa)} ha, trong đó ${g.kcnG[0].n} KCN đang hoạt động, ${g.kcnG[2].n} KCN ưu tiên kêu gọi đầu tư), <b>${g.ccn.length} CCN</b> (${fmtHa(g.ccnHa)} ha) và <b>2 khu kinh tế</b> (KKT cửa khẩu Đồng Tháp, KKT ven biển Gò Công).</p>
+    <ul>
+      <li><b>Đầu mối dự án trong KCN, khu kinh tế:</b> Ban Quản lý Khu kinh tế tỉnh Đồng Tháp — thành lập theo Quyết định 1548/QĐ-TTg ngày 17/7/2025 trên cơ sở hợp nhất Ban Quản lý các KCN Tiền Giang và Ban Quản lý Khu kinh tế Đồng Tháp.</li>
+      <li><b>Dự án trong CCN:</b> làm thủ tục như dự án ngoài KCN (Sở Tài chính, các sở chuyên ngành); đất thuê lại của chủ đầu tư hạ tầng CCN.</li>
+      <li><b>Ưu đãi:</b> dự án trong KCN, CCN hưởng như địa bàn khó khăn; trong khu kinh tế hưởng như địa bàn đặc biệt khó khăn (khoản 7 Điều 22 NĐ 96/2026).</li>
+    </ul>
+    <p>Tra từng khu, cụm (vị trí, diện tích, tình trạng): ${hbGo('incentive', 'bảng 106 khu, cụm trong tab Ưu đãi theo địa bàn')}.</p>`; } },
+  { id: "hb-diaban", part: "I", num: "1.3", title: "Địa bàn ưu đãi đầu tư cấp xã", html: () => { const a = INCENTIVE_DATA.find(x => x.id === 'dbkk'), b = INCENTIVE_DATA.find(x => x.id === 'kk'); return `
+    <p>Quyết định 1717/QĐ-UBND (12/6/2026) công bố <b>${a.communes.length} xã, phường đặc biệt khó khăn</b> và <b>${b.communes.length} xã, phường khó khăn</b>. Gõ tên xã ở ${hbGo('incentive', 'tab Ưu đãi theo địa bàn')} để biết mức ưu đãi; dùng ${hbGo('wizard', 'Sơ đồ tra cứu nhanh')} để tính ưu đãi thuế, tiền thuê đất theo ngành và địa bàn.</p>`; } },
+
+  /* ---------- PHẦN II ---------- */
+  { id: "hb-luudo", part: "II", num: "2.1", title: "Lưu đồ tổng thể thực hiện dự án", html: () => `
+    <p>Dự án đầu tư ngoài ngân sách đi qua 7 bước chính. Thứ tự có thể đổi và nhiều bước làm song song; số ngày là thời hạn giải quyết của cơ quan nhà nước (ngày làm việc).</p>
+    <ol class="hb-flow">${PROCESS_DATA.map((g, i) => `<li><button type="button" class="hb-flow-btn" data-hb-proc="${i + 1}.1" data-hb-mode="ngoai"><span class="hb-flow-n">${i + 1}</span><span class="hb-flow-t">${g.title}</span><span class="hb-flow-d">${g.days || ''}</span></button></li>`).join('')}</ol>
+    <p>Sơ đồ đầy đủ, chuyển được giữa 3 trường hợp (ngoài KCN, trong KCN, hạ tầng KCN): ${hbGo('process', 'tab Quy trình thực hiện dự án')}.</p>` },
+  { id: "hb-vanban", part: "II", num: "2.2", title: "Văn bản pháp luật áp dụng", html: () => `
+    <p>Danh mục tự động lấy từ kho văn bản của trang (${DATA.length} văn bản, có trạng thái hiệu lực). Bấm tên văn bản để mở nội dung tóm tắt và file PDF.</p>
+    ${LAW_FIELDS.map(f => `<details class="hb-law"><summary>${f.label} <span class="hb-count">${f.ids.filter(id => DATA_BY_ID.has(id)).length}</span></summary><ul>${f.ids.filter(id => DATA_BY_ID.has(id)).map(id => { const d = DATA_BY_ID.get(id); return `<li>${hbDoc(id, d.code)} — ${d.title} ${statusPill(d)}</li>`; }).join('')}</ul></details>`).join('')}` },
+  { id: "hb-quyhoach", part: "II", num: "2.3", title: "Quy hoạch và cách tra cứu khi chọn địa điểm", html: () => `
+    <p>Dự án phải phù hợp quy hoạch mới được chấp thuận chủ trương hoặc cấp Giấy chứng nhận đăng ký đầu tư (điểm c khoản 3 Điều 39 NĐ 96/2026). Nên kiểm tra theo thứ tự:</p>
+    <ol class="hb-list">
+      <li><b>Quy hoạch tỉnh</b> — Quyết định 1410/QĐ-UBND và 30 phụ lục: khu kinh tế (PL II), KCN (PL III), CCN (PL IV), dự án ưu tiên (PL XXIX). ${hbDoc('qd-1410-2026-dt', 'Mở văn bản')}</li>
+      <li><b>Quy hoạch đô thị và nông thôn</b> (quy hoạch chung, phân khu, chi tiết) — hỏi Sở Xây dựng hoặc UBND cấp xã nơi có đất. Đấu giá dự án nhà ở, đấu thầu dự án khu đô thị chỉ cần quy hoạch phân khu (hoặc quy hoạch chung nếu không phải lập phân khu) hoặc quy hoạch chi tiết (khoản 5, 6 Điều 4 NQ 254/2025/QH15).</li>
+      <li><b>Kế hoạch sử dụng đất</b> — kế hoạch sử dụng đất hằng năm cấp huyện đã duyệt được dùng tiếp đến khi có kế hoạch cấp xã (NĐ 151/2025/NĐ-CP). Hỏi Sở Nông nghiệp và Môi trường hoặc UBND cấp xã.</li>
+      <li><b>Khu đất có trong danh mục</b> thu hồi, đấu giá, đấu thầu của tỉnh không — Nghị quyết 46/2026/NQ-HĐND (danh mục khu đất đấu thầu), tiêu chí tại Nghị quyết 40/2026/NQ-HĐND. ${hbDoc('nq-40-46-2026-dt', 'Mở văn bản')}</li>
+    </ol>
+    <div class="note">Quy trình đưa khu đất vào Danh mục dự án thu hút đầu tư theo 3 trường hợp hiện trạng đất: ${hbDoc('so-tay-dau-tu', 'Sổ tay đất đai của Sở Tài chính')}.</div>` },
+  { id: "hb-hinhthuc", part: "II", num: "2.4", title: "Hình thức đầu tư và khi nào phải có Giấy chứng nhận đăng ký đầu tư", html: () => `
+    <ul>
+      <li><b>5 hình thức đầu tư:</b> thành lập tổ chức kinh tế; góp vốn, mua cổ phần, mua phần vốn góp; thực hiện dự án đầu tư; hợp đồng BCC; hình thức mới theo quy định của Chính phủ (Điều 18).</li>
+      <li><b>Phải cấp IRC:</b> dự án của nhà đầu tư nước ngoài và của tổ chức kinh tế có trên 50% vốn nước ngoài. <b>Không bắt buộc:</b> dự án của nhà đầu tư trong nước — có thể xin cấp nếu có nhu cầu (Điều 26).</li>
+      <li>Dự án thuộc diện chấp thuận chủ trương thì nhà đầu tư trong nước triển khai sau khi có quyết định chấp thuận chủ trương (khoản 3 Điều 26).</li>
+    </ul>
+    <h4>Căn cứ</h4>${renderLegalList([HB_LEGAL.dieu18, HB_LEGAL.dieu26])}` },
+  { id: "hb-nn", part: "II", num: "2.5", title: "Lưu ý cho nhà đầu tư nước ngoài", applies: s => s.nd === 'nn' ? true : s.nd === 'tn' ? false : null, html: () => `
+    <ul>
+      <li>Được áp dụng điều kiện tiếp cận thị trường như nhà đầu tư trong nước, trừ ngành, nghề thuộc Danh mục hạn chế do Chính phủ công bố (Điều 8).</li>
+      <li>Được <b>thành lập doanh nghiệp trước</b>, rồi làm IRC; phải đáp ứng điều kiện tiếp cận thị trường khi thành lập doanh nghiệp (khoản 2 Điều 19).</li>
+      <li>Doanh nghiệp có trên 50% vốn nước ngoài khi đầu tư tiếp phải làm thủ tục như nhà đầu tư nước ngoài (khoản 1 Điều 20).</li>
+      <li>Góp vốn, mua cổ phần vào doanh nghiệp Việt Nam: đăng ký theo Mẫu ${hbForms(['I.1.13'])}.</li>
+      <li>Chuyên gia, nhà quản lý nước ngoài cần giấy phép lao động theo <b>NĐ 219/2025/NĐ-CP</b> (thay NĐ 152/2020 từ 07/8/2025) — xem bước 6.3.</li>
+    </ul>
+    <h4>Căn cứ</h4>${renderLegalList([HB_LEGAL.dieu8, HB_LEGAL.dieu19k2, HB_LEGAL.dieu20k1])}` },
+  { id: "hb-uudai", part: "II", num: "2.6", title: "Ưu đãi, hỗ trợ đầu tư tại Đồng Tháp", html: () => `
+    <ul>
+      <li><b>Ưu đãi theo ngành và địa bàn</b> (thuế TNDN, miễn giảm tiền thuê đất, thuế nhập khẩu): tính tự động ở ${hbGo('wizard', 'Sơ đồ tra cứu nhanh')}; danh sách xã ở ${hbGo('incentive', 'tab Ưu đãi theo địa bàn')}.</li>
+      <li><b>Dự án xã hội hóa, phi lợi nhuận:</b> miễn tiền thuê đất theo khu vực, lĩnh vực — ${hbDoc('nq-56-2026-dt', 'Nghị quyết 56/2026/NQ-HĐND')}.</li>
+      <li><b>Nhà ở xã hội:</b> hỗ trợ 50% chi phí hạ tầng kỹ thuật (tối đa 05 tỷ đồng/dự án), 100% phí, lệ phí — ${hbDoc('dt-nha-o-xa-hoi', 'Nghị quyết 43/2026/NQ-HĐND')}.</li>
+      <li><b>Quỹ Hỗ trợ đầu tư</b> cho dự án công nghệ cao, R&D: ${hbDoc('quy-ho-tro-dau-tu', 'Nghị định 182/2024/NĐ-CP')}.</li>
+    </ul>` },
+  { id: "hb-mau", part: "II", num: "2.7", title: "Mẫu văn bản dùng cho nhà đầu tư (Thông tư 55/2026/TT-BTC)", html: () => `
+    <p>Thông tư 55/2026/TT-BTC (15/5/2026) thay Thông tư 03/2021/TT-BKHĐT. Cột “Căn cứ” là điều, khoản của Nghị định 96/2026/NĐ-CP. <a href="${HB_DOC.TT55}" download>Tải toàn văn Thông tư và các mẫu (file Word)</a>.</p>
+    <input type="search" id="hbFormSearch" class="hb-input" placeholder="Lọc mẫu: điều chỉnh, gia hạn, chuyển nhượng, báo cáo…" autocomplete="off" />
+    <div class="zone-table-wrap"><table class="timeline-table hb-form-table"><thead><tr><th>Mẫu</th><th>Tên văn bản</th><th>Căn cứ (NĐ 96/2026)</th><th>Nhóm</th></tr></thead>
+    <tbody>${TT55_FORMS.map(f => `<tr id="hb-form-${f.c.replace(/\./g, '-')}" data-hb-form-row="${normalizeVN(f.c + ' ' + f.t + ' ' + f.g)}"><td><b>${f.c}</b></td><td>${f.t}</td><td>${f.b}</td><td>${f.g}</td></tr>`).join('')}</tbody></table></div>` },
+
+  /* ---------- PHẦN III ---------- */
+  { id: "hb-lotrinh", part: "III", num: "3.1", title: "Chọn đúng trường hợp của dự án", html: () => `
+    <p>Trả lời 4 câu hỏi ở khung <b>“Sổ tay của tôi”</b> — sổ tay sẽ đánh dấu mục nào <span class="hb-tag hb-yes">Áp dụng</span>, <span class="hb-tag hb-maybe">Tùy trường hợp</span> hay <span class="hb-tag hb-no">Không áp dụng</span>, và lập danh sách việc cần làm để in.</p>
+    <ul>
+      <li><b>Ngoài KCN:</b> đầu mối Sở Tài chính; đất do Nhà nước giao, cho thuê hoặc tự thỏa thuận.</li>
+      <li><b>Trong KCN (thứ cấp):</b> đầu mối Ban Quản lý Khu kinh tế tỉnh; thuê lại đất có hạ tầng; có thể chọn thủ tục đầu tư đặc biệt (mục 3.6).</li>
+      <li><b>Hạ tầng KCN:</b> luôn phải chấp thuận chủ trương của UBND tỉnh (khoản 14 Điều 24 Luật Đầu tư); Nhà nước thu hồi, giao, cho thuê đất.</li>
+    </ul>` },
+  { id: "hb-ctdt", part: "III", num: "3.2", title: "Chấp thuận chủ trương đầu tư (thẩm quyền Chủ tịch UBND tỉnh)", time: "17 ngày làm việc",
+    applies: s => s.dd === 'kcn_ht' ? true : s.dat === 'thoathuan' ? true : (s.dat === 'giao' || s.dat === 'dangco') ? 'maybe' : (s.dat === 'thuelai' || s.dd === 'kcn') ? 'maybe' : null,
+    html: () => hbCard({
+      title: "Chấp thuận chủ trương đầu tư",
+      lead: "Áp dụng cho dự án thuộc Điều 24 Luật Đầu tư — thường gặp: dự án đề nghị Nhà nước giao đất, cho thuê đất không qua đấu giá, đấu thầu; dự án chuyển mục đích sử dụng đất phải có văn bản cho phép; đầu tư hạ tầng KCN, CCN; khu đô thị, nhà ở (khoản 2 Điều 35 NĐ 96/2026). Kiểm tra nhanh dự án có thuộc diện không ở bước 2.1.",
+      agency: "Sở Tài chính (dự án ngoài KCN) · Ban Quản lý Khu kinh tế tỉnh (dự án trong KCN, khu kinh tế) — Chủ tịch UBND tỉnh quyết định",
+      time: "<b>17 ngày làm việc</b>: 14 ngày thẩm định kể từ ngày nhận hồ sơ hợp lệ (đã gồm 02 ngày gửi lấy ý kiến và 07 ngày các sở góp ý) + 03 ngày Chủ tịch UBND tỉnh quyết định",
+      result: "Quyết định chấp thuận chủ trương đầu tư (Mẫu I.2.1) hoặc Quyết định chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư (Mẫu I.2.3)",
+      forms: ["I.1.1", "I.1.3"],
+      dossier: [
+        "Văn bản đề nghị thực hiện dự án đầu tư, gồm cả cam kết chịu mọi chi phí, rủi ro nếu dự án không được chấp thuận (Mẫu I.1.1).",
+        "Tài liệu về tư cách pháp lý của nhà đầu tư.",
+        "Tài liệu chứng minh năng lực tài chính: báo cáo tài chính 02 năm gần nhất, hoặc cam kết hỗ trợ tài chính của công ty mẹ / tổ chức tài chính, bảo lãnh năng lực tài chính, tài liệu khác.",
+        "Đề xuất dự án đầu tư (Mẫu I.1.3): mục tiêu, quy mô, vốn và phương án huy động vốn, địa điểm, thời hạn, tiến độ, hiện trạng và nhu cầu sử dụng đất, lao động, đề xuất ưu đãi, hiệu quả kinh tế - xã hội, đánh giá sơ bộ tác động môi trường (nếu có). Được nộp báo cáo nghiên cứu tiền khả thi thay thế nếu pháp luật xây dựng yêu cầu lập.",
+        "Nếu không đề nghị Nhà nước giao, cho thuê, chuyển mục đích sử dụng đất: bản sao giấy tờ về quyền sử dụng đất hoặc tài liệu xác định quyền sử dụng địa điểm.",
+        "Giải trình công nghệ (dự án thuộc diện thẩm định công nghệ); hợp đồng BCC (nếu đầu tư theo BCC); tài liệu khác (nếu có).",
+        "Đề xuất chấp thuận đồng thời nhà đầu tư: bản sao giấy tờ quyền sử dụng đất (nhà đầu tư đang có đất) hoặc văn bản chấp thuận việc thỏa thuận nhận quyền sử dụng đất (khoản 3 Điều 32)."
+      ],
+      steps: [
+        { d: "Ngày 0", t: "Nhà đầu tư nộp 01 bộ hồ sơ kèm bản điện tử cho cơ quan đăng ký đầu tư." },
+        { d: "≤ 02 ngày", t: "Cơ quan đăng ký đầu tư gửi hồ sơ lấy ý kiến các sở, UBND cấp xã nơi thực hiện dự án; khu vực ảnh hưởng quốc phòng, an ninh thì lấy ý kiến Bộ Chỉ huy quân sự tỉnh, Công an tỉnh." },
+        { d: "≤ 07 ngày", t: "Các cơ quan được hỏi gửi ý kiến thẩm định; cơ quan môi trường cấp tỉnh có ý kiến về đánh giá sơ bộ tác động môi trường (nếu dự án thuộc diện)." },
+        { d: "≤ 14 ngày", t: "Cơ quan đăng ký đầu tư lập báo cáo thẩm định trình Chủ tịch UBND tỉnh (tính từ ngày nhận hồ sơ hợp lệ)." },
+        { d: "+ 03 ngày", t: "Chủ tịch UBND tỉnh xem xét, quyết định chấp thuận chủ trương đầu tư." }
+      ],
+      legal: [HB_LEGAL.nd96d32k1, HB_LEGAL.nd96d35],
+      proc: "2.2"
+    }) },
+  { id: "hb-lcndt", part: "III", num: "3.3", title: "Lựa chọn nhà đầu tư: đấu giá, đấu thầu, chấp thuận nhà đầu tư",
+    applies: s => s.dat === 'giao' ? true : (s.dat === 'thoathuan' || s.dat === 'dangco') ? 'maybe' : s.dd === 'kcn_ht' ? true : null,
+    html: () => `
+    <p>Theo Điều 23 Luật Đầu tư, có 3 cách chọn nhà đầu tư cho dự án có sử dụng đất. Đấu giá, đấu thầu làm sau khi có chủ trương (trừ dự án không thuộc diện chủ trương).</p>
+    <div class="zone-table-wrap"><table class="timeline-table"><thead><tr><th>Hình thức</th><th>Khi nào</th><th>Văn bản hướng dẫn</th></tr></thead><tbody>
+      <tr><td><b>Đấu giá quyền sử dụng đất</b></td><td>Đất công đã thu hồi, đất sạch thuộc diện đấu giá</td><td>Luật Đất đai, NĐ 102/2024 (Điều 55); ${hbDoc('luat-dau-gia', 'Luật Đấu giá tài sản')}</td></tr>
+      <tr><td><b>Đấu thầu lựa chọn nhà đầu tư</b></td><td>Dự án khu đô thị, khu dân cư nông thôn thuộc danh mục khu đất đấu thầu của HĐND tỉnh; dự án ngành, lĩnh vực phải đấu thầu</td><td>${hbDoc('nd-274-2026', 'NĐ 274/2026/NĐ-CP')}; ${hbDoc('nq-40-46-2026-dt', 'NQ 40, 46/2026/NQ-HĐND')}</td></tr>
+      <tr><td><b>Chấp thuận nhà đầu tư</b></td><td>Đấu giá 02 lần không thành; chỉ 01 nhà đầu tư đáp ứng mời quan tâm (thủ tục riêng, Mẫu ${hbForms(['I.1.4'])}); hoặc chủ trương đồng thời chấp thuận nhà đầu tư khi nhà đầu tư đang có đất, tự nhận chuyển nhượng đất nông nghiệp, dự án trong KCN, dự án được giao đất không đấu giá, đấu thầu</td><td>Khoản 3, 4 Điều 23 Luật Đầu tư; Điều 30, 31 NĐ 96/2026</td></tr>
+    </tbody></table></div>
+    ${hbCard({
+      title: "Thủ tục chấp thuận nhà đầu tư (đấu giá 02 lần không thành / chỉ 01 nhà đầu tư đáp ứng)",
+      agency: "Sở Tài chính (cơ quan đăng ký đầu tư) — Chủ tịch UBND tỉnh quyết định",
+      time: "Cơ quan tổ chức đấu giá, đấu thầu thông báo trong 05 ngày làm việc; sau đó thẩm định 14 ngày (gồm 02 ngày gửi lấy ý kiến, 07 ngày góp ý) + 03 ngày quyết định",
+      result: "Quyết định chấp thuận nhà đầu tư (Mẫu I.2.4)",
+      forms: ["I.1.4"],
+      dossier: ["Văn bản đề nghị chấp thuận nhà đầu tư (Mẫu I.1.4).", "Tài liệu tư cách pháp lý, năng lực tài chính, giải trình công nghệ, hợp đồng BCC, tài liệu khác (các điểm b, c, e, g, h khoản 1 Điều 32 NĐ 96/2026)."],
+      legal: [HB_LEGAL.dieu23, HB_LEGAL.nd96d30k4]
+    })}
+    <div class="note">Trình tự chi tiết theo hiện trạng khu đất (đất công sạch → đấu giá; đất dân → đấu thầu hoặc nhà đầu tư tự thỏa thuận): ${hbDoc('so-tay-dau-tu', 'Sổ tay quy trình đưa khu đất vào Danh mục')}.</div>` },
+  { id: "hb-erc", part: "III", num: "3.4", title: "Thành lập doanh nghiệp (ERC)", time: "03 ngày làm việc",
+    applies: s => s.nd === 'nn' ? true : s.nd === 'tn' ? 'maybe' : null,
+    html: () => hbProc('2.3') },
+  { id: "hb-irc", part: "III", num: "3.5", title: "Cấp Giấy chứng nhận đăng ký đầu tư (IRC)", time: "05 hoặc 10 ngày làm việc",
+    applies: s => s.nd === 'nn' ? true : s.nd === 'tn' ? false : null,
+    html: () => hbCard({
+      title: "Giấy chứng nhận đăng ký đầu tư",
+      lead: "Bắt buộc với nhà đầu tư nước ngoài và doanh nghiệp có trên 50% vốn nước ngoài; nhà đầu tư trong nước làm khi có nhu cầu (Điều 26 Luật Đầu tư).",
+      agency: "Sở Tài chính (ngoài KCN) · Ban Quản lý Khu kinh tế tỉnh (trong KCN, khu kinh tế)",
+      time: "<b>05 ngày làm việc</b> nếu dự án đã có quyết định chấp thuận chủ trương, đã trúng đấu giá, trúng thầu hoặc được chấp thuận nhà đầu tư · <b>10 ngày làm việc</b> nếu dự án không thuộc diện chấp thuận chủ trương",
+      result: "Giấy chứng nhận đăng ký đầu tư (Mẫu I.2.6)",
+      forms: ["I.1.1", "I.1.3", "I.1.5"],
+      dossier: [
+        "Dự án không thuộc diện chủ trương: hồ sơ như khoản 1 Điều 32 NĐ 96/2026 (văn bản đề nghị Mẫu I.1.1, tư cách pháp lý, năng lực tài chính, đề xuất dự án Mẫu I.1.3, giấy tờ địa điểm…). Dự án đã hoạt động thì thay đề xuất dự án bằng báo cáo tình hình thực hiện (Mẫu I.1.9).",
+        "Dự án đã trúng đấu giá, trúng thầu hoặc được chấp thuận nhà đầu tư: văn bản đề nghị cấp IRC (Mẫu I.1.5).",
+        "Dự án đã có quyết định chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư: cơ quan đăng ký đầu tư tự cấp IRC căn cứ quyết định."
+      ],
+      steps: [{ d: "Điều kiện", t: "Không thuộc ngành cấm; có địa điểm xác định; phù hợp quy hoạch; đáp ứng suất đầu tư, lao động do UBND tỉnh quy định (nếu có); đáp ứng điều kiện tiếp cận thị trường với nhà đầu tư nước ngoài; điều kiện công nghệ (nếu có)." }],
+      legal: [HB_LEGAL.dieu26, HB_LEGAL.nd96d38, HB_LEGAL.nd96d39],
+      proc: "2.4"
+    }) },
+  { id: "hb-dacbiet", part: "III", num: "3.6", title: "Thủ tục đầu tư đặc biệt (dự án trong KCN, khu kinh tế)", time: "15 ngày làm việc",
+    applies: s => s.dd === 'kcn' ? 'maybe' : (s.dd === 'ngoai' || s.dd === 'kcn_ht') ? false : null,
+    html: () => hbCard({
+      title: "Đăng ký đầu tư theo thủ tục đặc biệt — nhà đầu tư tự chọn",
+      lead: "Dự án trong KCN, khu chế xuất, khu công nghệ cao, khu chức năng trong khu kinh tế (trừ dự án phải chấp thuận chủ trương) được chọn thủ tục này: <b>không phải</b> chấp thuận chủ trương, thẩm định công nghệ, lập ĐTM, lập quy hoạch chi tiết, xin giấy phép xây dựng và các thủ tục chấp thuận về xây dựng, PCCC — thay bằng <b>cam kết</b> của nhà đầu tư.",
+      agency: "Ban Quản lý Khu kinh tế tỉnh Đồng Tháp",
+      time: "<b>15 ngày làm việc</b> kể từ ngày nhận hồ sơ",
+      result: "Giấy chứng nhận đăng ký đầu tư kèm cam kết của nhà đầu tư (gửi đồng thời cơ quan quản lý trật tự xây dựng, khoa học công nghệ, môi trường, PCCC của tỉnh)",
+      forms: ["I.1.1", "I.1.3"],
+      dossier: [
+        "Tài liệu theo các điểm a, b, c, d, đ, g, h khoản 1 Điều 32 NĐ 96/2026.",
+        "Văn bản đề nghị thực hiện dự án có <b>cam kết</b> đáp ứng điều kiện, tiêu chuẩn, quy chuẩn về xây dựng, môi trường, chuyển giao công nghệ, PCCC; kèm đánh giá sơ bộ sự phù hợp của dự án.",
+        "Đề xuất dự án có nội dung nhận dạng, dự báo tác động môi trường và biện pháp giảm thiểu (thay đánh giá sơ bộ tác động môi trường)."
+      ],
+      steps: [
+        { d: "≤ 15 ngày", t: "Ban Quản lý đánh giá hồ sơ (phù hợp quy hoạch phân khu KCN, tư cách và kinh nghiệm nhà đầu tư, nhu cầu đất, tiến độ, cam kết, ưu đãi) và cấp IRC." },
+        { d: "Trước khởi công", t: "Gửi thông báo khởi công kèm báo cáo kinh tế - kỹ thuật và báo cáo kết quả thẩm tra (an toàn công trình, môi trường, PCCC) cho cơ quan quản lý trật tự xây dựng và Ban Quản lý." }
+      ],
+      legal: [HB_LEGAL.dieu28, HB_LEGAL.dieu28k3, HB_LEGAL.nd96d47],
+      note: "Nhà đầu tư chịu hoàn toàn trách nhiệm nếu không thực hiện đúng cam kết. Không áp dụng cho dự án hạ tầng KCN (khoản 14 Điều 24 Luật Đầu tư)."
+    }) },
+  { id: "hb-dat", part: "III", num: "3.7", title: "Thủ tục đất đai", applies: s => s.dat || s.dd ? true : null,
+    html: s => `
+    <div class="note">Từ <b>15/7/2026</b>, Chủ tịch UBND cấp xã quyết định cho thuê đất trả tiền hằng năm, giao đất không thu tiền và chấp thuận việc thỏa thuận nhận quyền sử dụng đất cho các trường hợp này — trừ dự án có phần đất giao có thu tiền hoặc thuê trả tiền một lần (${hbDoc('dt-qd-72-2026', 'QĐ 72/2026/QĐ-UBND')}). Nhà đầu tư được chọn trả tiền thuê đất một lần hoặc hằng năm (${hbDoc('nq-254-2025', 'NQ 254/2025/QH15')}).</div>
+    ${(!s.dat || s.dat === 'giao' || s.dd === 'kcn_ht') ? hbProc('3.1') : ''}
+    ${(!s.dat || s.dat === 'thoathuan' || s.dat === 'dangco') ? hbProc('3.2') : ''}
+    ${(!s.dat || s.dat === 'thuelai' || s.dd === 'kcn') ? hbProc('3.3', 'kcn') : ''}` },
+  { id: "hb-mt", part: "III", num: "3.8", title: "Thủ tục môi trường", applies: s => (s.dd || s.dat) ? true : null,
+    html: () => ['4.1', '4.2', '4.3', '4.4'].map(c => hbProc(c)).join('') },
+  { id: "hb-xd", part: "III", num: "3.9", title: "Quy hoạch tổng mặt bằng, xây dựng, nghiệm thu", time: "16 + 12 ngày",
+    applies: s => s.xd === 'co' ? true : s.xd === 'khong' ? false : null,
+    html: s => `${s.dd === 'kcn' ? '' : hbProc('5.1')}${hbProc('5.2', s.dd === 'kcn' ? 'kcn' : 'ngoai')}${hbProc('5.4', s.dd === 'kcn' ? 'kcn' : 'ngoai')}` },
+  { id: "hb-pccc", part: "III", num: "3.10", title: "Phòng cháy, chữa cháy", time: "06 ngày làm việc",
+    applies: s => s.xd === 'co' ? true : s.xd === 'khong' ? 'maybe' : null,
+    html: () => hbProc('5.3') },
+  { id: "hb-ht", part: "III", num: "3.11", title: "Đầu tư xây dựng, kinh doanh hạ tầng KCN",
+    applies: s => s.dd === 'kcn_ht' ? true : s.dd ? false : null,
+    html: () => `<p>Các bước khác biệt so với dự án thông thường (điều kiện chủ đầu tư hạ tầng tại Điều 9, 10 NĐ 35/2022/NĐ-CP; xem đầy đủ ở ${hbGo('process', 'tab Quy trình')} → “Đầu tư hạ tầng KCN”).</p>${hbProc('2.2', 'kcn_ht')}${hbProc('3.1', 'kcn_ht')}${hbProc('5.2', 'kcn_ht')}` },
+  { id: "hb-hoatdong", part: "III", num: "3.12", title: "Đi vào hoạt động: giấy phép ngành, thuế, lao động",
+    applies: s => (s.dd || s.dat) ? true : null,
+    html: s => `${hbProc('6.1')}${hbProc('6.2')}${s.nd === 'tn' ? '' : hbProc('6.3', s.dd === 'kcn' ? 'kcn' : 'ngoai')}` },
+  { id: "hb-sau", part: "III", num: "3.13", title: "Sau khi được cấp phép: báo cáo, điều chỉnh, gia hạn, chấm dứt",
+    applies: s => (s.dd || s.dat) ? true : null,
+    html: () => `${hbProc('7.1')}
+    <ul>
+      <li><b>Báo cáo định kỳ</b> trên Hệ thống thông tin quốc gia về đầu tư: báo cáo quý (Mẫu ${hbForms(['I.3.1'])}), báo cáo năm (Mẫu ${hbForms(['I.3.2'])}); dự án không cấp IRC báo cáo trước khi thực hiện (Mẫu ${hbForms(['I.3.3'])}).</li>
+      <li><b>Điều chỉnh dự án:</b> Mẫu ${hbForms(['I.1.8'])} (chung); chuyển nhượng dự án ${hbForms(['I.1.8.a'])}; góp vốn bằng quyền sử dụng đất ${hbForms(['I.1.8.e'])}; chậm bàn giao đất ${hbForms(['I.1.6'])}; cập nhật địa điểm theo đơn vị hành chính mới ${hbForms(['I.1.7'])}.</li>
+      <li><b>Gia hạn, ngừng, chấm dứt:</b> ${hbForms(['I.1.10', 'I.1.11', 'I.1.12'])}.</li>
+    </ul>` },
+
+  /* ---------- PHỤ LỤC ---------- */
+  { id: "hb-thoihan", part: "PL", num: "PL1", title: "Bảng thời hạn giải quyết (ngày làm việc)", html: () => `
+    <div class="zone-table-wrap"><table class="timeline-table"><thead><tr><th>Thủ tục</th><th>Thời hạn</th><th>Căn cứ</th></tr></thead><tbody>
+      <tr><td>Cung cấp thông tin dự án, Danh mục khi nhà đầu tư đề nghị</td><td>05 ngày</td><td>Khoản 2 Điều 8 NĐ 96/2026</td></tr>
+      <tr><td>Chấp thuận chủ trương đầu tư (Chủ tịch UBND tỉnh)</td><td>14 + 03 ngày</td><td>Khoản 7, 8 Điều 35 NĐ 96/2026</td></tr>
+      <tr><td>Chấp thuận nhà đầu tư</td><td>05 ngày thông báo; 14 + 03 ngày</td><td>Khoản 4 Điều 30, Điều 31 NĐ 96/2026</td></tr>
+      <tr><td>IRC — dự án đã có chủ trương / trúng đấu giá, trúng thầu</td><td>05 ngày</td><td>Điều 38 NĐ 96/2026</td></tr>
+      <tr><td>IRC — dự án không thuộc diện chủ trương</td><td>10 ngày</td><td>Khoản 3 Điều 39 NĐ 96/2026</td></tr>
+      <tr><td>IRC — thủ tục đầu tư đặc biệt</td><td>15 ngày</td><td>Khoản 5 Điều 47 NĐ 96/2026</td></tr>
+      <tr><td>Thành lập doanh nghiệp (ERC)</td><td>03 ngày</td><td>Luật Doanh nghiệp</td></tr>
+      <tr><td>Chấp thuận thỏa thuận nhận quyền sử dụng đất; đăng ký biến động</td><td>15 ngày; 15 ngày</td><td>Theo hướng dẫn thủ tục của tỉnh</td></tr>
+      <tr><td>Thông báo thu hồi đất trước khi quyết định</td><td>60 ngày (nông nghiệp) / 120 ngày (phi nông nghiệp)</td><td>Khoản 9 Điều 3 NQ 254/2025/QH15 (theo Sổ tay đất đai)</td></tr>
+      <tr><td>Thẩm định Báo cáo nghiên cứu khả thi; thẩm định PCCC; kiểm tra nghiệm thu</td><td>16; 06; 12 ngày</td><td>Xem bước 5.2–5.4 Quy trình</td></tr>
+    </tbody></table></div>
+    <p>Tổng thời gian theo tình huống mẫu: ${hbGo('process', 'Lộ trình mẫu ở tab Quy trình')}.</p>` },
+  { id: "hb-daumoi", part: "PL", num: "PL2", title: "Cơ quan đầu mối theo từng việc", html: () => `
+    <div class="zone-table-wrap"><table class="timeline-table"><thead><tr><th>Cơ quan</th><th>Việc chính</th></tr></thead><tbody>
+      <tr><td><b>Sở Tài chính</b></td><td>Xúc tiến đầu tư, Danh mục dự án thu hút đầu tư; chấp thuận chủ trương, chấp thuận nhà đầu tư, IRC (ngoài KCN); thành lập doanh nghiệp (ERC)</td></tr>
+      <tr><td><b>Ban Quản lý Khu kinh tế tỉnh</b></td><td>Dự án trong KCN, khu kinh tế: chủ trương, IRC, thủ tục đầu tư đặc biệt; thẩm định xây dựng, kiểm tra nghiệm thu; giấy phép lao động trong KCN</td></tr>
+      <tr><td><b>Sở Nông nghiệp và Môi trường</b></td><td>Giao đất, cho thuê đất thuộc thẩm quyền UBND tỉnh; ĐTM, giấy phép môi trường</td></tr>
+      <tr><td><b>UBND cấp xã</b></td><td>Cho thuê đất trả tiền hằng năm, giao đất không thu tiền, chấp thuận thỏa thuận nhận quyền sử dụng đất (QĐ 72/2026); đăng ký môi trường; quy hoạch tổng mặt bằng</td></tr>
+      <tr><td><b>Sở Xây dựng</b></td><td>Thông tin quy hoạch; thẩm định Báo cáo nghiên cứu khả thi; kiểm tra nghiệm thu; đấu nối đường tỉnh</td></tr>
+      <tr><td><b>Công an tỉnh</b></td><td>Thẩm định thiết kế, nghiệm thu về PCCC</td></tr>
+      <tr><td><b>Thuế tỉnh · Sở Nội vụ</b></td><td>Đăng ký thuế, ưu đãi thuế · giấy phép lao động người nước ngoài (ngoài KCN)</td></tr>
+    </tbody></table></div>` }
+];
+
+function hbApplies(sec) {
+  if (!sec.applies) return null;
+  const any = hbState.nd || hbState.dd || hbState.dat || hbState.xd;
+  if (!any) return null;
+  return sec.applies(hbState);
+}
+const HB_TAG = { true: '<span class="hb-tag hb-yes">Áp dụng</span>', maybe: '<span class="hb-tag hb-maybe">Tùy trường hợp</span>', false: '<span class="hb-tag hb-no">Không áp dụng</span>' };
+const HB_PART = { I: "Phần I. Thông tin chung về Đồng Tháp", II: "Phần II. Thông tin tham khảo chung", III: "Phần III. Hướng dẫn thủ tục chi tiết", PL: "Phụ lục" };
+
+function hbHighlight(root, q) {
+  if (!q) return;
+  const nq = normalizeVN(q);
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('script,style,button.ref-badge,.ref-quote,mark') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    const txt = n.nodeValue, nt = normalizeVN(txt);
+    let i = nt.indexOf(nq); if (i < 0) return;
+    const frag = document.createDocumentFragment(); let last = 0;
+    while (i >= 0) { frag.append(txt.slice(last, i)); const m = document.createElement('mark'); m.textContent = txt.slice(i, i + q.length); frag.append(m); last = i + q.length; i = nt.indexOf(nq, last); }
+    frag.append(txt.slice(last)); n.parentNode.replaceChild(frag, n);
+  });
+}
+
+function renderHandbook() {
+  const el = document.getElementById('handbookView');
+  const any = hbState.nd || hbState.dd || hbState.dat || hbState.xd;
+  const nq = normalizeVN(hbQuery.trim());
+  const rendered = HB_SECTIONS.map(sec => {
+    const ap = hbApplies(sec);
+    const body = sec.html(hbState);
+    const hide = (hbState.only && ap === false) || (nq && !normalizeVN(sec.title + ' ' + body.replace(/<[^>]+>/g, ' ')).includes(nq));
+    return { sec, ap, body, hide };
+  });
+  const shown = rendered.filter(r => !r.hide);
+  const plan = any ? rendered.filter(r => r.sec.part === 'III' && (r.ap === true || r.ap === 'maybe') && r.sec.id !== 'hb-lotrinh') : [];
+  let lastPart = '';
+  el.innerHTML = `
+  <div class="hb-wrap">
+    <aside class="hb-side">
+      <input type="search" id="hbSearch" class="hb-input" placeholder="Tìm trong sổ tay: PCCC, thuê đất, IRC, mẫu…" value="${hbQuery.replace(/"/g, '&quot;')}" autocomplete="off" />
+      <div class="hb-my">
+        <div class="hb-my-title">Sổ tay của tôi</div>
+        ${HB_Q.map(q => `<label class="hb-q"><span>${q.label}</span><select data-hb-q="${q.k}"><option value="">— Chọn —</option>${q.opts.map(([v, l]) => `<option value="${v}" ${hbState[q.k] === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')}
+        <label class="hb-only"><input type="checkbox" id="hbOnly" ${hbState.only ? 'checked' : ''} ${any ? '' : 'disabled'} /> Ẩn mục không áp dụng</label>
+        ${any ? '<button type="button" class="hb-reset" id="hbReset">Xóa lựa chọn</button>' : ''}
+      </div>
+      <nav class="hb-toc" aria-label="Mục lục sổ tay">${shown.map(r => { const p = r.sec.part !== lastPart ? `<div class="hb-toc-part">${HB_PART[r.sec.part]}</div>` : ''; lastPart = r.sec.part; return `${p}<a href="#${r.sec.id}" data-hb-jump="${r.sec.id}"><span class="hb-toc-n">${r.sec.num}</span>${r.sec.title}${r.ap === true ? ' <i class="hb-dot hb-yes"></i>' : r.ap === 'maybe' ? ' <i class="hb-dot hb-maybe"></i>' : ''}</a>`; }).join('') || '<div class="hb-muted">Không có mục nào khớp.</div>'}</nav>
+      <button type="button" class="hb-print" id="hbPrint">In / lưu PDF sổ tay</button>
+    </aside>
+    <div class="hb-main">
+      <header class="hb-head">
+        <h2>Sổ tay đầu tư tỉnh Đồng Tháp</h2>
+        <p>Hướng dẫn trình tự, thủ tục thực hiện dự án đầu tư ngoài ngân sách — cập nhật văn bản pháp luật đến <b>${HB_UPDATED}</b>. Bấm vào mã điều luật để xem trích dẫn nguyên văn.</p>
+        <div class="note">Tài liệu tham khảo, không thay thế hướng dẫn chuyên môn của các sở, ngành và văn bản pháp luật. Văn bản sắp thay đổi: <b>Luật Đất đai (sửa đổi)</b> hiệu lực 01/7/2027; <b>Luật 24/2026/QH16</b> sửa Luật Đầu tư hiệu lực 01/3/2027.</div>
+      </header>
+      ${plan.length ? `<section class="hb-plan"><h3>Việc cần làm cho dự án của bạn</h3><ol>${plan.map(r => `<li><a href="#${r.sec.id}" data-hb-jump="${r.sec.id}">${r.sec.num}. ${r.sec.title}</a> ${HB_TAG[r.ap]}${r.sec.time ? ` <span class="hb-muted">· ${r.sec.time}</span>` : ''}</li>`).join('')}</ol><p class="hb-muted">Dựa trên lựa chọn ở khung “Sổ tay của tôi”. Nhiều bước làm song song; bước “Tùy trường hợp” cần đối chiếu điều kiện trong từng mục.</p></section>` : ''}
+      ${nq ? `<div class="hb-muted hb-found">Tìm thấy <b>${shown.length}</b> mục có “${hbQuery.replace(/</g, '&lt;')}”.</div>` : ''}
+      ${(() => { let lp = ''; return shown.map(r => { const p = r.sec.part !== lp ? `<h2 class="hb-part">${HB_PART[r.sec.part]}</h2>` : ''; lp = r.sec.part; return `${p}<section class="hb-sec${r.ap === false ? ' hb-off' : ''}" id="${r.sec.id}"><h3><span class="hb-num">${r.sec.num}</span> ${r.sec.title} ${r.ap !== null && r.ap !== undefined ? HB_TAG[r.ap] : ''}<button type="button" class="hb-link" data-hb-copy="${r.sec.id}" title="Sao chép đường dẫn tới mục này">#</button></h3>${r.body}</section>`; }).join(''); })()}
+    </div>
+  </div>`;
+
+  const main = el.querySelector('.hb-main');
+  if (nq) hbHighlight(main, hbQuery.trim());
+  const s = el.querySelector('#hbSearch');
+  s.addEventListener('input', () => { hbQuery = s.value; renderHandbook(); const n = document.getElementById('hbSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); });
+  el.querySelectorAll('[data-hb-q]').forEach(x => x.addEventListener('change', () => { hbState[x.dataset.hbQ] = x.value; if (!(hbState.nd || hbState.dd || hbState.dat || hbState.xd)) hbState.only = false; renderHandbook(); }));
+  const only = el.querySelector('#hbOnly'); if (only) only.addEventListener('change', () => { hbState.only = only.checked; renderHandbook(); });
+  const reset = el.querySelector('#hbReset'); if (reset) reset.addEventListener('click', () => { hbState = { nd: "", dd: "", dat: "", xd: "", only: false }; renderHandbook(); });
+  el.querySelector('#hbPrint').addEventListener('click', () => window.print());
+  el.querySelectorAll('[data-hb-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.dataset.hbJump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + a.dataset.hbJump); }));
+  el.querySelectorAll('[data-hb-copy]').forEach(b => b.addEventListener('click', () => { const url = location.href.split('#')[0] + '#' + b.dataset.hbCopy; history.replaceState(null, '', '#' + b.dataset.hbCopy); try { navigator.clipboard.writeText(url); b.textContent = '✓'; setTimeout(() => { b.textContent = '#'; }, 1200); } catch (e) { } }));
+  el.querySelectorAll('[data-hb-tab]').forEach(b => b.addEventListener('click', () => { document.querySelector(`.tab[data-view="${b.dataset.hbTab}"]`).click(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  el.querySelectorAll('[data-hb-proc]').forEach(b => b.addEventListener('click', () => {
+    const [g, sIdx] = b.dataset.hbProc.split('.').map(n => Number(n) - 1);
+    processMode = (b.dataset.hbMode && b.dataset.hbMode !== 'ngoai') ? b.dataset.hbMode : (hbState.dd || 'ngoai');
+    document.querySelector('.tab[data-view="process"]').click();
+    renderProcessMode(); renderTimeline();
+    openStep(g, sIdx, 'start');
+  }));
+  el.querySelectorAll('[data-open-doc]').forEach(b => b.addEventListener('click', () => hbOpenDoc(b.dataset.openDoc)));
+  el.querySelectorAll('[data-hb-form]').forEach(b => b.addEventListener('click', () => {
+    const row = document.getElementById('hb-form-' + b.dataset.hbForm.replace(/\./g, '-'));
+    if (!row) return;
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    row.classList.add('hb-flash'); setTimeout(() => row.classList.remove('hb-flash'), 1800);
+  }));
+  const fs = el.querySelector('#hbFormSearch');
+  if (fs) fs.addEventListener('input', () => { const q = normalizeVN(fs.value.trim()); el.querySelectorAll('[data-hb-form-row]').forEach(r => { r.style.display = !q || r.dataset.hbFormRow.includes(q) ? '' : 'none'; }); });
+}
+function hbOpenDoc(id) {
+  document.querySelector('.tab[data-view="lookup"]').click();
+  activeField = null; localOnly = false; searchInput.value = '';
+  openIds.add(id); refreshNav(); render();
+  const card = document.querySelector(`#list .card[data-id="${id}"]`);
+  if (card) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+renderHandbook();
+
 /* ---------------- Tab switching ---------------- */
 const tabs = document.querySelectorAll('.tab');
 const lookupView = document.getElementById('lookupView');
@@ -4420,18 +4960,25 @@ const processView = document.getElementById('processView');
 const incentiveView = document.getElementById('incentiveView');
 const wizardView = document.getElementById('wizardView');
 const dashView = document.getElementById('dashView');
+const handbookView = document.getElementById('handbookView');
 tabs.forEach(btn => {
   btn.addEventListener('click', () => {
     tabs.forEach(b => b.dataset.active = 'false');
     btn.dataset.active = 'true';
     const view = btn.dataset.view;
     dashView.style.display = view === 'overview' ? 'block' : 'none';
+    handbookView.style.display = view === 'handbook' ? 'block' : 'none';
     lookupView.style.display = view === 'lookup' ? 'block' : 'none';
     processView.style.display = view === 'process' ? 'block' : 'none';
     incentiveView.style.display = view === 'incentive' ? 'block' : 'none';
     wizardView.style.display = view === 'wizard' ? 'block' : 'none';
   });
 });
+if (location.hash.startsWith('#hb-')) {
+  document.querySelector('.tab[data-view="handbook"]').click();
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) setTimeout(() => target.scrollIntoView({ block: 'start' }), 80);
+}
 </script>
 
 </body>
