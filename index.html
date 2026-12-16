@@ -690,6 +690,30 @@
   .dash-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.45; }
   .dash-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.5; }
   .dash-updates { margin-top: 14px; }
+  .law-new { margin: 0 0 16px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .law-new-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 4px; }
+  .law-new-head h3 { margin: 0; font-size: 17px; }
+  .law-new-sub { font-size: 12.5px; color: var(--text-muted); margin: 0 0 10px; }
+  .law-new-group { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin: 14px 0 6px; }
+  .law-new-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: var(--surface); }
+  .law-new-item > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 118px 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 12px; }
+  .law-new-item > summary::-webkit-details-marker { display: none; }
+  .law-new-date { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .law-new-date small { display: block; font-weight: 600; font-size: 11.5px; color: var(--text-muted); }
+  .law-new-name { font-weight: 600; font-size: 14px; line-height: 1.35; }
+  .law-new-name small { display: block; font-weight: 400; font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+  .law-new-more { font-size: 12px; color: var(--accent); white-space: nowrap; }
+  .law-new-item[open] .law-new-more::after { content: " ▲"; } .law-new-item:not([open]) .law-new-more::after { content: " ▼"; }
+  .law-new-body { padding: 0 12px 12px 142px; font-size: 13.5px; line-height: 1.55; }
+  .law-new-body h5 { margin: 8px 0 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+  .law-new-body ul { margin: 0; padding-left: 18px; }
+  .law-new-body li { margin-bottom: 3px; }
+  .law-new-item.is-sap .law-new-date { color: var(--cat-nd); }
+  @media (max-width: 700px) {
+    .law-new-item > summary { grid-template-columns: 1fr auto; }
+    .law-new-date { grid-column: 1 / -1; }
+    .law-new-body { padding-left: 12px; }
+  }
   .dash-updates .dash-list { list-style: none; padding-left: 0; }
   .dash-date { display: inline-block; min-width: 160px; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
   .dash-tooltip { position: fixed; display: none; z-index: 50; max-width: 290px; background: var(--text); color: var(--surface); font-size: 12.5px; line-height: 1.45; padding: 8px 10px; border-radius: 8px; pointer-events: none; box-shadow: var(--shadow); }
@@ -4608,6 +4632,76 @@ function restoreWizardFocus() {
 renderWizard();
 
 /* ---------------- Tổng quan ---------------- */
+/* Luật mới sửa đổi, bổ sung — hiển thị đầu tab Tổng quan. Trạng thái tự tính theo ngày hiện tại. */
+const LAW_NEW = [
+  { d: "2027-01-01", code: "Luật số 33/2026/QH16", name: "Sửa đổi Luật Thuế TNDN, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế TNCN", rel: "Sửa Luật Thuế TNDN 67/2025/QH15", id: "luat-33-2026",
+    points: ["Ưu đãi thuế theo diện <b>dự án đầu tư mới</b> không áp dụng khi sáp nhập, hợp nhất, chia, tách, chuyển đổi chủ sở hữu hoặc loại hình doanh nghiệp.", "Miễn thuế TNDN với thu nhập cung cấp suất ăn cho trường học, bệnh viện.", "Từ 01/7/2027: thuế sử dụng đất phi nông nghiệp với <b>đất bỏ hoang 0,2%</b> (không áp dụng hạn mức), đất sai mục đích 0,15%, đất dự án phân kỳ 0,03%."],
+    apply: ["Khi tư vấn ưu đãi thuế cho dự án từ kỳ tính thuế 2027, đối chiếu thêm luật này cùng NĐ 320/2025/NĐ-CP (chờ nghị định sửa đổi).", "Bảng giá đất tính thuế chu kỳ 03 năm áp dụng từ 01/01/2028."] },
+  { d: "2027-03-01", code: "Luật Đấu thầu 2026 — số 60/2026/QH16", name: "Luật Đấu thầu (thay thế toàn bộ Luật Đấu thầu 2023)", rel: "Thay Luật 22/2023/QH15 và 5 luật sửa đổi", id: "luat-dau-thau-2026",
+    points: ["Luật khung 8 chương, 59 điều; giao Chính phủ quy định chi tiết thời gian, quy trình, lộ trình đấu thầu qua mạng.", "Bỏ <b>chào hàng cạnh tranh</b> và <b>mua sắm trực tiếp</b>; bổ sung <b>đàm phán cạnh tranh</b>, <b>chào giá trực tuyến</b>; bỏ sơ tuyển, mời quan tâm, kế hoạch tổng thể lựa chọn nhà thầu, đấu thầu hai giai đoạn.", "Được làm trước một số bước lựa chọn nhà thầu khi dự án chưa được phê duyệt (gói thầu cấp bách) — chỉ ký hợp đồng sau khi duyệt dự án.", "Nhà thầu nước ngoài đấu thầu quốc tế phải liên danh với nhà thầu trong nước, dùng nhà thầu phụ trong nước; cấm hành vi “thổi giá” gói thầu; cấm tham gia đấu thầu 06 tháng – 05 năm."],
+    apply: ["<b>Lựa chọn nhà đầu tư</b> dự án có sử dụng đất: từ 01/3/2027 đến hết 30/6/2027 <b>vẫn theo Luật 22/2023 và NĐ 274/2026</b>; dự án đã phát hành hồ sơ mời thầu trước 01/7/2027 tiếp tục theo luật cũ.", "Gói thầu đã phát hành hồ sơ mời thầu trước 01/3/2027: tiếp tục theo Luật 22/2023; đã duyệt kế hoạch nhưng chưa phát hành mà trái luật mới thì phải điều chỉnh kế hoạch.", "Chưa có nghị định hướng dẫn Luật 2026 — NĐ 214/2025 (sđ NĐ 349/2026) vẫn áp dụng đến khi có nghị định mới."] },
+  { d: "2027-03-01", code: "Luật số 24/2026/QH16", name: "Sửa đổi Luật Đầu tư — thay Phụ lục IV ngành, nghề kinh doanh có điều kiện", rel: "Sửa Luật Đầu tư 143/2025/QH15 (lần 1)", id: "luat-24-2026",
+    points: ["Thay toàn bộ Phụ lục IV: <b>cắt giảm 62</b>, sửa đổi 14 ngành, nghề kinh doanh có điều kiện.", "Bổ sung ngành nghề có điều kiện: dịch vụ hỗ trợ cấp thị thực.", "Cấm kinh doanh khí N2O dùng cho con người qua đường hô hấp — hiệu lực sớm từ 01/01/2027."],
+    apply: ["Trước 01/3/2027 vẫn tra Phụ lục IV của Luật 143/2025/QH15; dự án dự kiến triển khai sau 01/3/2027 thì đối chiếu thêm Phụ lục mới."] },
+  { d: "2027-03-01", code: "Luật số 46/2026/QH16", name: "Sửa đổi Luật Bảo vệ môi trường", rel: "Sửa Luật BVMT 72/2020/QH14", id: "luat-bvmt-46-2026",
+    points: ["Phân loại dự án còn <b>3 nhóm (I, II, III)</b>, bỏ nhóm IV.", "ĐTM chỉ áp dụng dự án nhóm I và một số dự án nhóm II; miễn ĐTM cho dự án trong cụm công nghiệp đã có hạ tầng bảo vệ môi trường đạt yêu cầu.", "Giấy phép môi trường thời hạn <b>10 năm</b> (xử lý chất thải nguy hại 07 năm), bỏ thủ tục cấp lại."],
+    apply: ["Hồ sơ hợp lệ nộp trước 01/3/2027 giải quyết theo quy định cũ (trừ khi chủ dự án đề nghị áp dụng luật mới).", "Giấy phép môi trường đang có thời hạn dưới 10 năm được kéo dài lên 10 năm.", "Yêu cầu năng lực đơn vị tư vấn môi trường áp dụng từ 01/01/2028."] },
+  { d: "2027-03-01", code: "Luật số 42/2026/QH16", name: "Sửa đổi Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ (cùng Luật Quản lý vũ khí, vật liệu nổ)", rel: "Sửa Luật PCCC 55/2024/QH15", id: "luat-pccc",
+    points: ["Luật sửa đổi được Quốc hội thông qua 20/11/2026 — chưa có bản toàn văn lưu kèm trang."],
+    apply: ["Đến 28/02/2027 thẩm định thiết kế PCCC vẫn theo Luật 55/2024 (sđ Luật 118/2025, 135/2025) và NĐ 105/2025 (sđ NĐ 347/2026). Đối chiếu văn bản gốc khi áp dụng sau 01/3/2027."] },
+  { d: "2027-03-31", code: "Luật số 34/2026/QH16", name: "Sửa đổi Luật Đầu tư — ưu đãi đặc biệt, nới lỏng điều kiện đầu tư kinh doanh", rel: "Sửa Luật Đầu tư 143/2025/QH15 (lần 2)", id: "luat-34-2026",
+    points: ["Mở rộng ưu đãi, hỗ trợ đầu tư đặc biệt (chip bán dẫn, trung tâm dữ liệu AI, logistics quốc tế, kho dự trữ); Chính phủ quyết định gói ưu đãi vượt trội cho dự án đặc biệt quan trọng.", "Cơ quan ban hành điều kiện đầu tư kinh doanh được quyết định nới lỏng; bổ sung cơ chế nới lỏng điều kiện tiếp cận thị trường cho nhà đầu tư nước ngoài.", "Dự án xanh được khấu hao nhanh máy móc, thiết bị tối đa 02 lần; HĐND tỉnh được dùng ngân sách hỗ trợ đào tạo lao động cho dự án."],
+    apply: ["<b>Dễ nhầm:</b> năm 2026 có 02 luật sửa Luật Đầu tư (24/2026 và 34/2026).", "Trước 31/3/2027, thủ tục chấp thuận chủ trương, cấp IRC vẫn theo Luật 143/2025/QH15 và NĐ 96/2026/NĐ-CP."] },
+  { d: "2027-07-01", code: "Luật Đất đai 2026 — số 47/2026/QH16", name: "Luật Đất đai (thay thế toàn bộ Luật Đất đai 2024)", rel: "Thay Luật 31/2024/QH15, 12 luật sửa đổi; NQ 254/2025/QH15 hết hiệu lực", id: "luat-dat-dai-2026",
+    points: ["13 chương, 112 điều — số điều thay đổi hoàn toàn so với Luật 2024 (260 điều).", "Chỉ còn quy hoạch sử dụng đất quốc gia, quốc phòng, an ninh; khôi phục đấu giá khi cho thuê đất trả tiền hằng năm; hoàn thiện đấu thầu lựa chọn nhà đầu tư.", "Luật hóa thu hồi phần đất còn lại khi nhà đầu tư đã thỏa thuận được <b>trên 75% diện tích và trên 75% số người</b> (HĐND tỉnh chấp thuận).", "Bỏ giá đất cụ thể: tiền sử dụng đất, tiền thuê đất tính theo <b>bảng giá đất × hệ số điều chỉnh</b>, HĐND tỉnh ban hành 3 năm/lần, áp dụng từ 01/01/2028.", "Bồi thường ưu tiên bằng đất, hỗ trợ sinh kế tối thiểu 3 năm, chỉ cưỡng chế sau khi đã bố trí chỗ ở; đất bỏ hoang, dự án chậm tiến độ phải nộp tiền sử dụng đất/tiền thuê đất."],
+    apply: ["<b>Đến hết 30/6/2027</b> vẫn áp dụng Luật Đất đai 2024, NQ 254/2025/QH15, NĐ 102, 103/2024, NĐ 151/2025 cho mọi hồ sơ.", "Hồ sơ giao đất, cho thuê đất, thu hồi, chuyển mục đích đã nộp nhưng chưa có quyết định trước 01/7/2027: giải quyết theo luật tại thời điểm nộp, hoặc theo luật mới nếu người nộp đề nghị.", "Giá đất theo Luật 2024 và NQ 254 áp dụng đến hết 31/12/2027. Riêng sửa Luật Công chứng (Điều 108) có hiệu lực từ 01/01/2027.", "Chưa có nghị định hướng dẫn Luật 2026."] },
+  { d: "2027-07-01", code: "Luật Nhà ở 2026 — số 56/2026/QH16", name: "Luật Nhà ở (sửa đổi)", rel: "Thay Luật Nhà ở 27/2023/QH15", id: "luat-nha-o-2026",
+    points: ["Bổ sung chương riêng về <b>nhà ở cho thuê</b> (vốn nhà nước qua quỹ nhà ở hoặc vốn ngoài nhà nước).", "Chủ đầu tư dự án nhà ở thương mại phải dành một phần đất ở cho nhà ở cho thuê, nhà ở xã hội — tỷ lệ do UBND tỉnh quyết định.", "Nhà ở xã hội: trong 05 năm chỉ bán lại cho chủ đầu tư hoặc người thuộc diện được mua, giá không quá giá hợp đồng.", "Chỗ để ô tô ngoài phần sở hữu chung thuộc chủ đầu tư, không tính vào giá căn hộ."],
+    apply: ["Đến hết 30/6/2027 vẫn áp dụng Luật 27/2023, NĐ 95, 100/2024; cơ chế thí điểm nhà ở xã hội NQ 201/2025/QH15 thực hiện đến 31/5/2030."] },
+  { d: "2027-07-01", code: "Luật Kinh doanh bất động sản 2026 — số 48/2026/QH16", name: "Luật Kinh doanh bất động sản (sửa đổi)", rel: "Thay Luật KDBĐS 29/2023/QH15", id: "luat-kdbds-2026",
+    points: ["Chủ đầu tư dự án bất động sản: vốn chủ sở hữu tối thiểu <b>20%</b> tổng vốn đầu tư (dự án dưới 20 ha) hoặc <b>15%</b> (từ 20 ha).", "Cấm thu tiền giữ chỗ dưới mọi hình thức trước khi dự án đủ điều kiện kinh doanh; chung cư phải xong móng mới được bán.", "Thanh toán lần đầu không quá 30% (gồm đặt cọc tối đa 5%), chưa bàn giao nhà không quá 70%.", "Chuyển nhượng dự án: bên nhận phải cam kết tiếp tục thực hiện dự án đã duyệt, hoàn thành nghĩa vụ tài chính đất đai."],
+    apply: ["Đến hết 30/6/2027 vẫn áp dụng Luật 29/2023 và NĐ 96/2024/NĐ-CP."] },
+  { d: "2027-07-01", code: "Luật Đấu giá tài sản 2026 — số 29/2026/QH16", name: "Luật Đấu giá tài sản (sửa đổi)", rel: "Thay Luật 01/2016/QH14 (sđ Luật 37/2024)", id: "luat-dau-gia-2026",
+    points: ["Tiền đặt trước: chung 5%–20%; <b>đấu giá quyền sử dụng đất thực hiện dự án đầu tư 10%–20%</b>; đất ở cho cá nhân 20%–50% giá khởi điểm.", "Người trúng đấu giá bỏ cọc, từ chối kết quả hoặc từ chối ký biên bản có thể bị cấm tham gia đấu giá 06 tháng – 05 năm.", "Bảo vệ người mua tài sản đấu giá ngay tình."],
+    apply: ["Đến hết 30/6/2027 vẫn áp dụng Luật 01/2016 (VBHN 104/VBHN-VPQH) và NĐ 172/2024/NĐ-CP."] },
+  { d: "2026-12-05", code: "Nghị định 393/2026/NĐ-CP", name: "Người lao động nước ngoài làm việc tại Việt Nam — giấy phép lao động", rel: "Thay Nghị định 219/2025/NĐ-CP", id: "nd-393-2026",
+    points: ["Nộp hồ sơ tại Trung tâm Phục vụ hành chính công hoặc Cổng dịch vụ công quốc gia, trước ít nhất 10 ngày và không quá 60 ngày trước ngày dự kiến làm việc; giải quyết 10 ngày làm việc.", "Giấy phép tối đa 02 năm, gia hạn 01 lần tối đa 02 năm."],
+    apply: ["Giấy phép lao động đã cấp theo NĐ 219/2025 tiếp tục dùng đến khi hết hạn."] },
+  { d: "2026-07-01", code: "Luật Xây dựng 2025 — số 135/2025/QH15", name: "Luật Xây dựng (thay thế Luật Xây dựng 2014)", rel: "Thay Luật 50/2014/QH13 (sđ 2020)", id: "luat-xay-dung-2025",
+    points: ["Số điều thay đổi hoàn toàn — giấy phép xây dựng nay ở Điều 43 (trước là Điều 89/95).", "Hướng dẫn: NĐ 217/2026 (thay NĐ 175/2024), NĐ 206/2026, NĐ 207/2026 cùng hiệu lực 01/7/2026."],
+    apply: ["Mọi tài liệu hướng dẫn nhà đầu tư đang trích Luật Xây dựng 2014 phải sửa lại số điều."] },
+  { d: "2026-03-01", code: "Luật Đầu tư 2025 — số 143/2025/QH15", name: "Luật Đầu tư (thay thế Luật Đầu tư 2020)", rel: "Thay Luật 61/2020/QH14", id: "luat-2025",
+    points: ["Nhà đầu tư nước ngoài được cấp <b>ERC trước, IRC sau</b>.", "Chỉ còn 5 trường hợp bắt buộc điều chỉnh chủ trương đầu tư.", "Hướng dẫn: NĐ 96/2026/NĐ-CP; mẫu văn bản TT 55/2026/TT-BTC."],
+    apply: ["Đã được sửa đổi 2 lần (Luật 24/2026 từ 01/3/2027 và Luật 34/2026 từ 31/3/2027) — xem các dòng trên."] },
+  { d: "2026-01-01", code: "Nghị quyết 254/2025/QH15", name: "Cơ chế tháo gỡ vướng mắc trong thi hành Luật Đất đai", rel: "Ưu tiên áp dụng so với Luật Đất đai 2024", id: "nq-254-2025",
+    points: ["Nhà đầu tư được chọn trả tiền thuê đất một lần hoặc hằng năm.", "Thu hồi phần đất còn lại khi đã thỏa thuận trên 75% diện tích và số người."],
+    apply: ["Hết hiệu lực từ 01/7/2027 khi Luật Đất đai 2026 có hiệu lực (giá đất áp dụng đến 31/12/2027)."] }
+];
+function lawNewHtml() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const fmt = iso => { const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; };
+  const rows = LAW_NEW.map(l => ({ ...l, t: new Date(l.d + 'T00:00:00') }));
+  const sap = rows.filter(l => l.t > today).sort((a, b) => a.t - b.t);
+  const da = rows.filter(l => l.t <= today).sort((a, b) => b.t - a.t);
+  const item = (l, isSap) => {
+    const days = Math.round((l.t - today) / 86400000);
+    const tag = isSap ? `Còn ${days} ngày` : 'Đã có hiệu lực';
+    return `<details class="law-new-item ${isSap ? 'is-sap' : ''}"><summary>
+      <span class="law-new-date">${fmt(l.d)}<small>${tag}</small></span>
+      <span class="law-new-name">${l.name}<small>${l.code} · ${l.rel}</small></span>
+      <span class="law-new-more">Ghi chú</span></summary>
+      <div class="law-new-body"><h5>Điểm chính</h5><ul>${l.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      <h5>Áp dụng thế nào lúc này</h5><ul>${l.apply.map(p => `<li>${p}</li>`).join('')}</ul>
+      <p style="margin:8px 0 0"><button type="button" class="timeline-step-link" data-open-doc="${l.id}">Mở văn bản trong mục Tra cứu →</button></p></div></details>`;
+  };
+  return `<section class="law-new" id="lawNew">
+    <div class="law-new-head"><h3>Luật mới sửa đổi, bổ sung — mốc hiệu lực</h3><span class="status st-sap">Rà soát 16/12/2026</span></div>
+    <p class="law-new-sub">Bấm từng dòng để xem ghi chú: điểm chính và cách áp dụng trong giai đoạn chuyển tiếp. Trạng thái “Còn … ngày / Đã có hiệu lực” tự cập nhật theo ngày xem trang. Luật thông qua tại Kỳ họp thứ 2 Quốc hội khóa XVI chưa có bản toàn văn lưu kèm trang — đối chiếu văn bản gốc trước khi trích dẫn vào hồ sơ.</p>
+    ${sap.length ? `<div class="law-new-group">Sắp có hiệu lực (${sap.length})</div>${sap.map(l => item(l, true)).join('')}` : ''}
+    ${da.length ? `<div class="law-new-group">Mới có hiệu lực (${da.length})</div>${da.map(l => item(l, false)).join('')}` : ''}
+  </section>`;
+}
+
 const DASH_UPDATES = [
   { d: "16/12/2026", k: "Rà soát", t: "Rà soát hiệu lực toàn bộ văn bản: thêm 8 luật mới thông qua tại Kỳ họp thứ 2 Quốc hội khóa XVI (công bố 11/12/2026)", id: "luat-dau-thau-2026" },
   { d: "01/7/2027", k: "Sắp hiệu lực", t: "Luật Đất đai 2026 số 47/2026/QH16 — thay Luật Đất đai 2024; NQ 254/2025 hết hiệu lực (giá đất đến 31/12/2027)", id: "luat-dat-dai-2026" },
@@ -4704,6 +4798,7 @@ function renderDashboard() {
   ];
   el.innerHTML = `
     <p class="process-intro">Tóm tắt nhanh môi trường đầu tư tỉnh <b>Đồng Tháp</b> theo các văn bản đang lưu trên trang (Quy hoạch tỉnh — QĐ 1410/QĐ-UBND, địa bàn ưu đãi — QĐ 1717/QĐ-UBND, Luật Đầu tư 2025 và các nghị định). Bấm vào ô số liệu để mở mục chi tiết. Hướng dẫn thủ tục đầy đủ theo từng trường hợp: tab <b>Sổ tay đầu tư</b>.</p>
+    ${lawNewHtml()}
     <div class="dash-tiles">
       ${tiles.map(t => `<button type="button" class="dash-tile" data-go="${t.go}"><span class="dash-num">${t.v.toLocaleString('vi-VN')}</span><span class="dash-lbl">${t.l}</span><span class="dash-sub">${t.s}</span></button>`).join('')}
     </div>
