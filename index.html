@@ -4850,7 +4850,7 @@ function renderDashboard() {
 renderDashboard();
 
 /* ---------------- Sổ tay đầu tư ---------------- */
-const HB_UPDATED = "29/11/2026";
+const HB_UPDATED = "16/12/2026";
 const HB_DOC = {
   L143: "docs/luat-dau-tu-2025-so-143-2025-qh15.pdf",
   N96: "docs/nd-96-2026-nd-cp.pdf",
@@ -5245,7 +5245,7 @@ function renderHandbook() {
       <header class="hb-head">
         <h2>Sổ tay đầu tư tỉnh Đồng Tháp</h2>
         <p>Hướng dẫn trình tự, thủ tục thực hiện dự án đầu tư ngoài ngân sách — cập nhật văn bản pháp luật đến <b>${HB_UPDATED}</b>. Bấm vào mã điều luật để xem trích dẫn nguyên văn.</p>
-        <div class="note">Tài liệu tham khảo, không thay thế hướng dẫn chuyên môn của các sở, ngành và văn bản pháp luật. Văn bản sắp thay đổi: <b>Luật Đất đai (sửa đổi)</b> hiệu lực 01/7/2027; <b>Luật 24/2026/QH16</b> sửa Luật Đầu tư hiệu lực 01/3/2027.</div>
+        <div class="note">Tài liệu tham khảo, không thay thế hướng dẫn chuyên môn của các sở, ngành và văn bản pháp luật. Văn bản sắp thay đổi: <b>Luật Đấu thầu 2026</b> (60/2026/QH16), <b>Luật 24/2026/QH16</b> sửa Luật Đầu tư, <b>Luật 46/2026/QH16</b> sửa Luật BVMT — hiệu lực 01/3/2027; <b>Luật 34/2026/QH16</b> sửa Luật Đầu tư — 31/3/2027; <b>Luật Đất đai 2026</b> (47/2026/QH16), Luật Nhà ở 2026, Luật Kinh doanh BĐS 2026, Luật Đấu giá 2026 — 01/7/2027. Danh sách đầy đủ kèm ghi chú: tab Tổng quan.</div>
       </header>
       ${plan.length ? `<section class="hb-plan"><h3>Việc cần làm cho dự án của bạn</h3><ol>${plan.map(r => `<li><a href="#${r.sec.id}" data-hb-jump="${r.sec.id}">${r.sec.num}. ${r.sec.title}</a> ${HB_TAG[r.ap]}${r.sec.time ? ` <span class="hb-muted">· ${r.sec.time}</span>` : ''}</li>`).join('')}</ol><p class="hb-muted">Dựa trên lựa chọn ở khung “Sổ tay của tôi”. Nhiều bước làm song song; bước “Tùy trường hợp” cần đối chiếu điều kiện trong từng mục.</p></section>` : ''}
       ${nq ? `<div class="hb-muted hb-found">Tìm thấy <b>${shown.length}</b> mục có “${hbQuery.replace(/</g, '&lt;')}”.</div>` : ''}
