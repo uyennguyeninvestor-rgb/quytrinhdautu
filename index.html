@@ -690,6 +690,16 @@
   .dash-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.45; }
   .dash-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.5; }
   .dash-updates { margin-top: 14px; }
+  .vid-guide { margin: 0 0 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr); gap: 16px; align-items: start; }
+  .vid-guide video { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #123d2c; display: block; }
+  .vid-guide h3 { margin: 0 0 4px; font-size: 17px; }
+  .vid-guide p { margin: 0 0 10px; font-size: 13px; color: var(--muted, #666); }
+  .vid-chap { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .vid-chap button { width: 100%; text-align: left; background: transparent; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13.5px; cursor: pointer; display: flex; gap: 10px; color: inherit; }
+  .vid-chap button:hover, .vid-chap button.on { border-color: var(--accent); background: rgba(31,107,74,.07); }
+  .vid-chap time { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; min-width: 38px; }
+  @media (max-width: 760px) { .vid-guide { grid-template-columns: 1fr; } }
+  @media print { .vid-guide { display: none; } }
   .law-new { margin: 0 0 16px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
   .law-new-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 4px; }
   .law-new-head h3 { margin: 0; font-size: 17px; }
@@ -4809,6 +4819,17 @@ function renderDashboard() {
   ];
   el.innerHTML = `
     <p class="process-intro">Tóm tắt nhanh môi trường đầu tư tỉnh <b>Đồng Tháp</b> theo các văn bản đang lưu trên trang (Quy hoạch tỉnh — QĐ 1410/QĐ-UBND, địa bàn ưu đãi — QĐ 1717/QĐ-UBND, Luật Đầu tư 2025 và các nghị định). Bấm vào ô số liệu để mở mục chi tiết. Hướng dẫn thủ tục đầy đủ theo từng trường hợp: tab <b>Sổ tay đầu tư</b>.</p>
+    <section class="vid-guide" aria-label="Video hướng dẫn sử dụng trang">
+      <video id="guideVideo" controls preload="none" playsinline poster="docs/video/huong-dan-poster.jpg">
+        <source src="docs/video/huong-dan-su-dung.mp4" type="video/mp4" />
+        Trình duyệt không phát được video — <a href="docs/video/huong-dan-su-dung.mp4">tải video về</a>.
+      </video>
+      <div>
+        <h3>▶ Video hướng dẫn sử dụng trang (gần 2 phút)</h3>
+        <p>Quay thao tác thực tế trên trang, có chú thích tiếng Việt. Bấm từng mục để xem nhanh phần cần tìm.</p>
+        <ol class="vid-chap">${[[0, 'Giới thiệu 6 phần của trang'], [8.7, 'Tổng quan: luật mới, mẫu văn bản'], [26.2, 'Sổ tay đầu tư: việc cần làm theo dự án'], [48.9, 'Tra cứu văn bản luật'], [62.4, 'Quy trình 7 bước thực hiện dự án'], [74.9, 'Ưu đãi theo xã, phường'], [82.9, 'Sơ đồ tra cứu nhanh (ví dụ nhà ở xã hội)']].map(([t, n]) => `<li><button type="button" data-vid-t="${t}"><time>${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}</time>${n}</button></li>`).join('')}</ol>
+      </div>
+    </section>
     ${lawNewHtml()}
     <section class="law-new" style="border-left-color: var(--accent-warm)">
       <div class="law-new-head"><h3>Mẫu văn bản thực hiện dự án đầu tư (file Word)</h3></div>
@@ -4848,6 +4869,12 @@ function renderDashboard() {
     <div class="dash-tooltip" id="dashTip" role="tooltip"></div>
   `;
   el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => document.querySelector(`.tab[data-view="${b.dataset.go}"]`).click()));
+  const gv = el.querySelector('#guideVideo');
+  if (gv) {
+    const chaps = [...el.querySelectorAll('[data-vid-t]')];
+    chaps.forEach(b => b.addEventListener('click', () => { const go = () => { gv.currentTime = +b.dataset.vidT; gv.play(); }; if (gv.readyState >= 1) go(); else { gv.addEventListener('loadedmetadata', go, { once: true }); gv.load(); } }));
+    gv.addEventListener('timeupdate', () => { let cur = null; chaps.forEach(b => { if (gv.currentTime + 0.3 >= +b.dataset.vidT) cur = b; }); chaps.forEach(b => b.classList.toggle('on', b === cur)); });
+  }
   el.querySelectorAll('[data-open-doc]').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.openDoc;
     document.querySelector('.tab[data-view="lookup"]').click();
