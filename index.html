@@ -3,6 +3,10 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="UTF-8">
+<meta name="description" content="Tra cứu pháp luật đầu tư, quy trình thủ tục, ưu đãi theo địa bàn, khu công nghiệp, cụm công nghiệp tỉnh Đồng Tháp — Luật Đầu tư 2025, Nghị định 96/2026/NĐ-CP, Quy hoạch tỉnh.">
+<meta property="og:title" content="Tra cứu Pháp luật Đầu tư — tỉnh Đồng Tháp">
+<meta property="og:description" content="Quy trình thực hiện dự án, ưu đãi đầu tư theo địa bàn, danh mục khu, cụm công nghiệp và văn bản pháp luật đầu tư cập nhật.">
+<meta property="og:type" content="website">
 <title>Tra cứu Pháp luật Đầu tư</title>
 <style>
   :root {
@@ -220,6 +224,17 @@
     box-shadow: 0 0 0 3px var(--accent-soft);
   }
   #searchInput::placeholder { color: var(--text-muted); }
+  .search-box input[type="text"]:not(#searchInput) {
+    width: 100%; box-sizing: border-box; padding: 11px 14px 11px 38px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-size: 15px; font-family: inherit; outline: none; transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .search-box input[type="text"]:not(#searchInput):focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search-box input[type="text"]::placeholder { color: var(--text-muted); }
+  .tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; flex: 0 0 auto; }
+  @media (max-width: 760px) { .tab { margin-right: 14px; font-size: 13.5px; } }
   .result-count {
     font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     font-variant-numeric: tabular-nums;
@@ -669,7 +684,9 @@
   .timeline-table tr.total td { font-weight: 700; border-top: 2px solid var(--text); border-bottom: none; }
 
   /* ---- Tổng quan ---- */
-  .dash-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 14px 0 18px; }
+  .dash-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 18px; }
+  @media (min-width: 1000px) { .dash-tiles { grid-template-columns: repeat(6, 1fr); } }
+  @media (max-width: 560px) { .dash-tiles { grid-template-columns: repeat(2, 1fr); } }
   .dash-tile { text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; box-shadow: var(--shadow); font: inherit; color: var(--text); }
   .dash-tile:hover, .dash-tile:focus-visible { border-color: var(--accent); outline: none; }
   .dash-num { font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
@@ -1115,7 +1132,7 @@
 
 <div class="app">
   <header class="top">
-    <span class="eyebrow">Công cụ nội bộ · Xúc tiến đầu tư</span>
+    <span class="eyebrow">Công cụ tra cứu · Xúc tiến đầu tư</span>
     <h1>Tra cứu Pháp luật Đầu tư</h1>
     <p class="sub">Tổng hợp nhanh Luật Đầu tư 2025 và các quy định liên quan đến chuẩn bị, cấp phép và triển khai dự án đầu tư tại Việt Nam.</p>
   </header>
@@ -1207,7 +1224,7 @@
   </div>
 
   <footer>
-    <div><b style="color:var(--text)">Lưu ý:</b> Nội dung tóm tắt phục vụ tra cứu nhanh nội bộ, dựa trên Luật Đầu tư số 143/2025/QH15 (hiệu lực 01/3/2026), Nghị định 96/2026/NĐ-CP và các văn bản liên quan. Bấm vào mã điều luật để xem trích dẫn ngay trên trang; toàn văn văn bản là bản PDF lưu kèm trang web (bản chính thức tải từ vanban.chinhphu.vn, Công báo hoặc bản do Sở cung cấp). Trước khi áp dụng vào hồ sơ, quyết định hoặc tư vấn nhà đầu tư, vẫn cần đối chiếu văn bản gốc vì các nghị định, thông tư hướng dẫn chi tiết có thể tiếp tục được sửa đổi.</div>
+    <div><b style="color:var(--text)">Lưu ý:</b> Nội dung tóm tắt phục vụ tra cứu nhanh, kết quả chỉ để tham khảo và không thay thế văn bản trả lời của cơ quan nhà nước có thẩm quyền; dựa trên Luật Đầu tư số 143/2025/QH15 (hiệu lực 01/3/2026), Nghị định 96/2026/NĐ-CP và các văn bản liên quan. Bấm vào mã điều luật để xem trích dẫn ngay trên trang; toàn văn văn bản là bản PDF lưu kèm trang web (bản chính thức tải từ vanban.chinhphu.vn, Công báo hoặc bản do Sở cung cấp). Trước khi áp dụng vào hồ sơ, quyết định hoặc tư vấn nhà đầu tư, vẫn cần đối chiếu văn bản gốc vì các nghị định, thông tư hướng dẫn chi tiết có thể tiếp tục được sửa đổi.</div>
     <div>Cập nhật lần cuối: 24/12/2026</div>
   </footer>
 </div>
@@ -3395,7 +3412,7 @@ function renderSubDetail(sub, label) {
 
 function renderFlowDetail() {
   if (activeStepIdx === null) {
-    flowDetailEl.innerHTML = `<div class="flow-detail-empty">Chọn <b>Trong KCN</b> hoặc <b>Ngoài KCN</b> ở trên, rồi bấm vào 1 bước chính trong sơ đồ để xem các bước con, cơ quan đầu mối, thời hạn và căn cứ pháp lý.</div>`;
+    flowDetailEl.innerHTML = `<div class="flow-detail-empty">Chọn trường hợp (<b>ngoài KCN</b>, <b>trong KCN</b> hoặc <b>đầu tư hạ tầng KCN</b>) ở trên, rồi bấm vào 1 bước chính trong sơ đồ để xem các bước con, cơ quan đầu mối, thời hạn và căn cứ pháp lý.</div>`;
     return;
   }
   const g = activeStepIdx + 1;
@@ -3450,7 +3467,7 @@ const TIMELINE_SAMPLES = {
       { g: 3, s: 1, task: "Thu hồi đất, bồi thường, giải phóng mặt bằng; giao đất, cho thuê đất", agency: "UBND cấp xã, Sở Nông nghiệp và Môi trường → UBND tỉnh", days: 0, parallel: true },
       { g: 4, s: 2, task: "Lập, thẩm định báo cáo đánh giá tác động môi trường (ĐTM)", agency: "Sở / Bộ Nông nghiệp và Môi trường", days: 0, parallel: true },
       { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi hạ tầng (được miễn giấy phép xây dựng)", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế", days: 16 },
-      { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC", agency: "Công an tỉnh", days: 6 },
+      { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC — lồng ghép trong thẩm định Báo cáo nghiên cứu khả thi ở bước 5.2 (NĐ 347/2026/NĐ-CP, từ 15/9/2026)", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế (lồng ghép)", days: 0, parallel: true },
       { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành hạ tầng", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế", days: 12, optional: true },
       { g: 6, s: 1, task: "Đăng ký khung giá cho thuê lại đất, phí sử dụng hạ tầng", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 0, parallel: true }
     ],
@@ -3466,11 +3483,11 @@ const TIMELINE_SAMPLES = {
       { g: 5, s: 1, task: "Quy hoạch tổng mặt bằng — chỉ khi khu đất chưa có quy hoạch chi tiết", agency: "UBND cấp xã/phường", days: 15, optional: true },
       { g: 5, s: 1, task: "Chấp thuận thiết kế, cấp phép thi công nút giao đường tỉnh", agency: "Sở Xây dựng", days: 5, optional: true },
       { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi (được miễn giấy phép xây dựng)", agency: "Sở Xây dựng", days: 16 },
-      { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC", agency: "Công an tỉnh", days: 6 },
+      { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC — lồng ghép trong thẩm định Báo cáo nghiên cứu khả thi ở bước 5.2 (NĐ 347/2026/NĐ-CP, từ 15/9/2026)", agency: "Sở Xây dựng (lồng ghép)", days: 0, parallel: true },
       { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)", agency: "Sở Xây dựng", days: 12 },
       { g: 2, s: 4, task: "Giấy chứng nhận đăng ký đầu tư — nếu nhà đầu tư trong nước có nhu cầu (làm song song)", agency: "Sở Tài chính", days: 10, parallel: true }
     ],
-    noteExtra: "Khoảng {core} ngày làm việc nếu khu đất đã có quy hoạch chi tiết và không đấu nối đường tỉnh; tối đa khoảng {max} ngày nếu phải lập quy hoạch tổng mặt bằng và xin đấu nối. Dự án thuộc diện chấp thuận chủ trương cộng thêm bước 2.2 (26 ngày — thẩm quyền UBND tỉnh)."
+    noteExtra: "Khoảng {core} ngày làm việc nếu khu đất đã có quy hoạch chi tiết và không đấu nối đường tỉnh; tối đa khoảng {max} ngày nếu phải lập quy hoạch tổng mặt bằng và xin đấu nối. Dự án thuộc diện chấp thuận chủ trương cộng thêm bước 2.2 (17 ngày — thẩm quyền Chủ tịch UBND tỉnh, Điều 35 NĐ 96/2026)."
   },
   kcn: {
     title: "Lộ trình mẫu TRONG KCN — tổng thời gian dự kiến",
@@ -3480,8 +3497,8 @@ const TIMELINE_SAMPLES = {
       { g: 2, s: 3, task: "Thành lập doanh nghiệp (ERC) — làm trước IRC", agency: "Sở Tài chính", days: 3 },
       { g: 2, s: 4, task: "Giấy chứng nhận đăng ký đầu tư (IRC) — bắt buộc với nhà đầu tư nước ngoài", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 10 },
       { g: 4, s: 4, task: "Đăng ký môi trường / giấy phép môi trường theo nhóm dự án; đấu nối nước thải vào trạm xử lý tập trung của KCN", agency: "Theo phân cấp — hỏi Ban Quản lý Khu kinh tế", days: 0, parallel: true },
-      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi (được miễn giấy phép xây dựng)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 16, optional: true },
-      { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC", agency: "Công an tỉnh", days: 6 },
+      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi (được miễn giấy phép xây dựng) — đã lồng ghép thẩm định PCCC nên không cộng 6 ngày ở bước 5.3 (cộng thêm 10 ngày)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 16, saves: 6, optional: true },
+      { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC (khi không thẩm định Báo cáo nghiên cứu khả thi)", agency: "Công an tỉnh", days: 6 },
       { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 12 },
       { g: 6, s: 3, task: "Giấy phép lao động cho chuyên gia nước ngoài (làm song song)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 0, parallel: true }
     ],
@@ -3489,11 +3506,18 @@ const TIMELINE_SAMPLES = {
   }
 };
 
+function timelineRange(key) {
+  const T = TIMELINE_SAMPLES[key];
+  const core = T.rows.filter(r => !r.parallel && !r.optional).reduce((a, r) => a + r.days, 0);
+  const opt = T.rows.filter(r => r.optional).reduce((a, r) => a + r.days - (r.saves || 0), 0);
+  return { min: core, max: core + opt };
+}
+
 function renderTimeline() {
   const el = document.getElementById('timelineCard');
   const T = TIMELINE_SAMPLES[processMode];
   const core = T.rows.filter(r => !r.parallel && !r.optional).reduce((a, r) => a + r.days, 0);
-  const opt = T.rows.filter(r => r.optional).reduce((a, r) => a + r.days, 0);
+  const opt = T.rows.filter(r => r.optional).reduce((a, r) => a + r.days - (r.saves || 0), 0);
   const rows = T.rows.map(r => `
     <tr class="${r.parallel ? 'parallel' : ''}">
       <td><button type="button" class="timeline-step-link" data-goto-g="${r.g - 1}" data-goto-s="${r.s - 1}">Bước ${r.g}.${r.s}</button></td>
@@ -4171,12 +4195,13 @@ function computeRoadmap() {
   if (!wizardState.inKCN && lm !== 'thue_lai_kcn') add('5.1', 'Quy hoạch tổng mặt bằng (nếu khu đất chưa có quy hoạch chi tiết)', 'UBND cấp xã/phường', 15, 'maybe');
   if (!wizardState.inKCN && lm !== 'thue_lai_kcn') add('5.1', 'Đấu nối đường tỉnh (nếu có)', 'Sở Xây dựng', 5, 'maybe');
   add('5.2', 'Thẩm định Báo cáo nghiên cứu khả thi (nếu quy mô lớn hoặc có công trình ảnh hưởng lớn đến an toàn cộng đồng) — được miễn giấy phép xây dựng', wizardState.inKCN ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Xây dựng', 16, 'maybe');
-  add('5.3', 'Thẩm định thiết kế về PCCC (nếu thuộc diện)', 'Công an tỉnh', 6, 'maybe');
+  add('5.3', 'Thẩm định thiết kế về PCCC (nếu thuộc diện) — nếu có thẩm định Báo cáo nghiên cứu khả thi ở bước 5.2 thì lồng ghép, không cộng thêm (NĐ 347/2026/NĐ-CP)', 'Công an tỉnh (hoặc lồng ghép tại cơ quan thẩm định xây dựng)', 6, 'maybe');
   add('5.4', 'Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)', wizardState.inKCN ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Xây dựng', 12, 'maybe');
   if (wizardState.conditional || wizardState.preset === 'che_bien') add('6.1', 'Giấy phép, giấy chứng nhận đủ điều kiện kinh doanh của ngành', 'Bộ, ngành / sở chuyên ngành', wizardState.preset === 'che_bien' ? 15 : null, 'maybe', wizardState.preset === 'che_bien' ? 'nếu xuất khẩu gạo' : 'tùy ngành');
   if (fdi) add('6.3', 'Giấy phép lao động cho chuyên gia nước ngoài (nếu có)', wizardState.inKCN ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Nội vụ', null, 'info');
   const min = items.filter(i => i.kind === 'must' && i.days).reduce((a, i) => a + i.days, 0);
-  const max = min + items.filter(i => i.kind === 'maybe' && i.days).reduce((a, i) => a + i.days, 0);
+  const pcccMerged = items.some(i => i.code === '5.2') && items.some(i => i.code === '5.3') ? 6 : 0;
+  const max = min + items.filter(i => i.kind === 'maybe' && i.days).reduce((a, i) => a + i.days, 0) - pcccMerged;
   return { items, min, max };
 }
 
@@ -4302,7 +4327,7 @@ function renderWizard() {
       `<span class="result-line">→ Có thể thuộc diện phải lập báo cáo đánh giá tác động môi trường (ĐTM) hoặc xin giấy phép môi trường trước khi vận hành — cần xác định dự án nhóm I/II/III để biết chính xác mức độ.</span>`,
       false
     ) + renderLegalList(MOITRUONG_LEGAL) : ''}
-    ${renderResultPanel(
+    ${!(wizardState.landMethod || wizardState.inKCN || wizardState.khoan.size) ? renderResultPanel(`<span class="result-line">Chọn nguồn đất (và vị trí trong/ngoài khu, cụm) ở trên để xác định dự án có phải chấp thuận chủ trương đầu tư không.</span>`, true) : renderResultPanel(
       auth.tier === 'none'
         ? `<span class="result-line">→ <b>${AUTHORITY_LABEL.none}</b> — chuyển thẳng sang xác định Giấy chứng nhận đăng ký đầu tư (Điều 26).</span>`
         : `<span class="result-line">→ Thẩm quyền chấp thuận chủ trương đầu tư: <b>${AUTHORITY_LABEL[auth.tier]}</b>${auth.khoanHit.length ? ` (khoản ${auth.khoanHit.join(', ')} Điều 24)` : ''}</span>`,
@@ -4608,20 +4633,20 @@ const DASH_UPDATES = [
   { d: "11/12/2026", k: "Công bố", t: "Luật Đất đai 47/2026/QH16 — hiệu lực 01/7/2027; Luật Đất đai 2024 và NQ 254 áp dụng đến 30/6/2027", id: "luat-dat-dai-2026" },
   { d: "11/12/2026", k: "Công bố", t: "Luật Đấu thầu 60/2026/QH16 — hiệu lực 01/3/2027; lựa chọn nhà đầu tư theo luật cũ đến trước 01/7/2027", id: "luat-dau-thau-2026" },
   { d: "05/12/2026", k: "Hiệu lực", t: "Nghị định 393/2026/NĐ-CP về người lao động nước ngoài — thay Nghị định 219/2025/NĐ-CP", id: "nd-393-2026" },
+  { d: "29/11/2026", k: "Trang web", t: "Sổ tay đầu tư tỉnh Đồng Tháp — hướng dẫn thủ tục theo từng trường hợp, bảng mẫu văn bản Thông tư 55/2026/TT-BTC", id: "tt-55-2026" },
   { d: "23/11/2026", k: "HĐND thông qua", t: "Nghị quyết 79/NQ-HĐND sửa nội dung điều chỉnh Quy hoạch tỉnh Đồng Tháp — KCN Tân Phước 6, 8 mở rộng; bỏ KCN Tân Phước 12 cũ và 3 CCN; thay 17 phụ lục", id: "nq-79-2026-dt" },
   { d: "21/11/2026", k: "Quốc hội thông qua", t: "Luật Nhà ở 56/2026/QH16 và Luật Kinh doanh bất động sản 48/2026/QH16 — hiệu lực 01/7/2027; NQ 201 (nhà ở xã hội) hết hiệu lực cùng ngày", id: "luat-nha-o-2026" },
   { d: "21/11/2026", k: "Quốc hội thông qua", t: "Luật 46/2026/QH16 sửa đổi Luật Bảo vệ môi trường — hiệu lực 01/3/2027: dự án còn 3 nhóm, dự án trong KCN/CCN không phải lập ĐTM", id: "luat-bvmt-2026" },
   { d: "20/11/2026", k: "Quốc hội thông qua", t: "Luật 34/2026/QH16 sửa tiếp Luật Đầu tư — hiệu lực 31/3/2027: ưu đãi đặc biệt gắn cam kết, HĐND tỉnh hỗ trợ đào tạo lao động, thủ tục đầu tư đặc biệt ngoài KCN", id: "luat-34-2026" },
   { d: "20/11/2026", k: "Quốc hội thông qua", t: "Luật 42/2026/QH16 sửa Luật PCCC — hiệu lực 01/3/2027: chủ đầu tư tự tổ chức nghiệm thu về PCCC", id: "luat-pccc" },
   { d: "29/10/2026", k: "Hiệu lực", t: "Nghị định 398/2026/NĐ-CP — giảm 30% thuế TNDN năm 2026, 2027 cho doanh nghiệp doanh thu không quá 10 tỷ đồng", id: "nd-320-2025" },
-  { d: "15/9/2026", k: "Hiệu lực", t: "Nghị định 347/2026/NĐ-CP — thẩm định thiết kế PCCC lồng ghép trong thẩm định Báo cáo nghiên cứu khả thi", id: "luat-pccc" },
-  { d: "29/11/2026", k: "Trang web", t: "Sổ tay đầu tư tỉnh Đồng Tháp — hướng dẫn thủ tục theo từng trường hợp, bảng mẫu văn bản Thông tư 55/2026/TT-BTC", id: "tt-55-2026" },
-  { d: "01/3/2027", k: "Sắp hiệu lực", t: "Luật sửa đổi, bổ sung Luật Đầu tư (2026) — thay Phụ lục IV, cắt giảm 62 ngành, nghề kinh doanh có điều kiện", id: "luat-24-2026" },
   { d: "05/10/2026", k: "Hiệu lực", t: "Nghị quyết 56/2026/NQ-HĐND tỉnh Đồng Tháp — miễn tiền thuê đất cho dự án xã hội hóa, phi lợi nhuận", id: "nq-56-2026-dt" },
   { d: "01/10/2026", k: "Hiệu lực", t: "Nghị định 377/2026/NĐ-CP sửa đổi các nghị định hướng dẫn Luật PPP", id: "nd-377-2026" },
+  { d: "15/9/2026", k: "Hiệu lực", t: "Nghị định 347/2026/NĐ-CP — thẩm định thiết kế PCCC lồng ghép trong thẩm định Báo cáo nghiên cứu khả thi", id: "luat-pccc" },
   { d: "15/9/2026", k: "Hiệu lực", t: "Nghị định 303/2026/NĐ-CP sửa đổi Nghị định 32/2024 về cụm công nghiệp", id: "nd-32-2024-ccn" },
   { d: "10/9/2026", k: "Ký ban hành", t: "Quyết định 2860/QĐ-UBND — Chương trình phát triển nhà ở tỉnh Đồng Tháp", id: "dt-nha-o-xa-hoi" },
   { d: "09/9/2026", k: "Hiệu lực", t: "Nghị định 349/2026/NĐ-CP sửa đổi NĐ 214/2025 — nâng hạn mức chỉ định thầu", id: "nd-349-2026" },
+  { d: "24/8/2026", k: "Ban hành", t: "Luật 24/2026/QH16 sửa đổi Luật Đầu tư — hiệu lực 01/3/2027: thay Phụ lục IV, cắt giảm 62 ngành, nghề kinh doanh có điều kiện", id: "luat-24-2026" },
   { d: "21/8/2026", k: "Hiệu lực", t: "Nghị định 274/2026/NĐ-CP về lựa chọn nhà đầu tư (NĐ 23/2024, 115/2024, 225/2025 hết hiệu lực)", id: "nd-274-2026" },
   { d: "01/8/2026", k: "Hiệu lực", t: "Nghị quyết 43/2026/NQ-HĐND — hỗ trợ dự án nhà ở xã hội (50% chi phí hạ tầng, tối đa 05 tỷ đồng)", id: "dt-nha-o-xa-hoi" },
   { d: "15/7/2026", k: "Hiệu lực", t: "Quyết định 72/2026/QĐ-UBND Đồng Tháp — Chủ tịch UBND cấp xã quyết định cho thuê đất trả tiền hằng năm, chấp thuận thỏa thuận nhận quyền sử dụng đất", id: "dt-qd-72-2026" },
@@ -4693,8 +4718,8 @@ function renderDashboard() {
   const tiles = [
     { v: DATA.length, l: 'văn bản pháp luật', s: `${LAW_FIELDS.length} nhóm luật · ${LOCAL_IDS.size} văn bản của tỉnh`, go: 'lookup' },
     { v: nDbkk + nKk, l: 'xã, phường ưu đãi đầu tư', s: `${nDbkk} đặc biệt khó khăn · ${nKk} khó khăn (QĐ 1717)`, go: 'incentive' },
-    { v: g.kcn.length, l: 'khu công nghiệp', s: `${fmtHa(g.kcnHa)} ha quy hoạch · ${g.kcnG[2].n} KCN ưu tiên kêu gọi`, go: 'incentive' },
-    { v: g.ccn.length, l: 'cụm công nghiệp', s: `${fmtHa(g.ccnHa)} ha quy hoạch · ${g.ccnG[0].n} đã thành lập`, go: 'incentive' },
+    { v: g.kcn.length, l: 'khu công nghiệp', s: `${fmtHa(g.kcnHa)} ha quy hoạch · ${g.kcnG[2].n} KCN ưu tiên kêu gọi · sắp điều chỉnh theo NQ 79`, go: 'incentive' },
+    { v: g.ccn.length, l: 'cụm công nghiệp', s: `${fmtHa(g.ccnHa)} ha quy hoạch · ${g.ccnG[0].n} đã thành lập · sắp điều chỉnh theo NQ 79`, go: 'incentive' },
     { v: 2, l: 'khu kinh tế', s: `${fmtHa(g.kktHa)} ha · cửa khẩu Đồng Tháp, ven biển Gò Công`, go: 'incentive' },
     { v: nCore + nUd, l: 'ngành nghề ưu đãi', s: `${nCore} đặc biệt ưu đãi · ${nUd} ưu đãi (Phụ lục II NĐ 96/2026)`, go: 'wizard' }
   ];
@@ -4707,9 +4732,9 @@ function renderDashboard() {
       ${barChart('chartKcn', 'Khu công nghiệp theo tình trạng — diện tích quy hoạch (ha)', g.kcnG.map(x => ({ label: x.label, v: x.ha, text: `${fmtHa(x.ha)} ha · ${x.n} KCN`, tip: `${x.label}: ${x.n} KCN, ${fmtHa(x.ha)} ha — ${x.items.map(z => z.n.replace('KCN ', '')).join(', ')}` })), 'ha', 'Nguồn: Phụ lục III, Quyết định 1410/QĐ-UBND ngày 13/5/2026.')}
       ${barChart('chartCcn', 'Cụm công nghiệp theo tình trạng — diện tích quy hoạch (ha)', g.ccnG.map(x => ({ label: x.label, v: x.ha, text: `${fmtHa(x.ha)} ha · ${x.n} CCN`, tip: `${x.label}: ${x.n} CCN, ${fmtHa(x.ha)} ha` })), 'ha', 'Nguồn: Phụ lục IV, Quyết định 1410/QĐ-UBND. Nhóm bổ sung mới gồm cả 3 CCN đề xuất mở rộng.')}
       ${rangeChart('chartTime', 'Thời gian giải quyết thủ tục — lộ trình mẫu (ngày làm việc)', [
-        { label: 'Trong KCN — nhà đầu tư thứ cấp', min: 31, max: 47, tip: 'ERC, IRC, PCCC, nghiệm thu; thêm 16 ngày nếu Ban Quản lý thẩm định báo cáo nghiên cứu khả thi' },
-        { label: 'Đầu tư hạ tầng KCN', min: 42, max: 54, tip: 'Chưa gồm thời gian bồi thường, giải phóng mặt bằng và thẩm định ĐTM' },
-        { label: 'Ngoài KCN — đất tự thỏa thuận', min: 64, max: 84, tip: 'Chấp thuận nhận QSDĐ, đăng ký biến động, thẩm định BCNCKT, PCCC, nghiệm thu; thêm 20 ngày nếu phải lập quy hoạch tổng mặt bằng, đấu nối' }
+        { label: 'Trong KCN — nhà đầu tư thứ cấp', ...timelineRange('kcn'), tip: 'ERC, IRC, PCCC, nghiệm thu; thêm 10 ngày nếu Ban Quản lý thẩm định báo cáo nghiên cứu khả thi (đã lồng ghép PCCC)' },
+        { label: 'Đầu tư hạ tầng KCN', ...timelineRange('kcn_ht'), tip: 'Chưa gồm thời gian bồi thường, giải phóng mặt bằng và thẩm định ĐTM; PCCC lồng ghép trong thẩm định báo cáo nghiên cứu khả thi' },
+        { label: 'Ngoài KCN — đất tự thỏa thuận', ...timelineRange('ngoai'), tip: 'Chấp thuận nhận QSDĐ, đăng ký biến động, thẩm định BCNCKT (lồng ghép PCCC), nghiệm thu; thêm 20 ngày nếu phải lập quy hoạch tổng mặt bằng, đấu nối' }
       ], 'Chưa gồm thời gian nhà đầu tư chuẩn bị hồ sơ và thi công. Chi tiết từng bước ở tab "Quy trình thực hiện dự án".')}
       <section class="dash-chart">
         <div class="dash-chart-title">Thông điệp xúc tiến chính</div>
@@ -5206,6 +5231,8 @@ tabs.forEach(btn => {
   btn.addEventListener('click', () => {
     tabs.forEach(b => b.dataset.active = 'false');
     btn.dataset.active = 'true';
+    const bar = btn.parentElement;
+    if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' });
     const view = btn.dataset.view;
     dashView.style.display = view === 'overview' ? 'block' : 'none';
     handbookView.style.display = view === 'handbook' ? 'block' : 'none';
