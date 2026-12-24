@@ -5276,6 +5276,7 @@ if (location.hash.startsWith('#hb-')) {
 }
 /* ---------------- English version (for foreign investors) ---------------- */
 const EN_OFFICIAL_IL = 'https://en.baochinhphu.vn/viet-nams-law-on-investment-2025-111260731145214387.htm';
+const EN_STATUS_OVERRIDE = { 'nq-79-2026-dt': 'Adopted; pending implementation', 'qd-1410-2026-dt': 'In force; adjustment pending' };
 const EN_STATUS = { hieuluc: 'In force', suadoi: 'In force, as amended', sap: 'Not yet in force', het: 'No longer in force', thamkhao: 'Reference material' };
 const EN_TABS = [
   { v: 'overview', l: 'Overview' },
@@ -5316,7 +5317,7 @@ const EN_ZONE_STATUS = {
   'Đang đầu tư xây dựng': 'Under construction',
   'Các KCN đang đầu tư xây dựng': 'Under construction',
   'Đang bồi thường GPMB': 'Compensation and site clearance in progress',
-  'Ưu tiên kêu gọi đầu tư': 'Priority for investment attraction',
+  'Ưu tiên kêu gọi đầu tư': 'Prioritised for investment attraction',
   'Dự kiến mở mới khi đủ điều kiện': 'To be established when conditions are met',
   'Triển khai lập quy hoạch phân khu KCN sau khi quy hoạch chung Khu kinh tế cửa khẩu đến năm 2045 được duyệt': 'Zoning plan to be prepared after approval of the General Plan of the Border-Gate Economic Zone to 2045',
   'Hoàn thành hạ tầng, đưa vào hoạt động giai đoạn 1, diện tích 16,78 ha. Giai đoạn 2 diện tích 33,2 ha': 'Phase 1 (16.78 ha): infrastructure completed and in operation; Phase 2: 33.2 ha',
@@ -5334,10 +5335,10 @@ function enZoneStatus(s) {
   if (note) {
     let n = note.replace(/; chờ Chủ tịch UBND tỉnh phê duyệt điều chỉnh quy hoạch$/, '');
     let m;
-    if ((m = n.match(/^đề nghị nâng lên (\d+) ha$/))) n = `proposed increase to ${m[1]} ha`;
+    if ((m = n.match(/^đề nghị nâng lên (\d+) ha$/))) n = `proposed expansion to ${m[1]} ha`;
     else if (n === 'đưa ra khỏi danh mục') n = 'proposed for removal from the list';
-    else if ((m = n.match(/^đổi tên thành KCN (.+)$/))) n = `proposed renaming as ${m[1]} Industrial Park`;
-    out += ` — <span class="en-flag">Resolution No. 79/NQ-HĐND (23 Nov 2026): ${n}, pending approval of the planning adjustment by the Chairman of the Provincial People’s Committee</span>`;
+    else if ((m = n.match(/^đổi tên thành KCN (.+)$/))) n = `proposed to be renamed ${m[1]} Industrial Park`;
+    out += ` — <span class="en-flag">Resolution No. 79/NQ-HĐND (23 November 2026): ${n}, pending approval of the planning adjustment by the Chairman of the Provincial People’s Committee</span>`;
   }
   return out;
 }
@@ -5357,28 +5358,28 @@ function enTimeline(key) {
       rows: [
         ['Investment policy approval together with investor approval', 'Department of Finance → Chairman of the Provincial People’s Committee'],
         ['Establishment of the project enterprise (ERC)', 'Department of Finance'],
-        ['Land recovery, compensation and site clearance; land allocation or land lease', 'Commune People’s Committee, Department of Agriculture and Environment → Provincial People’s Committee'],
+        ['Land recovery, compensation and site clearance; land allocation or land lease', 'Commune-level People’s Committee, Department of Agriculture and Environment → Provincial People’s Committee'],
         ['Preparation and appraisal of the environmental impact assessment (EIA) report', 'Department / Ministry of Agriculture and Environment'],
         ['Appraisal of the infrastructure feasibility study report (exempt from construction permit)', 'Department of Construction / Economic Zone Management Board'],
-        ['Fire safety design appraisal — integrated into the feasibility study appraisal (Decree No. 347/2026/NĐ-CP, from 15 Sep 2026)', 'Integrated at the construction appraisal authority'],
+        ['Fire safety design appraisal — integrated into the feasibility study appraisal (Decree No. 347/2026/NĐ-CP, from 15 September 2026)', 'Integrated at the construction appraisal authority'],
         ['Inspection of completion acceptance of infrastructure works', 'Department of Construction / Economic Zone Management Board'],
         ['Registration of the sub-lease price frame and infrastructure usage fees', 'Provincial Economic Zone Management Board']
       ],
-      note: 'Approximately {core} working days for procedures with fixed statutory time limits (up to {max} days including the completion acceptance inspection). <b>This excludes compensation, site clearance and EIA appraisal</b>, which are usually the longest stages of an industrial park infrastructure project. Foreign investors additionally obtain an IRC from the Economic Zone Management Board (05 days after policy approval).'
+      note: 'Approximately {core} working days for procedures with fixed statutory time limits (up to {max} days including the completion acceptance inspection). <b>This excludes compensation, site clearance and EIA appraisal</b>, which are usually the longest stages of an industrial park infrastructure project. Foreign investors must also obtain an IRC from the Economic Zone Management Board within 05 working days of policy approval.'
     },
     ngoai: {
       title: 'Indicative timeline — PROJECT OUTSIDE INDUSTRIAL PARKS',
       sub: 'Scenario: a domestic investor builds a processing plant (Group B project, Grade II works) on land acquired by agreement from land users, with land use purpose already suitable for production — <b>not subject to investment policy approval</b>.',
       rows: [
         ['Provincial People’s Committee approval of the agreement to receive land use rights', 'Department of Agriculture and Environment → Provincial People’s Committee'],
-        ['Notarisation of the contract and registration of land changes (including 05 days for payment of financial obligations)', 'Land Registration Office'],
-        ['Environmental registration (filed before construction; no appraisal step)', 'Commune or Provincial People’s Committee'],
-        ['Master layout plan — only where no detailed plan exists for the site', 'Commune / Ward People’s Committee'],
+        ['Notarisation of the contract and registration of changes in land use rights (including 05 days for payment of financial obligations)', 'Land Registration Office'],
+        ['Environmental registration (filed before construction; no appraisal step)', 'Commune-level or Provincial People’s Committee'],
+        ['Master layout plan — only where no detailed plan exists for the site', 'Commune-level People’s Committee'],
         ['Design approval and construction permit for a junction with a provincial road', 'Department of Construction'],
         ['Appraisal of the feasibility study report (exempt from construction permit)', 'Department of Construction'],
-        ['Fire safety design appraisal — integrated into the feasibility study appraisal (Decree No. 347/2026/NĐ-CP, from 15 Sep 2026)', 'Department of Construction (integrated)'],
+        ['Fire safety design appraisal — integrated into the feasibility study appraisal (Decree No. 347/2026/NĐ-CP, from 15 September 2026)', 'Department of Construction (integrated)'],
         ['Inspection of completion acceptance (Grade II works)', 'Department of Construction'],
-        ['Investment Registration Certificate — optional for domestic investors (in parallel)', 'Department of Finance']
+        ['Investment Registration Certificate — optional for domestic investors', 'Department of Finance']
       ],
       note: 'Approximately {core} working days where the site already has a detailed plan and no provincial road connection is needed; up to about {max} days where a master layout plan and road connection are required. Projects subject to investment policy approval add step 2.2 (17 working days — Chairman of the Provincial People’s Committee, Article 35 of Decree No. 96/2026/NĐ-CP).'
     },
@@ -5390,20 +5391,20 @@ function enTimeline(key) {
         ['Establishment of the enterprise (ERC) — before the IRC', 'Department of Finance'],
         ['Investment Registration Certificate (IRC) — mandatory for foreign investors', 'Provincial Economic Zone Management Board'],
         ['Environmental registration / environmental permit by project group; connection to the park’s central wastewater treatment plant', 'As decentralised — consult the Economic Zone Management Board'],
-        ['Appraisal of the feasibility study report (exempt from construction permit) — fire safety appraisal integrated, so the 6 days in step 5.3 are not added (net +10 days)', 'Provincial Economic Zone Management Board'],
-        ['Fire safety design appraisal (where no feasibility study appraisal is required)', 'Provincial Police'],
+        ['Appraisal of the feasibility study report (exempt from construction permit), with fire safety design appraisal integrated; replaces step 5.3, adding a net 10 days', 'Provincial Economic Zone Management Board'],
+        ['Fire safety design appraisal (where feasibility study appraisal is not required)', 'Provincial Police'],
         ['Inspection of completion acceptance (Grade II works)', 'Provincial Economic Zone Management Board'],
-        ['Work permits for foreign experts (in parallel)', 'Provincial Economic Zone Management Board']
+        ['Work permits for foreign experts', 'Provincial Economic Zone Management Board']
       ],
-      note: 'Approximately {core} working days where the project does not require feasibility study appraisal by the Management Board; up to about {max} days where appraisal is required. Compared with projects outside industrial parks, investors inside a park skip land, layout planning and infrastructure connection procedures, and handle most procedures through a single focal point — the Provincial Economic Zone Management Board.'
+      note: 'Approximately {core} working days where the project does not require feasibility study appraisal by the Management Board; up to about {max} days where appraisal is required. Compared with projects outside industrial parks, investors inside a park are not required to complete land, layout planning or infrastructure connection procedures, and handle most procedures through a single focal point — the Provincial Economic Zone Management Board.'
     }
   }[key];
   const { min, max } = timelineRange(key);
   const rows = T.rows.map((r, i) => `<tr class="${r.parallel ? 'parallel' : ''}"><td>Step ${r.g}.${r.s}</td><td>${tr.rows[i][0]}${r.optional ? ' <i>(where applicable)</i>' : ''}${r.parallel ? ' <i>(in parallel, not counted)</i>' : ''}</td><td>${tr.rows[i][1]}</td><td class="num">${r.days ? r.days + ' days' : '—'}</td></tr>`).join('');
-  return `<section class="timeline-card"><h3>${tr.title}</h3><div class="timeline-sub">${tr.sub} Time limits are in working days from receipt of a complete and valid dossier.</div>
+  return `<section class="timeline-card"><h3>${tr.title}</h3><div class="timeline-sub">${tr.sub} Time limits are expressed in working days, counted from receipt of a complete and valid dossier.</div>
     <table class="timeline-table"><thead><tr><th>Step</th><th>Procedure</th><th>Lead agency</th><th>Time limit</th></tr></thead><tbody>${rows}
     <tr class="total"><td></td><td colspan="2">Total processing time (sequential)</td><td class="num">${max > min ? min + '–' + max : min} days</td></tr></tbody></table>
-    <div class="note">${tr.note.replace('{core}', `<b>${min}</b>`).replace('{max}', `<b>${max}</b>`)} Excludes dossier preparation, land negotiation, late payment of obligations and construction time. Conditional business lines additionally require a sector licence (step 6.1).</div></section>`;
+    <div class="note">${tr.note.replace('{core}', `<b>${min}</b>`).replace('{max}', `<b>${max}</b>`)} These figures exclude the time needed for dossier preparation, land negotiations, any delay in fulfilling financial obligations, and construction. Conditional business lines also require a sector-specific licence (step 6.1).</div></section>`;
 }
 
 function enOverview() {
@@ -5412,41 +5413,41 @@ function enOverview() {
   const fmt = v => Math.round(v).toLocaleString('en-US');
   const tiles = [
     { v: 2, l: 'economic zones', s: `${fmt(g.kktHa)} ha · Đồng Tháp Border-Gate EZ, Gò Công Coastal EZ`, go: 'zones' },
-    { v: g.kcn.length, l: 'industrial parks', s: `${fmt(g.kcnHa)} ha planned · ${g.kcnG[2].n} priority parks`, go: 'zones' },
+    { v: g.kcn.length, l: 'industrial parks', s: `${fmt(g.kcnHa)} ha planned · ${g.kcnG[2].n} parks prioritised for investment`, go: 'zones' },
     { v: g.ccn.length, l: 'industrial clusters', s: `${fmt(g.ccnHa)} ha planned · ${g.ccnG[0].n} established`, go: 'zones' },
-    { v: nDbkk + nKk, l: 'communes and wards with incentives', s: `${nDbkk} extremely difficult · ${nKk} difficult (Decision No. 1717/QĐ-UBND)`, go: 'incentives' }
+    { v: nDbkk + nKk, l: 'communes and wards eligible for location-based incentives', s: `${nDbkk} extremely difficult · ${nKk} difficult (Decision No. 1717/QĐ-UBND)`, go: 'incentives' }
   ];
   return `
-    <p class="process-intro">Đồng Tháp is a province in the Mekong Delta, formed by the merger of the former Tiền Giang and Đồng Tháp provinces in 2025, bordering Cambodia and the East Sea. This page summarises the investment environment, procedures and incentives on the basis of the legal documents published on this website. Figures on industrial parks and clusters are taken from the Provincial Planning (Decision No. 1410/QĐ-UBND dated 13 May 2026); a planning adjustment approved by the Provincial People’s Council (Resolution No. 79/NQ-HĐND dated 23 Nov 2026) is pending the decision of the Chairman of the Provincial People’s Committee.</p>
+    <p class="process-intro">Located in the Mekong Delta, Đồng Tháp Province was formed in 2025 through the merger of the former Tiền Giang and Đồng Tháp provinces. It shares a border with Cambodia and has a coastline on the East Sea. This page summarises the investment environment, procedures and incentives on the basis of the legal documents published on this website. Figures on industrial parks and clusters are taken from the Provincial Planning (Decision No. 1410/QĐ-UBND dated 13 May 2026). The planning adjustment adopted by the Provincial People’s Council under Resolution No. 79/NQ-HĐND dated 23 November 2026 is awaiting a decision by the Chairman of the Provincial People’s Committee.</p>
     <div class="dash-tiles en-tiles">${tiles.map(t => `<button type="button" class="dash-tile" data-en-go="${t.go}"><span class="dash-num">${t.v.toLocaleString('en-US')}</span><span class="dash-lbl">${t.l}</span><span class="dash-sub">${t.s}</span></button>`).join('')}</div>
     <section class="dash-chart"><div class="dash-chart-title">Key messages for investors</div>
       <ul class="dash-list">
         <li><b>Vision to 2050:</b> to become a centre of modern agriculture and eco-tourism of the Mekong Delta region, with advanced industry (Provincial Planning, Decision No. 1410/QĐ-UBND).</li>
         <li><b>Targets for 2026–2030:</b> average GRDP growth of 9.5% per year (striving for 10%); total social investment of about VND 750–800 trillion; export turnover of USD 14.8 billion by 2030; 22,500 newly established enterprises; 12,200 social housing units.</li>
-        <li><b>Agricultural and aquatic product processing and preservation is a sector eligible for special investment incentives</b> (Section A.II.2, Appendix II, Decree No. 96/2026/NĐ-CP). In communes with extremely difficult socio-economic conditions, such projects may enjoy a corporate income tax rate of 10% for 15 years and land rent exemption for the entire lease term.</li>
+        <li><b>The processing and preservation of agricultural and aquatic products is a specially incentivised sector</b> (Section A.II.2, Appendix II, Decree No. 96/2026/NĐ-CP). In communes with extremely difficult socio-economic conditions, such projects may benefit from a corporate income tax rate of 10% for 15 years and land rent exemption for the entire lease term.</li>
         <li><b>Projects in industrial parks and industrial clusters</b> are entitled to incentives applicable to areas with difficult socio-economic conditions; projects in economic zones, to those applicable to areas with extremely difficult conditions (Clause 7, Article 22, Decree No. 96/2026/NĐ-CP).</li>
-        <li><b>Secondary investors in industrial parks</b> complete most procedures through a single focal point, the Provincial Economic Zone Management Board, in roughly half the time required outside industrial parks.</li>
+        <li><b>Secondary investors in industrial parks</b> complete most procedures through a single focal point, the Provincial Economic Zone Management Board, in roughly half the time required for projects outside industrial parks.</li>
       </ul></section>
     <section class="dash-chart"><div class="dash-chart-title">Competent authorities</div>
       <ul class="dash-list">
-        <li><b>Department of Finance of Đồng Tháp Province</b> — investment promotion focal point; investment policy approval dossiers, Investment Registration Certificates and enterprise registration for projects outside industrial parks and economic zones.</li>
-        <li><b>Đồng Tháp Economic Zone Management Board</b> — Investment Registration Certificates, construction and labour procedures for projects inside industrial parks and economic zones.</li>
-        <li><b>Department of Agriculture and Environment</b> — land allocation, land lease, change of land use purpose and environmental procedures. <b>Department of Construction</b> — feasibility study appraisal and completion acceptance inspection.</li>
+        <li><b>Department of Finance of Đồng Tháp Province</b> — the focal point for investment promotion; handles investment policy approval dossiers, Investment Registration Certificates and enterprise registration for projects outside industrial parks and economic zones.</li>
+        <li><b>Đồng Tháp Economic Zone Management Board</b> — issues Investment Registration Certificates and handles construction and labour procedures for projects inside industrial parks and economic zones.</li>
+        <li><b>Department of Agriculture and Environment</b> — handles land allocation, land lease, change of land use purpose and environmental procedures. <b>Department of Construction</b> — appraises feasibility study reports and inspects completion acceptance.</li>
       </ul></section>`;
 }
 
 function enProcedure() {
   const steps = [
-    ['Initial contact and advisory', 'Record the investor’s needs, screen the business line and introduce locations and incentive policies.', 'Advisory', 'Department of Finance'],
+    ['Initial contact and advisory services', 'Identify the investor’s needs, screen the proposed business lines, and present suitable locations and incentive policies.', 'Advisory service (not an administrative procedure)', 'Department of Finance'],
     ['Investment procedures and enterprise establishment', 'Determine whether investment policy approval is required, then carry out the corresponding procedures: investment policy approval, enterprise establishment (ERC) and the Investment Registration Certificate (IRC).', '3–38 working days', 'Department of Finance / Economic Zone Management Board'],
-    ['Access to land', 'One of two routes depending on the land source: land allocated or leased by the State, or land acquired by agreement with current land users.', 'Depends on land source', 'Department of Agriculture and Environment — Provincial People’s Committee'],
-    ['Environmental procedures', 'Determine the environmental project group, then carry out an EIA, an environmental permit or an environmental registration as applicable.', 'Before construction', 'Department of Agriculture and Environment / Commune People’s Committee'],
-    ['Construction and fire safety', 'Planning and infrastructure connection; feasibility study appraisal (exempt from construction permit once appraised), with fire safety design appraisal integrated from 15 Sep 2026; construction and completion acceptance.', '28–48 working days', 'Department of Construction · Provincial Police · Commune People’s Committee'],
-    ['Commencement of operations', 'Sector licences (if any), tax registration and incentives, foreign employees.', 'Depends on sector', 'Line ministries · Provincial Tax Office · Department of Home Affairs'],
-    ['Monitoring, adjustment and reporting', 'Progress monitoring, project adjustment, transfer, suspension or termination in accordance with the Law on Investment.', 'Throughout the project', 'Department of Finance / Economic Zone Management Board']
+    ['Access to land', 'Two routes, depending on the land source: land allocated or leased by the State, or land acquired by agreement with current land users.', 'Depends on land source', 'Department of Agriculture and Environment — Provincial People’s Committee'],
+    ['Environmental procedures', 'Determine the environmental project group, then carry out an EIA, an environmental permit or an environmental registration as applicable.', 'Before construction', 'Department of Agriculture and Environment / Commune-level People’s Committee'],
+    ['Construction and fire safety', 'Planning and infrastructure connection; feasibility study appraisal (exempt from construction permit once appraised), with fire safety design appraisal integrated from 15 September 2026; construction and completion acceptance.', '28–48 working days', 'Department of Construction · Provincial Police · Commune-level People’s Committee'],
+    ['Commencement of operations', 'Sector-specific licences (if any), tax registration and incentive claims, and work permits for foreign employees.', 'Depends on sector', 'Line ministries · Provincial Tax Office · Department of Home Affairs'],
+    ['Monitoring, adjustment and reporting', 'Monitoring of progress, and adjustment, transfer, suspension or termination of the project in accordance with the Law on Investment.', 'Throughout the project', 'Department of Finance / Economic Zone Management Board']
   ];
   return `
-    <p class="process-intro">The investment process in Đồng Tháp is organised in seven stages. Whether a project requires <b>investment policy approval</b> depends on its land source and nature (Articles 24–25, Law on Investment No. 143/2025/QH15). Foreign investors must obtain an <b>Investment Registration Certificate (IRC)</b> (Article 26); since 2026 they may establish the enterprise (ERC) before obtaining the IRC.</p>
+    <p class="process-intro">The investment process in Đồng Tháp is organised in seven stages. Whether a project requires <b>investment policy approval</b> depends on its land source and nature (Articles 24–25, Law on Investment No. 143/2025/QH15). Foreign investors must obtain an <b>Investment Registration Certificate (IRC)</b> (Article 26). Under the 2025 Law, they may establish the enterprise and obtain the Enterprise Registration Certificate (ERC) before applying for the IRC.</p>
     <div class="en-steps">${steps.map((s, i) => `<div class="en-step"><span class="en-step-n">${i + 1}</span><div><div class="en-step-t">${s[0]}</div><div class="en-step-d">${s[1]}</div><div class="en-step-m"><b>Time:</b> ${s[2]} · <b>Authority:</b> ${s[3]}</div></div></div>`).join('')}</div>
     <h3 class="zone-head">Statutory time limits for key procedures</h3>
     <table class="timeline-table en-table"><thead><tr><th>Procedure</th><th>Competent authority</th><th>Time limit</th></tr></thead><tbody>
@@ -5462,7 +5463,7 @@ function enProcedure() {
     ${enTimeline('kcn')}${enTimeline('ngoai')}${enTimeline('kcn_ht')}
     <h3 class="zone-head">Upcoming legal changes in 2027</h3>
     <ul class="dash-list en-list">
-      <li><b>1 March 2027:</b> Law No. 24/2026/QH16 replaces Appendix IV of the Law on Investment, removing 62 conditional business lines; Law No. 46/2026/QH16 amending the Law on Environmental Protection (projects in industrial parks and clusters no longer require an EIA); Law No. 42/2026/QH16 amending the Law on Fire Prevention and Fighting (investors conduct their own fire safety acceptance); Law on Bidding No. 60/2026/QH16.</li>
+      <li><b>1 March 2027:</b> Law No. 24/2026/QH16 amending the Law on Investment (replacing Appendix IV and removing 62 conditional business lines); Law No. 46/2026/QH16 amending the Law on Environmental Protection (under which projects in industrial parks and clusters will no longer require an EIA); Law No. 42/2026/QH16 amending the Law on Fire Prevention, Fire Fighting and Rescue (under which investors may conduct fire safety acceptance themselves); and the Law on Bidding No. 60/2026/QH16.</li>
       <li><b>31 March 2027:</b> Law No. 34/2026/QH16 further amending the Law on Investment (special incentives linked to investor commitments; special investment procedure for projects outside industrial parks).</li>
       <li><b>1 July 2027:</b> Land Law No. 47/2026/QH16, Law on Housing No. 56/2026/QH16 and Law on Real Estate Business No. 48/2026/QH16. Transitional provisions determine which law applies to dossiers submitted before these dates.</li>
     </ul>`;
@@ -5473,19 +5474,19 @@ function enIncentives() {
   const all = INCENTIVE_DATA.flatMap(d => d.communes.map(c => ({ c, id: d.id })));
   const hits = q ? all.filter(x => normalizeVN(x.c).includes(q)) : [];
   return `
-    <p class="process-intro">Investment incentives are granted by <b>sector</b> (Appendix II, Decree No. 96/2026/NĐ-CP) and by <b>location</b> (Decision No. 1717/QĐ-UBND dated 12 Jun 2026 of the Provincial People’s Committee designating 28 communes and wards with extremely difficult and 30 with difficult socio-economic conditions). Where a project meets several criteria, the most favourable level applies.</p>
+    <p class="process-intro">Investment incentives are granted by <b>sector</b> (Appendix II, Decree No. 96/2026/NĐ-CP) and by <b>location</b> (Decision No. 1717/QĐ-UBND dated 12 June 2026 of the Provincial People’s Committee designating 28 communes and wards with extremely difficult and 30 with difficult socio-economic conditions). Where a project meets several criteria, the most favourable level applies.</p>
     <div class="search-row"><div class="search-box"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="enCommune" type="text" placeholder="Search a commune or ward, e.g. Tháp Mười, Lai Vung, Hồng Ngự…" autocomplete="off" value="${enCommuneQuery.replace(/"/g, '&quot;')}" /></div></div>
     <div id="enCommuneResult">${q ? (hits.length ? hits.map(h => `<div class="en-hit"><b>${h.c}</b> — ${EN_CAT_LABEL[h.id]}</div>`).join('') : '<div class="en-hit">Not in the list of incentive areas — location-based incentives do not apply (sector-based incentives may still apply).</div>') : ''}</div>
     <table class="timeline-table en-table"><thead><tr><th>Incentive</th><th>Extremely difficult areas (and economic zones)</th><th>Difficult areas (and industrial parks / clusters)</th></tr></thead><tbody>
       <tr><td>Corporate income tax (CIT) rate</td><td>10% for 15 years (standard rate 20%)</td><td>17% for 10 years</td></tr>
       <tr><td>CIT exemption and reduction</td><td>Exemption for 4 years and 50% reduction for the following 9 years</td><td>Exemption for 2 years and 50% reduction for the following 4 years</td></tr>
-      <tr><td>Land rent exemption (land leased directly from the State)</td><td>11 years; 15 years for incentivised sectors; entire lease term for specially incentivised sectors</td><td>7 years; 11 years for incentivised sectors; 15 years for specially incentivised sectors</td></tr>
-      <tr><td>Land rent exemption — socialised projects (education, health care, culture, sports, environment)</td><td>25 years; 30 years; entire lease term</td><td>20 years; 25 years; 30 years</td></tr>
-      <tr><td>Import duty exemption — goods forming fixed assets</td><td>100% exemption</td><td>100% exemption</td></tr>
+      <tr><td>Land rent exemption (land leased directly from the State)</td><td>11 years (standard); 15 years (incentivised sectors); entire lease term (specially incentivised sectors)</td><td>7 years (standard); 11 years (incentivised sectors); 15 years (specially incentivised sectors)</td></tr>
+      <tr><td>Land rent exemption — projects under the socialisation policy (education, health care, culture, sports, environment)</td><td>25 years (standard); 30 years (incentivised sectors); entire lease term (specially incentivised sectors); non-profit projects: entire lease term</td><td>20 years (standard); 25 years (incentivised sectors); 30 years (specially incentivised sectors); non-profit projects: entire lease term</td></tr>
+      <tr><td>Import duty exemption — goods imported to create fixed assets</td><td>100% exemption</td><td>100% exemption</td></tr>
       <tr><td>Accelerated depreciation</td><td>Up to twice the straight-line rate</td><td>Up to twice the straight-line rate</td></tr>
     </tbody></table>
-    <div class="note">Legal bases: Articles 19–20 of Decree No. 320/2025/NĐ-CP (CIT); Article 39 of Decree No. 103/2024/NĐ-CP (land rent); Resolution No. 56/2026/NQ-HĐND of the Đồng Tháp Provincial People’s Council (socialised and non-profit projects, effective 5 Oct 2026); Clause 11, Article 16 of the Law on Import and Export Duties No. 107/2016/QH13; Article 13 of Circular No. 45/2013/TT-BTC. <b>Land for commercial and service purposes and for commercial housing is not eligible for land rent exemption or reduction</b> (Point a, Clause 1, Article 157 of the Land Law). Land acquired by agreement from land users is not State-leased land and therefore not subject to State land rent incentives.</div>
+    <div class="note">Legal bases: Articles 19–20 of Decree No. 320/2025/NĐ-CP (CIT); Article 39 of Decree No. 103/2024/NĐ-CP (land rent); Resolution No. 56/2026/NQ-HĐND of the Đồng Tháp Provincial People’s Council (socialisation and non-profit projects, effective 5 October 2026); Clause 11, Article 16 of the Law on Import and Export Duties No. 107/2016/QH13; Article 13 of Circular No. 45/2013/TT-BTC. <b>Land for commercial and service purposes and for commercial housing is not eligible for land rent exemption or reduction</b> (Point a, Clause 1, Article 157 of the Land Law). Land acquired by agreement from land users is not leased from the State and is therefore not eligible for land rent incentives.</div>
     <h3 class="zone-head">Other incentives and support</h3>
     <ul class="dash-list en-list">
       <li><b>Strategic technology and high-tech enterprises (Group 1):</b> CIT rate of 10% for 25 years (Decree No. 441/2026/NĐ-CP).</li>
@@ -5506,15 +5507,15 @@ function enZones() {
       <input id="enZone" type="text" placeholder="Search by name or commune, e.g. Tân Phước, Sa Đéc, Gia Thuận…" autocomplete="off" value="${enZoneQuery.replace(/"/g, '&quot;')}" /></div><span class="result-count">${list.length} results</span></div>
     <div class="chips" style="margin:10px 0">${chip('all', 'All')}${chip('KKT', 'Economic zones')}${chip('KCN', 'Industrial parks')}${chip('CCN', 'Industrial clusters')}</div>
     <div class="en-table-wrap"><table class="timeline-table en-table"><thead><tr><th>Name</th><th>Type</th><th>Location</th><th class="num">Area (ha)</th><th>Status</th><th>Location-based incentive</th></tr></thead><tbody>
-      ${list.map(z => { const cat = z.t === 'KKT' ? 'dbkk' : enCommuneCat(z.x); const inc = z.t === 'KKT' ? 'As for extremely difficult areas' : `As for difficult areas${cat === 'dbkk' ? ' (located in a commune with extremely difficult conditions — confirm the applicable level with the tax authority)' : ''}`; return `<tr><td><b>${enZoneName(z)}</b><div class="en-vn">${z.n}</div></td><td>${typeLabel[z.t]}</td><td>${enLoc(z.x)}</td><td class="num">${enHa(z.ha)}</td><td>${enZoneStatus(z.s)}</td><td>${inc}</td></tr>`; }).join('')}
+      ${list.map(z => { const cat = z.t === 'KKT' ? 'dbkk' : enCommuneCat(z.x); const inc = z.t === 'KKT' ? 'Treated as an area with extremely difficult conditions' + (z.g === 'K' && /^Dự kiến/.test(z.s) ? ' (once established)' : '') : `Treated as an area with difficult conditions${cat === 'dbkk' ? ' (located in a commune with extremely difficult conditions; confirm the applicable level with the tax authority)' : ''}`; return `<tr><td><b>${enZoneName(z)}</b><div class="en-vn">${z.n}</div></td><td>${typeLabel[z.t]}</td><td>${enLoc(z.x)}</td><td class="num">${enHa(z.ha)}</td><td>${enZoneStatus(z.s)}</td><td>${inc}</td></tr>`; }).join('')}
     </tbody></table></div>`;
 }
 
 const EN_LEGAL = [
   ['Investment', [
-    ['luat-2025', 'Law on Investment No. 143/2025/QH15', 'Effective 1 Mar 2026; replaces the Law on Investment 2020', EN_OFFICIAL_IL],
-    ['luat-24-2026', 'Law No. 24/2026/QH16 amending the Law on Investment', 'Replaces Appendix IV (conditional business lines); effective 1 Mar 2027'],
-    ['luat-34-2026', 'Law No. 34/2026/QH16 further amending the Law on Investment', 'Effective 31 Mar 2027'],
+    ['luat-2025', 'Law on Investment No. 143/2025/QH15', 'Effective 1 March 2026; replaces the Law on Investment 2020', EN_OFFICIAL_IL],
+    ['luat-24-2026', 'Law No. 24/2026/QH16 amending the Law on Investment', 'Replaces Appendix IV (conditional business lines); effective 1 March 2027'],
+    ['luat-34-2026', 'Law No. 34/2026/QH16 further amending the Law on Investment', 'Effective 31 March 2027'],
     ['nghi-dinh-96', 'Decree No. 96/2026/NĐ-CP detailing the Law on Investment', 'Market access, investment procedures and incentives'],
     ['tt-55-2026', 'Circular No. 55/2026/TT-BTC on forms for investment activities and investment promotion', ''],
     ['quy-ho-tro-dau-tu', 'Decree No. 182/2024/NĐ-CP on the Investment Support Fund', '']
@@ -5524,48 +5525,48 @@ const EN_LEGAL = [
     ['luat-thue-tndn', 'Law on Corporate Income Tax No. 67/2025/QH15', ''],
     ['nd-320-2025', 'Decree No. 320/2025/NĐ-CP guiding the Law on Corporate Income Tax', 'Incentive tax rates and exemptions'],
     ['uu-dai-thue-nk-khauhao', 'Law on Import and Export Duties No. 107/2016/QH13 — duty exemption for fixed assets', ''],
-    ['nd-393-2026', 'Decree No. 393/2026/NĐ-CP on foreign workers in Viet Nam', 'Effective 5 Dec 2026']
+    ['nd-393-2026', 'Decree No. 393/2026/NĐ-CP on foreign workers in Viet Nam', 'Effective 5 December 2026']
   ]],
   ['Land, housing and real estate', [
-    ['luat-dat-dai', 'Land Law No. 31/2024/QH15', 'Applies until 30 Jun 2027'],
-    ['luat-dat-dai-2026', 'Land Law No. 47/2026/QH16', 'Effective 1 Jul 2027'],
+    ['luat-dat-dai', 'Land Law No. 31/2024/QH15', 'Applies until 30 June 2027'],
+    ['luat-dat-dai-2026', 'Land Law No. 47/2026/QH16', 'Effective 1 July 2027'],
     ['nd-103-2024', 'Decree No. 103/2024/NĐ-CP on land use levy and land rent', 'Land rent exemption and reduction (Article 39)'],
-    ['nd-102-2024', 'Decree No. 102/2024/NĐ-CP detailing the Land Law', ''],
-    ['luat-nha-o-2026', 'Law on Housing No. 56/2026/QH16', 'Effective 1 Jul 2027'],
-    ['luat-kd-bds-2026', 'Law on Real Estate Business No. 48/2026/QH16', 'Effective 1 Jul 2027']
+    ['nd-102-2024', 'Decree No. 102/2024/NĐ-CP detailing a number of articles of the Land Law', ''],
+    ['luat-nha-o-2026', 'Law on Housing No. 56/2026/QH16', 'Effective 1 July 2027'],
+    ['luat-kd-bds-2026', 'Law on Real Estate Business No. 48/2026/QH16', 'Effective 1 July 2027']
   ]],
   ['Bidding, PPP and auctions', [
-    ['luat-dau-thau', 'Law on Bidding No. 22/2023/QH15', 'Applies until 28 Feb 2027'],
-    ['luat-dau-thau-2026', 'Law on Bidding No. 60/2026/QH16', 'Effective 1 Mar 2027'],
+    ['luat-dau-thau', 'Law on Bidding No. 22/2023/QH15', 'Applies until 28 February 2027'],
+    ['luat-dau-thau-2026', 'Law on Bidding No. 60/2026/QH16', 'Effective 1 March 2027'],
     ['nd-274-2026', 'Decree No. 274/2026/NĐ-CP on investor selection', ''],
-    ['nd-377-2026', 'Decree No. 377/2026/NĐ-CP amending decrees guiding the Law on PPP Investment', 'Effective 1 Oct 2026'],
+    ['nd-377-2026', 'Decree No. 377/2026/NĐ-CP amending decrees guiding the Law on PPP Investment', 'Effective 1 October 2026'],
     ['luat-dau-gia', 'Law on Property Auction No. 01/2016/QH14 (as amended)', '']
   ]],
   ['Construction, environment and fire safety', [
     ['luat-xay-dung-2025', 'Law on Construction No. 135/2025/QH15', ''],
-    ['nd-217-2026', 'Decree No. 217/2026/NĐ-CP on management of construction activities', ''],
-    ['luat-bvmt', 'Law on Environmental Protection No. 72/2020/QH14 (consolidated text)', 'Amended by Law No. 46/2026/QH16 from 1 Mar 2027'],
-    ['luat-bvmt-2026', 'Law No. 46/2026/QH16 amending the Law on Environmental Protection', 'Effective 1 Mar 2027'],
-    ['luat-pccc', 'Law on Fire Prevention, Fire Fighting and Rescue No. 55/2024/QH15', 'Amended by Law No. 42/2026/QH16 from 1 Mar 2027'],
-    ['nd-35-2022', 'Decree No. 35/2022/NĐ-CP on management of industrial parks and economic zones', ''],
-    ['nd-32-2024-ccn', 'Decree No. 32/2024/NĐ-CP on management and development of industrial clusters', '']
+    ['nd-217-2026', 'Decree No. 217/2026/NĐ-CP on the management of construction activities', ''],
+    ['luat-bvmt', 'Law on Environmental Protection No. 72/2020/QH14 (consolidated text)', 'Amended by Law No. 46/2026/QH16 from 1 March 2027'],
+    ['luat-bvmt-2026', 'Law No. 46/2026/QH16 amending the Law on Environmental Protection', 'Effective 1 March 2027'],
+    ['luat-pccc', 'Law on Fire Prevention, Fire Fighting and Rescue No. 55/2024/QH15', 'Amended by Law No. 42/2026/QH16 from 1 March 2027'],
+    ['nd-35-2022', 'Decree No. 35/2022/NĐ-CP on the management of industrial parks and economic zones', ''],
+    ['nd-32-2024-ccn', 'Decree No. 32/2024/NĐ-CP on the management and development of industrial clusters', '']
   ]],
   ['Đồng Tháp Province', [
     ['qd-1410-2026-dt', 'Decision No. 1410/QĐ-UBND approving the adjusted Provincial Planning for 2021–2030, with a vision to 2050', '13 May 2026'],
-    ['nq-79-2026-dt', 'Resolution No. 79/NQ-HĐND on the adjustment of the Provincial Planning', 'Adopted 23 Nov 2026; pending approval of the planning adjustment'],
-    ['nq-56-2026-dt', 'Resolution No. 56/2026/NQ-HĐND on land rent exemption for socialised and non-profit projects', 'Effective 5 Oct 2026'],
-    ['nq-40-46-2026-dt', 'Resolution No. 40/2026/NQ-HĐND on criteria for bidding to select investors for urban and rural residential areas', ''],
+    ['nq-79-2026-dt', 'Resolution No. 79/NQ-HĐND on the adjustment of the Provincial Planning', 'Adopted 23 November 2026; pending approval of the planning adjustment'],
+    ['nq-56-2026-dt', 'Resolution No. 56/2026/NQ-HĐND on land rent exemption for socialisation and non-profit projects', 'Effective 5 October 2026'],
+    ['nq-40-46-2026-dt', 'Resolution No. 40/2026/NQ-HĐND on criteria for selecting investors through bidding for urban areas and rural residential areas', ''],
     ['dt-nha-o-xa-hoi', 'Resolution No. 43/2026/NQ-HĐND on support for social housing projects', ''],
-    ['dt-qd-72-2026', 'Decision No. 72/2026/QĐ-UBND on delegation of land-related powers to commune level', '']
+    ['dt-qd-72-2026', 'Decision No. 72/2026/QĐ-UBND on the delegation of land-related powers to the commune level', '']
   ]]
 ];
 
 function enLegal() {
   return `
-    <p class="process-intro">Key legal documents on investment applicable in Đồng Tháp Province. <b>Only the Vietnamese texts are legally authoritative.</b> Viet Nam does not publish official English versions with legal effect; where the Government has published an English reference translation, a link is provided. Links to the Vietnamese originals open the full text stored on this website.</p>
+    <p class="process-intro">Key legal documents governing investment in Đồng Tháp Province. <b>Only the Vietnamese texts are legally authoritative.</b> Viet Nam does not publish official English versions with legal effect; where the Government has published an English reference translation, a link is provided. The Vietnamese originals open as full texts stored on this website.</p>
     ${EN_LEGAL.map(([grp, items]) => `<h3 class="zone-head">${grp}</h3><table class="timeline-table en-table"><thead><tr><th>Document</th><th>Status</th><th>Texts</th></tr></thead><tbody>${items.map(([id, title, note, enUrl]) => {
       const d = DATA.find(x => x.id === id); const st = STATUS[id]; const vUrl = d ? (d.url || (d.files && d.files[0] && d.files[0].url) || '') : '';
-      return `<tr><td><b>${title}</b>${note ? `<div class="en-vn">${note}</div>` : ''}</td><td>${EN_STATUS[st] || ''}</td><td class="en-links">${vUrl ? `<a href="${vUrl}" target="_blank" rel="noopener">Vietnamese original</a>` : ''}${enUrl ? `<a href="${enUrl}" target="_blank" rel="noopener">English reference translation (Government portal)</a>` : ''}</td></tr>`;
+      return `<tr><td><b>${title}</b>${note ? `<div class="en-vn">${note}</div>` : ''}</td><td>${EN_STATUS_OVERRIDE[id] || EN_STATUS[st] || ''}</td><td class="en-links">${vUrl ? `<a href="${vUrl}" target="_blank" rel="noopener">Vietnamese original</a>` : ''}${enUrl ? `<a href="${enUrl}" target="_blank" rel="noopener">English reference translation (Government portal)</a>` : ''}</td></tr>`;
     }).join('')}</tbody></table>`).join('')}`;
 }
 
@@ -5575,7 +5576,7 @@ function renderEn() {
   el.innerHTML = `
     <nav class="tabs en-tabs">${EN_TABS.map(t => `<button type="button" class="tab" data-en-tab="${t.v}" data-active="${enTab === t.v}">${t.l}</button>`).join('')}</nav>
     <div class="en-body">${body}</div>
-    <footer><div><b style="color:var(--text)">Disclaimer:</b> This English version is an informal summary prepared for reference by investors. It does not constitute legal advice or an official reply of a State authority. In case of any discrepancy, the Vietnamese legal texts prevail. Investors should consult the competent authorities of Đồng Tháp Province before making investment decisions.</div><div>Last updated: 24 December 2026</div></footer>`;
+    <footer><div><b style="color:var(--text)">Disclaimer:</b> This English version is an informal summary prepared for reference by investors. It does not constitute legal advice or an official response from a State authority. In case of any discrepancy, the Vietnamese legal texts prevail. Investors should consult the competent authorities of Đồng Tháp Province before making investment decisions.</div><div>Last updated: 24 December 2026</div></footer>`;
 }
 
 document.getElementById('enView').addEventListener('click', e => {
@@ -5595,11 +5596,11 @@ function setLang(lang) {
   const en = lang === 'en';
   document.querySelector('.app').classList.toggle('lang-en', en);
   document.documentElement.lang = en ? 'en' : 'vi';
-  document.title = en ? 'Investment Law Guide — Đồng Tháp Province' : VI_TITLE;
+  document.title = en ? 'Investment Legal Guide — Đồng Tháp Province' : VI_TITLE;
   document.querySelectorAll('[data-lang]').forEach(b => b.dataset.active = String(b.dataset.lang === lang));
   document.getElementById('topEyebrow').textContent = en ? 'Investment promotion · Đồng Tháp Province' : 'Công cụ tra cứu · Xúc tiến đầu tư';
-  document.getElementById('topTitle').textContent = en ? 'Investment Law Guide' : 'Tra cứu Pháp luật Đầu tư';
-  document.getElementById('topSub').textContent = en ? 'A summary of the Law on Investment 2025 and related regulations on preparing, licensing and implementing investment projects in Đồng Tháp Province, Viet Nam.' : 'Tổng hợp nhanh Luật Đầu tư 2025 và các quy định liên quan đến chuẩn bị, cấp phép và triển khai dự án đầu tư tại Việt Nam.';
+  document.getElementById('topTitle').textContent = en ? 'Investment Legal Guide' : 'Tra cứu Pháp luật Đầu tư';
+  document.getElementById('topSub').textContent = en ? 'A summary of the Law on Investment 2025 and related regulations on the preparation, licensing and implementation of investment projects in Đồng Tháp Province, Viet Nam.' : 'Tổng hợp nhanh Luật Đầu tư 2025 và các quy định liên quan đến chuẩn bị, cấp phép và triển khai dự án đầu tư tại Việt Nam.';
   if (en) renderEn();
   try { localStorage.setItem('lang', lang); } catch (e) {}
   const u = new URL(location.href);
