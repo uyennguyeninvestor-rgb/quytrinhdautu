@@ -3372,6 +3372,8 @@ function daysBtn(label, key, cls) {
   return `<span class="days-btn${cls ? ' ' + cls : ''}" role="button" tabindex="0" data-days="${key}" aria-haspopup="dialog" aria-expanded="false" aria-label="${String(label).replace(/<[^>]+>/g, '')} — bấm để xem cách tính số ngày và căn cứ pháp lý" title="Bấm để xem cách tính số ngày và căn cứ pháp lý">${label}<svg viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></span>`;
 }
 function resolveDays(key) {
+  if (key.startsWith('en:tot:')) return enTimelineTotal(key.slice(7));
+  if (key.startsWith('en:')) return EN_DAYS[key.slice(3)] || null;
   if (key.startsWith('g:')) return groupDaysInfo(Number(key.slice(2)));
   if (key.startsWith('s:')) return daysInfoFor(key.slice(2));
   if (key.startsWith('tot:')) return timelineTotalInfo();
@@ -3388,6 +3390,93 @@ function timelineTotalInfo() {
   const { min, max } = timelineRange(processMode);
   return { title: T.title.replace(/ — .*/, ''), total: (max > min ? `${min}–${max}` : min) + ' ngày làm việc', groups: [{ h: 'Cộng tuần tự các thủ tục có thời hạn cố định (không cộng các bước làm song song)', items }], note: 'Chưa gồm thời gian chuẩn bị hồ sơ, bồi thường giải phóng mặt bằng, thẩm định ĐTM, nộp nghĩa vụ tài chính và thi công.' };
 }
+
+/* ---- English version of the day-count breakdown ---- */
+const enIt = (arr, rows) => arr.map((it, i) => ({ ...it, t: rows[i][0], ref: rows[i][1] }));
+const EN_D = {
+  ct_tinh: enIt(D_CT_TINH, [
+    ['The Department of Finance (investment registration authority) sends the dossier to the relevant departments and the commune-level People’s Committee for appraisal opinions', 'Point b, Clause 7, Article 35, Decree No. 96/2026/NĐ-CP'],
+    ['The consulted departments and the commune-level People’s Committee send their appraisal opinions to the Department of Finance', 'Point c, Clause 7, Article 35, Decree No. 96/2026/NĐ-CP'],
+    ['The Department of Finance prepares the appraisal report and submits it to the Chairman of the Provincial People’s Committee (counted from receipt of a valid dossier; includes the 2 + 7 days above)', 'Point d, Clause 7, Article 35, Decree No. 96/2026/NĐ-CP'],
+    ['The Chairman of the Provincial People’s Committee considers and decides on investment policy approval', 'Clause 8, Article 35, Decree No. 96/2026/NĐ-CP']]),
+  ct_ttg: enIt(D_CT_TTG, [
+    ['The Ministry of Finance sends the dossier to the relevant ministries, sectors and Provincial People’s Committee for appraisal opinions', 'Clause 4, Article 34, Decree No. 96/2026/NĐ-CP'],
+    ['The consulted bodies send their appraisal opinions to the Ministry of Finance', 'Clause 5, Article 34, Decree No. 96/2026/NĐ-CP'],
+    ['The Ministry of Finance prepares the appraisal report (counted from receipt of a valid dossier; includes the 3 + 10 days above)', 'Clause 6, Article 34, Decree No. 96/2026/NĐ-CP'],
+    ['The Prime Minister considers and approves the investment policy', 'Clause 7, Article 34, Decree No. 96/2026/NĐ-CP']]),
+  erc: enIt(D_ERC, [['The Department of Finance (business registration authority) reviews the dossier and issues the Enterprise Registration Certificate', 'Clause 5, Article 26, Law on Enterprises (consolidated text, 2025)']]),
+  irc5: enIt(D_IRC5, [['Issuance of the IRC after receipt of the investment policy approval decision', 'Point a, Clause 1, Article 38, Decree No. 96/2026/NĐ-CP']]),
+  irc10: enIt(D_IRC10, [['Issuance of the IRC for a project not subject to investment policy approval (counted from receipt of a valid dossier)', 'Clause 3, Article 39, Decree No. 96/2026/NĐ-CP']]),
+  land_agree: enIt(D_LAND_AGREE, [
+    ['The Provincial People’s Committee assigns the Department of Agriculture and Environment to lead the appraisal (working days)', 'Clause 2, Section I, Part VII, Appendix I, Decree No. 151/2025/NĐ-CP'],
+    ['The Department of Agriculture and Environment appraises the request and submits it to the Provincial People’s Committee (the Decree states “15 days”, not “15 working days”)', 'Clause 3, Section I, Part VII, Appendix I, Decree No. 151/2025/NĐ-CP'],
+    ['The Provincial People’s Committee issues a written approval or refusal (working days)', 'Clause 4, Section I, Part VII, Appendix I, Decree No. 151/2025/NĐ-CP']]),
+  land_reg: enIt(D_LAND_REG, [['The Land Registration Office registers the change following the transfer of land use rights (excluding the time for determining and paying financial obligations)', 'Point a, Clause 2 and Clause 10, Section II, Content A, Part V, Appendix I, Decree No. 151/2025/NĐ-CP']]),
+  qh: enIt(D_QH, [['The commune-level People’s Committee approves the master layout plan (simplified procedure) — only where the site has no detailed plan', 'Decree No. 178/2025/NĐ-CP (amended by Decree No. 34/2026/NĐ-CP) · time limit as published in the Province’s administrative procedures']]),
+  nut: enIt(D_NUT, [['The Department of Construction approves the design and issues the construction permit for a junction with a provincial road', 'Decision No. 18/2026/QĐ-UBND of Đồng Tháp Province · time limit as published in the Province’s administrative procedures']]),
+  fs: enIt(D_FS, [
+    ['Group C project (12 days; 15 days where it includes Grade I works or higher)', 'Point d, Clause 1, Article 37, Decree No. 217/2026/NĐ-CP'],
+    ['Group B project (16 days; 20 days where it includes Grade I works or higher) — the indicative timeline uses 16 days', 'Point c, Clause 1, Article 37, Decree No. 217/2026/NĐ-CP'],
+    ['Group A project (20 days; 25 days where it includes Grade I works or higher)', 'Point b, Clause 1, Article 37, Decree No. 217/2026/NĐ-CP'],
+    ['Fire safety design appraisal: integrated, with results issued at the same time — no additional days (from 15 September 2026)', 'Clause 2, Article 12, Decree No. 347/2026/NĐ-CP (amending Clause 1, Article 6, Decree No. 105/2025/NĐ-CP)'],
+    ['Only where not exempt: construction permit (for works other than individual houses)', 'Point b, Clause 1, Article 54, Decree No. 217/2026/NĐ-CP']]),
+  pccc: enIt(D_PCCC, [['Provincial Police appraise the fire safety design (national important and Group A projects: 10 days) — only where the feasibility study is not appraised by the construction authority', 'Point a, Clause 6, Article 9, Decree No. 105/2025/NĐ-CP']]),
+  nt: enIt(D_NT, [
+    ['Inspection of completion acceptance — Grade II works or lower', 'Point b, Clause 4, Article 27, Decree No. 207/2026/NĐ-CP'],
+    ['Inspection of completion acceptance — Grade I and special-grade works', 'Point b, Clause 4, Article 27, Decree No. 207/2026/NĐ-CP'],
+    ['During construction: written result after each inspection (not added to the total)', 'Point b, Clause 3, Article 27, Decree No. 207/2026/NĐ-CP']])
+};
+const EN_FS_NOTE = 'Once the feasibility study report has been appraised, no construction permit is required (Point e, Clause 2, Article 43, Law on Construction 2025). The appraisal authority may extend the appraisal once, by no more than the applicable appraisal period (Clause 2, Article 37, Decree No. 217/2026/NĐ-CP).';
+const EN_TBC = 'This time limit follows the administrative procedures published by the Province; no verified verbatim quotation is available on this website yet.';
+const EN_DAYS = {
+  ct_tinh: { title: 'Investment policy approval (Chairman of the Provincial People’s Committee)', total: '17 working days', groups: [{ items: EN_D.ct_tinh }], sum: { ref: 'Clauses 7 and 8, Article 35, Decree No. 96/2026/NĐ-CP', url: U96, quote: D_CT_TINH[2].quote + ' ... ' + D_CT_TINH[3].quote } },
+  ct_ttg: { title: 'Investment policy approval (Prime Minister)', total: '25 working days', groups: [{ items: EN_D.ct_ttg }] },
+  erc: { title: 'Enterprise registration (ERC)', total: '3 working days', groups: [{ items: EN_D.erc }] },
+  irc10: { title: 'Investment Registration Certificate (IRC)', total: '10 working days', groups: [{ items: EN_D.irc10 }] },
+  irc: { title: 'Investment Registration Certificate (IRC)', total: '5 or 10 working days', groups: [
+    { h: 'Project with an investment policy approval decision — 5 days', items: EN_D.irc5 },
+    { h: 'Project not subject to investment policy approval — 10 days', items: EN_D.irc10 }] },
+  land_agree: { title: 'Approval of the agreement to receive land use rights', total: 'Up to 23 days', groups: [{ items: EN_D.land_agree }], sum: { ref: 'Clauses 2, 3 and 4, Section I, Part VII, Appendix I, Decree No. 151/2025/NĐ-CP', url: U151, quote: Q_LAND_AGREE }, note: 'The 15-day appraisal period is counted as working days to give the maximum of 23 days.' },
+  land_reg: { title: 'Registration of changes in land use rights', total: '8 working days', groups: [{ items: EN_D.land_reg }], note: 'In communes with difficult or extremely difficult socio-economic conditions, add 10 working days.' },
+  qh_tmb: { title: 'Master layout plan', total: '15 days', groups: [{ items: EN_D.qh }], note: EN_TBC },
+  nut_giao: { title: 'Junction with a provincial road', total: '5 working days', groups: [{ items: EN_D.nut }], note: EN_TBC },
+  fs: { title: 'Feasibility study report appraisal', total: '16 working days (Group B project without Grade I works)', groups: [{ items: EN_D.fs.slice(0, 4) }] },
+  fs_full: { title: 'Feasibility study report appraisal and construction permit', total: '12–25 working days (depending on the project group)', groups: [{ items: EN_D.fs }], note: EN_FS_NOTE },
+  pccc: { title: 'Fire safety design appraisal', total: '6 working days', groups: [{ items: EN_D.pccc }] },
+  nt: { title: 'Inspection of completion acceptance', total: '12 working days (Grade II works)', groups: [{ items: EN_D.nt.slice(0, 2) }] },
+  nt_full: { title: 'Inspection of completion acceptance', total: '12 days (Grade II or lower) · 16 days (Grade I and special grade)', groups: [{ items: EN_D.nt }] },
+  step2: { title: 'Stage 2. Investment procedures and enterprise establishment', total: '3–25 working days', groups: [
+    { h: 'Investment policy approval — Chairman of the Provincial People’s Committee: 14 + 3 = 17 working days', items: EN_D.ct_tinh },
+    { h: 'Investment policy approval — Prime Minister: 20 + 5 = 25 working days', items: EN_D.ct_ttg },
+    { h: 'Enterprise registration (ERC) — 3 working days', items: EN_D.erc },
+    { h: 'Investment Registration Certificate — 5 days (after policy approval)', items: EN_D.irc5 },
+    { h: 'Investment Registration Certificate — 10 days (no policy approval required)', items: EN_D.irc10 }],
+    note: 'The sub-steps are not all added together: investment policy approval applies only to projects that require it; the ERC and the IRC are counted separately.' },
+  step5: { title: 'Stage 5. Construction and fire safety (project outside industrial parks)', total: '28–48 working days', groups: [
+    { h: 'Master layout plan and road junction — 15 days · 5 working days', items: EN_D.qh.concat(EN_D.nut) },
+    { h: 'Feasibility study report appraisal — 12–25 working days', items: EN_D.fs },
+    { h: 'Fire safety design appraisal — 6 working days (or integrated, no additional days)', items: EN_D.pccc.concat([EN_D.fs[3]]) },
+    { h: 'Inspection of completion acceptance — 12 or 16 working days', items: EN_D.nt }],
+    note: 'Example of a Group B project with Grade II works: at least 16 + 12 = 28 days (detailed plan already in place, fire safety integrated); up to 15 + 5 + 16 + 12 = 48 days (master layout plan and road connection required).' }
+};
+const EN_TL = {};
+function enTimelineTotal(key) {
+  const T = TIMELINE_SAMPLES[key], tr = EN_TL[key];
+  if (!T || !tr) return null;
+  const items = [];
+  T.rows.forEach((r, i) => {
+    if (!r.days || r.parallel) return;
+    const info = r.dk && EN_DAYS[r.dk];
+    const its = info ? info.groups[0].items : [];
+    const it = info ? (info.sum || its.find(x => parseInt(x.d, 10) === r.days) || its.find(x => x.d !== '0')) : null;
+    items.push(DI(String(r.days).padStart(2, '0'), `Step ${r.g}.${r.s} · ${tr.rows[i][0]}${r.optional ? ' (where applicable)' : ''}${r.saves ? ` — replaces step 5.3, so it adds a net ${r.days - r.saves} days` : ''}`, it ? it.ref : '', it ? it.url : null, it ? it.quote : null));
+  });
+  const { min, max } = timelineRange(key);
+  return { title: tr.title.replace(/^Indicative timeline — /, 'Indicative timeline: ').toLowerCase().replace(/^./, c => c.toUpperCase()), total: (max > min ? `${min}–${max}` : min) + ' working days', groups: [{ h: 'Procedures with fixed statutory time limits, added sequentially (steps carried out in parallel are not counted)', items }], note: 'Excludes the time needed for dossier preparation, compensation and site clearance, EIA appraisal, payment of financial obligations and construction.' };
+}
+function enDaysBtn(label, key, cls) {
+  return `<span class="days-btn${cls ? ' ' + cls : ''}" role="button" tabindex="0" data-days="en:${key}" aria-haspopup="dialog" aria-expanded="false" aria-label="${String(label).replace(/<[^>]+>/g, '')} — click to see how the time limit is calculated and the legal basis" title="Click to see how the time limit is calculated and the legal basis">${label}</span>`;
+}
 let daysPopEl = null, daysPopAnchor = null, daysSeq = 0;
 function closeDaysPop() {
   if (daysPopEl) { daysPopEl.remove(); daysPopEl = null; }
@@ -3399,21 +3488,22 @@ function openDaysPop(anchor) {
   if (same) return;
   const info = resolveDays(anchor.dataset.days);
   if (!info) return;
+  const EN = anchor.dataset.days.startsWith('en:');
   const rows = info.groups.map(gr => `
     ${gr.h ? `<div class="dp-group">${gr.h}</div>` : ''}
     <ol class="dp-list">${gr.items.map(it => {
       const uid = 'dq' + (daysSeq++);
       const refBtn = it.ref ? `<button class="ref-badge" type="button" data-quote-toggle="${uid}" aria-expanded="false">${it.ref}${QUOTE_CHEVRON}</button>` : '';
-      const quote = it.ref ? `<div class="ref-quote" id="${uid}">${it.quote ? `<p>“${it.quote.replace(/^“|”$/g, '')}”</p>` : '<p class="no-quote">Chưa có bản trích dẫn nguyên văn đã đối chiếu cho mốc này.</p>'}${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer">Xem toàn văn văn bản gốc ${LINK_ICON}</a>` : ''}</div>` : '';
-      return `<li class="${it.inner ? 'dp-inner' : ''}"><span class="dp-d">${it.d === '0' ? '+0' : it.d}<small>ngày</small></span><div class="dp-body"><div class="dp-t">${it.inner ? '<i>nằm trong mốc bên dưới · </i>' : ''}${it.t}</div>${refBtn}${quote}</div></li>`;
+      const quote = it.ref ? `<div class="ref-quote" id="${uid}">${it.quote ? `${EN ? '<div class="zone-type">Original Vietnamese text</div>' : ''}<p>“${it.quote.replace(/^“|”$/g, '')}”</p>` : (EN ? '<p class="no-quote">No verified verbatim quotation is available for this time limit yet.</p>' : '<p class="no-quote">Chưa có bản trích dẫn nguyên văn đã đối chiếu cho mốc này.</p>')}${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer">${EN ? 'View the full original text (Vietnamese)' : 'Xem toàn văn văn bản gốc'} ${LINK_ICON}</a>` : ''}</div>` : '';
+      return `<li class="${it.inner ? 'dp-inner' : ''}"><span class="dp-d">${it.d === '0' ? '+0' : it.d}<small>${EN ? 'days' : 'ngày'}</small></span><div class="dp-body"><div class="dp-t">${it.inner ? (EN ? '<i>included in the item below · </i>' : '<i>nằm trong mốc bên dưới · </i>') : ''}${it.t}</div>${refBtn}${quote}</div></li>`;
     }).join('')}</ol>`).join('');
   const el = document.createElement('div');
   el.className = 'days-pop';
   el.setAttribute('role', 'dialog');
-  el.setAttribute('aria-label', 'Chi tiết thời hạn');
+  el.setAttribute('aria-label', EN ? 'Time limit details' : 'Chi tiết thời hạn');
   el.innerHTML = `
-    <div class="dp-head"><div><div class="dp-kicker">Cách tính thời hạn</div><div class="dp-title">${info.title}</div><div class="dp-total">${info.total}</div></div><button type="button" class="dp-close" aria-label="Đóng">✕</button></div>
-    <div class="dp-scroll">${rows}${info.note ? `<div class="dp-note">${info.note}</div>` : ''}<div class="dp-foot">Ngày làm việc, tính từ khi cơ quan nhận đủ hồ sơ hợp lệ (trừ khi văn bản ghi khác). Bấm vào tên điều luật để xem nguyên văn.</div></div>`;
+    <div class="dp-head"><div><div class="dp-kicker">${EN ? 'How the time limit is calculated' : 'Cách tính thời hạn'}</div><div class="dp-title">${info.title}</div><div class="dp-total">${info.total}</div></div><button type="button" class="dp-close" aria-label="${EN ? 'Close' : 'Đóng'}">✕</button></div>
+    <div class="dp-scroll">${rows}${info.note ? `<div class="dp-note">${info.note}</div>` : ''}<div class="dp-foot">${EN ? 'Working days, counted from receipt of a complete and valid dossier (unless the document states otherwise). Click a legal reference to view the original Vietnamese text.' : 'Ngày làm việc, tính từ khi cơ quan nhận đủ hồ sơ hợp lệ (trừ khi văn bản ghi khác). Bấm vào tên điều luật để xem nguyên văn.'}</div></div>`;
   document.body.appendChild(el);
   daysPopEl = el; daysPopAnchor = anchor;
   anchor.setAttribute('aria-expanded', 'true');
@@ -6294,11 +6384,12 @@ function enTimeline(key) {
       note: 'Approximately {core} working days where the project does not require feasibility study appraisal by the Management Board; up to about {max} days where appraisal is required. Compared with projects outside industrial parks, investors inside a park are not required to complete land, layout planning or infrastructure connection procedures, and handle most procedures through a single focal point — the Provincial Economic Zone Management Board.'
     }
   }[key];
+  EN_TL[key] = tr;
   const { min, max } = timelineRange(key);
-  const rows = T.rows.map((r, i) => `<tr class="${r.parallel ? 'parallel' : ''}"><td>Step ${r.g}.${r.s}</td><td>${tr.rows[i][0]}${r.optional ? ' <i>(where applicable)</i>' : ''}${r.parallel ? ' <i>(in parallel, not counted)</i>' : ''}</td><td>${tr.rows[i][1]}</td><td class="num">${r.days ? r.days + ' days' : '—'}</td></tr>`).join('');
-  return `<section class="timeline-card"><h3>${tr.title}</h3><div class="timeline-sub">${tr.sub} Time limits are expressed in working days, counted from receipt of a complete and valid dossier.</div>
+  const rows = T.rows.map((r, i) => `<tr class="${r.parallel ? 'parallel' : ''}"><td>Step ${r.g}.${r.s}</td><td>${tr.rows[i][0]}${r.optional ? ' <i>(where applicable)</i>' : ''}${r.parallel ? ' <i>(in parallel, not counted)</i>' : ''}</td><td>${tr.rows[i][1]}</td><td class="num">${r.days ? (r.dk && EN_DAYS[r.dk] ? enDaysBtn(r.days + ' days', r.dk, 'tl-days') : r.days + ' days') : '—'}</td></tr>`).join('');
+  return `<section class="timeline-card"><h3>${tr.title}</h3><div class="timeline-sub">${tr.sub} Time limits are expressed in working days, counted from receipt of a complete and valid dossier. Click a number of days to see how it is calculated and the provision it is based on.</div>
     <table class="timeline-table"><thead><tr><th>Step</th><th>Procedure</th><th>Lead agency</th><th>Time limit</th></tr></thead><tbody>${rows}
-    <tr class="total"><td></td><td colspan="2">Total processing time (sequential)</td><td class="num">${max > min ? min + '–' + max : min} days</td></tr></tbody></table>
+    <tr class="total"><td></td><td colspan="2">Total processing time (sequential)</td><td class="num">${enDaysBtn((max > min ? min + '–' + max : min) + ' days', 'tot:' + key, 'tl-days')}</td></tr></tbody></table>
     <div class="note">${tr.note.replace('{core}', `<b>${min}</b>`).replace('{max}', `<b>${max}</b>`)} These figures exclude the time needed for dossier preparation, land negotiations, any delay in fulfilling financial obligations, and construction. Conditional business lines also require a sector-specific licence (step 6.1).</div></section>`;
 }
 
@@ -6308,8 +6399,8 @@ function enOverview() {
   const fmt = v => Math.round(v).toLocaleString('en-US');
   const tiles = [
     { v: 2, l: 'economic zones', s: `${fmt(g.kktHa)} ha · Đồng Tháp Border-Gate EZ, Gò Công Coastal EZ`, go: 'zones' },
-    { v: g.kcn.length, l: 'industrial parks', s: `${fmt(g.kcnHa)} ha planned · ${g.kcnG[2].n} parks prioritised for investment`, go: 'zones' },
-    { v: g.ccn.length, l: 'industrial clusters', s: `${fmt(g.ccnHa)} ha planned · ${g.ccnG[0].n} established`, go: 'zones' },
+    { v: g.kcn.length, l: 'industrial parks', s: `${fmt(g.kcnHa)} ha planned · six operating parks 93.14% occupied · ${g.kcnG[2].n} parks prioritised for investment`, go: 'zones' },
+    { v: g.ccn.length, l: 'industrial clusters', s: `${fmt(g.ccnHa)} ha planned · ${g.ccnG[0].n} established · 17 operating clusters about 71.34% occupied`, go: 'zones' },
     { v: nDbkk + nKk, l: 'communes and wards eligible for location-based incentives', s: `${nDbkk} extremely difficult · ${nKk} difficult (Decision No. 1717/QĐ-UBND)`, go: 'incentives' }
   ];
   return `
@@ -6332,6 +6423,7 @@ function enOverview() {
         <li><b>Targets for 2026–2030:</b> average GRDP growth of 9.5% per year (aiming for 10%); total social investment of about VND 750–800 trillion; export turnover of USD 14.8 billion by 2030; 22,500 newly established enterprises; 12,200 social housing units.</li>
         <li><b>The processing and preservation of agricultural and aquatic products is a specially incentivised sector</b> (Section A.II.2, Appendix II, Decree No. 96/2026/NĐ-CP). In communes with extremely difficult socio-economic conditions, qualifying income from such processing is exempt from corporate income tax (CIT), and land leased from the State is exempt from land rent for the entire lease term; in communes with difficult conditions, the CIT rate is 10% throughout the operating period and, elsewhere, 15% (Article 4, Law on Corporate Income Tax No. 67/2025/QH15; Articles 18–19, Decree No. 320/2025/NĐ-CP).</li>
         <li><b>Projects in industrial parks and industrial clusters</b> are entitled to investment incentives applicable to areas with difficult socio-economic conditions; projects in economic zones, to those applicable to areas with extremely difficult conditions (Clause 7, Article 22, Decree No. 96/2026/NĐ-CP). For <b>corporate income tax</b>, however, industrial parks and clusters are not tax-incentive areas: the rate depends on the commune where the project is located. Many of the province’s industrial parks, including Long Giang, Tân Kiều and the Tân Phước parks, are located in communes with extremely difficult conditions and therefore qualify for a 10% rate for 15 years.</li>
+        <li><b>Occupancy:</b> the six operating industrial parks are 93.14% occupied on average, with 54.87 ha of industrial land still available (47.75 ha of it in Long Giang Industrial Park); the 17 operating industrial clusters are about 71.34% occupied, and the Province aims for full occupancy by 2027 (Plans No. 1033/KH-UBND and 1032/KH-UBND dated 1 July 2026).</li>
         <li><b>Secondary investors in industrial parks</b> complete most procedures through a single focal point, the Provincial Economic Zone Management Board, in roughly half the time required for projects outside industrial parks.</li>
       </ul></section>
     <section class="dash-chart"><div class="dash-chart-title">Competent authorities</div>
@@ -6354,16 +6446,17 @@ function enProcedure() {
   ];
   return `
     <p class="process-intro">The investment process in Đồng Tháp is organised in seven stages. Whether a project requires <b>investment policy approval</b> depends on the land source and the nature of the project (Articles 24–25, Law on Investment No. 143/2025/QH15). Foreign investors must obtain an <b>Investment Registration Certificate (IRC)</b> (Article 26). Under the 2025 Law, they may establish the enterprise and obtain the Enterprise Registration Certificate (ERC) before applying for the IRC.</p>
-    <div class="en-steps">${steps.map((s, i) => `<div class="en-step"><span class="en-step-n">${i + 1}</span><div><div class="en-step-t">${s[0]}</div><div class="en-step-d">${s[1]}</div><div class="en-step-m"><b>Time:</b> ${s[2]} · <b>Authority:</b> ${s[3]}</div></div></div>`).join('')}</div>
+    <div class="en-steps">${steps.map((s, i) => `<div class="en-step"><span class="en-step-n">${i + 1}</span><div><div class="en-step-t">${s[0]}</div><div class="en-step-d">${s[1]}</div><div class="en-step-m"><b>Time:</b> ${i === 1 ? enDaysBtn(s[2], 'step2') : i === 4 ? enDaysBtn(s[2], 'step5') : s[2]} · <b>Authority:</b> ${s[3]}</div></div></div>`).join('')}</div>
     <h3 class="zone-head">Statutory time limits for key procedures</h3>
+    <p class="process-intro" style="margin-top:0;">Click a number of days to see how the time limit is calculated, step by step, with the provision it is based on.</p>
     <table class="timeline-table en-table"><thead><tr><th>Procedure</th><th>Competent authority</th><th>Time limit</th></tr></thead><tbody>
-      <tr><td>Investment policy approval (provincial level)</td><td>Department of Finance → Chairman of the Provincial People’s Committee</td><td class="num">17 days</td></tr>
-      <tr><td>Investment policy approval (Prime Minister)</td><td>Ministry of Finance → Prime Minister</td><td class="num">25 days</td></tr>
-      <tr><td>Enterprise Registration Certificate (ERC)</td><td>Department of Finance</td><td class="num">3 days</td></tr>
-      <tr><td>Investment Registration Certificate (IRC)</td><td>Department of Finance / Economic Zone Management Board</td><td class="num">10 days</td></tr>
-      <tr><td>Approval of agreement to receive land use rights</td><td>Provincial People’s Committee</td><td class="num">23 days</td></tr>
-      <tr><td>Feasibility study appraisal (including fire safety design appraisal)</td><td>Department of Construction / Economic Zone Management Board</td><td class="num">16 days</td></tr>
-      <tr><td>Completion acceptance inspection (Grade II works)</td><td>Department of Construction / Economic Zone Management Board</td><td class="num">12 days</td></tr>
+      <tr><td>Investment policy approval (provincial level)</td><td>Department of Finance → Chairman of the Provincial People’s Committee</td><td class="num">${enDaysBtn('17 days', 'ct_tinh', 'tl-days')}</td></tr>
+      <tr><td>Investment policy approval (Prime Minister)</td><td>Ministry of Finance → Prime Minister</td><td class="num">${enDaysBtn('25 days', 'ct_ttg', 'tl-days')}</td></tr>
+      <tr><td>Enterprise Registration Certificate (ERC)</td><td>Department of Finance</td><td class="num">${enDaysBtn('3 days', 'erc', 'tl-days')}</td></tr>
+      <tr><td>Investment Registration Certificate (IRC)</td><td>Department of Finance / Economic Zone Management Board</td><td class="num">${enDaysBtn('5 or 10 days', 'irc', 'tl-days')}</td></tr>
+      <tr><td>Approval of agreement to receive land use rights</td><td>Provincial People’s Committee</td><td class="num">${enDaysBtn('23 days', 'land_agree', 'tl-days')}</td></tr>
+      <tr><td>Feasibility study appraisal (including fire safety design appraisal)</td><td>Department of Construction / Economic Zone Management Board</td><td class="num">${enDaysBtn('16 days', 'fs_full', 'tl-days')}</td></tr>
+      <tr><td>Completion acceptance inspection (Grade II works)</td><td>Department of Construction / Economic Zone Management Board</td><td class="num">${enDaysBtn('12 days', 'nt_full', 'tl-days')}</td></tr>
     </tbody></table>
     <div class="note">Sources: Law on Investment No. 143/2025/QH15; Decree No. 96/2026/NĐ-CP (Articles 34, 35, 38 and 39); Decree No. 151/2025/NĐ-CP (land procedures); Decree No. 217/2026/NĐ-CP (Article 37); Decree No. 207/2026/NĐ-CP (Article 27); Decree No. 347/2026/NĐ-CP; administrative procedures published by the Provincial People’s Committee. Time limits are counted in working days from receipt of a complete and valid dossier.</div>
     ${enTimeline('kcn')}${enTimeline('ngoai')}${enTimeline('kcn_ht')}
@@ -6402,12 +6495,51 @@ function enIncentives() {
     </ul>`;
 }
 
+const EN_FILL_NOTE = {
+  "Hạ tầng hoàn thành 100%": "Infrastructure 100% complete",
+  "Hạ tầng hoàn thành khoảng 80% (chưa có hệ thống xử lý nước thải tập trung, cổng, hàng rào, chiếu sáng…), dự kiến hoàn thành năm 2026": "Infrastructure about 80% complete (central wastewater treatment plant, gate, fencing and lighting not yet built); completion expected in 2026",
+  "Hạ tầng giai đoạn 1 hoàn thành 100% (chưa đầu tư hệ thống xử lý nước thải tập trung)": "Phase 1 infrastructure 100% complete (central wastewater treatment plant not yet built)",
+  "Hạ tầng hoàn thành khoảng 85% (chưa đầu tư một số mô-đun xử lý nước thải tập trung và cầu, kè), dự kiến hoàn thành năm 2027": "Infrastructure about 85% complete (some wastewater treatment modules, bridge and embankment works outstanding); completion expected in 2027",
+  "Hạ tầng hoàn thành 100%, chưa có dự án thứ cấp": "Infrastructure 100% complete; no tenant projects yet",
+  "Dự kiến lấp đầy 100% năm 2027": "Full occupancy expected in 2027",
+  "Dự kiến lấp đầy 100% năm 2028": "Full occupancy expected in 2028",
+  "Tỷ lệ tính trên giai đoạn 1; tiếp tục mời gọi đầu tư giai đoạn 2": "Rate refers to phase 1; investors are being sought for phase 2"
+};
+const enPct = v => v == null ? '—' : `${v}%`;
+function enFillPanel() {
+  const t = KCN_FILL_TOTAL;
+  const n100 = CCN_FILL.filter(f => f.r === 100).length;
+  const nm = (f, type) => enZoneName({ n: f.n, t: type });
+  return `
+    <h3 class="zone-head">Occupancy of operating industrial parks and clusters</h3>
+    <p class="process-intro" style="margin-top:0;">Figures from <b>Plan No. 1033/KH-UBND</b> (industrial parks) and <b>Plan No. 1032/KH-UBND</b> (industrial clusters), issued by the Provincial People’s Committee on <b>1 July 2026</b> — the most recent issued documents that give occupancy rates for each park and cluster. Use them to identify locations with land still available for tenant investors.</p>
+    <div class="fill-tiles">
+      <div class="fill-tile"><span class="fill-num">${enPct(t.r)}</span><span class="fill-lbl">average occupancy of the six operating industrial parks</span><span class="fill-sub">${enHa(t.leased)} of ${enHa(t.lease)} ha of industrial land leased · <b>${enHa(t.left)} ha</b> still available · ${t.fdi + t.ddi} projects (${t.fdi} foreign-invested, ${t.ddi} domestic)</span></div>
+      <div class="fill-tile"><span class="fill-num">71.34%</span><span class="fill-lbl">average occupancy of the 17 operating industrial clusters</span><span class="fill-sub">578.12 ha · ${n100} clusters fully occupied · 126 projects (17 foreign-invested, 109 domestic) · about 34,600 workers · target: 100% by 2027</span></div>
+    </div>
+    <h4 class="fill-h">Operating industrial parks <span class="zone-type">— Appendix 1, Plan No. 1033/KH-UBND</span></h4>
+    <div class="en-table-wrap"><table class="timeline-table fill-table">
+      <thead><tr><th>Industrial park</th><th>Location</th><th class="num">Planned area (ha)</th><th class="num">Leased / industrial land (ha)</th><th class="num">Available (ha)</th><th class="num">Projects: foreign / domestic</th><th class="num">Registered capital (VND billion)</th><th>Occupancy</th></tr></thead>
+      <tbody>${KCN_FILL.map(f => `<tr><td><b>${nm(f, 'KCN')}</b></td><td>${enLoc(f.x)}</td><td class="num">${enHa(f.ha)}</td><td class="num">${enHa(f.leased)} / ${enHa(f.lease)}</td><td class="num">${f.left ? `<b>${enHa(f.left)}</b>` : '—'}</td><td class="num">${f.fdi} / ${f.ddi}</td><td class="num">${enHa(f.von)}</td><td class="fill-cell">${fillBar(f.r)}${enPct(f.r)}</td></tr>`).join('')}
+      <tr class="fill-total"><td colspan="2"><b>Total</b></td><td class="num">${enHa(t.ha)}</td><td class="num">${enHa(t.leased)} / ${enHa(t.lease)}</td><td class="num"><b>${enHa(t.left)}</b></td><td class="num">${t.fdi} / ${t.ddi}</td><td class="num">${enHa(t.von)}</td><td class="fill-cell">${fillBar(t.r)}${enPct(t.r)}</td></tr></tbody>
+    </table></div>
+    <p class="dash-note">The body of the Plan states cumulative registered capital of VND 90,650.02 billion; the figures in Appendix 1 add up to VND 90,847.76 billion. According to the Plan, most of the remaining land consists of small, fragmented plots that are difficult to offer to large-scale projects.</p>
+    <h4 class="fill-h">Established and operating industrial clusters <span class="zone-type">— Appendix 1, Plan No. 1032/KH-UBND</span></h4>
+    <div class="en-table-wrap"><table class="timeline-table fill-table">
+      <thead><tr><th>Industrial cluster</th><th>Location</th><th class="num">Area (ha)</th><th>Occupancy</th><th>Infrastructure and notes</th></tr></thead>
+      <tbody>${CCN_FILL.map(f => `<tr${f.r == null ? ' class="fill-off"' : ''}><td><b>${nm(f, 'CCN')}</b></td><td>${enLoc(f.x)}</td><td class="num">${enHa(f.ha)}</td><td class="fill-cell">${f.r == null ? 'Operations suspended' : fillBar(f.r) + enPct(f.r) + (f.phase ? ' <span class="zone-type">(phase 1)</span>' : '')}</td><td class="fill-note">${f.r == null ? '—' : (EN_FILL_NOTE[f.ht] || f.ht)}${f.plan ? `<div class="zone-type">${EN_FILL_NOTE[f.plan] || f.plan}</div>` : ''}</td></tr>`).join('')}
+      <tr class="fill-total"><td colspan="2"><b>Total, 17 clusters</b></td><td class="num">578.12</td><td class="fill-cell">${fillBar(71.34)}71.34% <span class="zone-type">(average)</span></td><td class="fill-note">Target: full occupancy by 2027</td></tr></tbody>
+    </table></div>
+    <div class="note">Occupancy changes as new projects lease land. Before recommending a specific site, please confirm the land still available with the <b>Đồng Tháp Economic Zone Management Board</b> (industrial parks) or the <b>Department of Industry and Trade</b> and the infrastructure developer (industrial clusters). Full texts (Vietnamese): <a href="docs/dong-thap-kh-1033-2026-phat-trien-kcn.pdf" target="_blank" rel="noopener">Plan No. 1033/KH-UBND</a> · <a href="docs/dong-thap-kh-1032-2026-phat-trien-ccn.pdf" target="_blank" rel="noopener">Plan No. 1032/KH-UBND</a>.</div>
+    <h3 class="zone-head">Economic zones, industrial parks and industrial clusters under the Provincial Planning</h3>`;
+}
 function enZones() {
   const q = normalizeVN(enZoneQuery.trim());
   const list = DT_ZONES.filter(z => (enZoneType === 'all' || z.t === enZoneType) && (!q || normalizeVN(z.n + ' ' + z.x + ' ' + enZoneName(z)).includes(q)));
   const typeLabel = { KKT: 'Economic zone', KCN: 'Industrial park', CCN: 'Industrial cluster' };
   const chip = (v, l) => `<button type="button" class="chip" data-en-ztype="${v}" data-active="${enZoneType === v}">${l}</button>`;
   return `
+    ${enFillPanel()}
     <p class="process-intro">List of economic zones, industrial parks and industrial clusters under the <b>Provincial Planning of Đồng Tháp for the 2021–2030 period, with a vision to 2050</b> (Decision No. 1410/QĐ-UBND dated 13 May 2026, Appendices II, III and IV). Occupancy rates of operating parks and clusters are taken from Plans No. 1033/KH-UBND and 1032/KH-UBND of the Provincial People’s Committee dated 1 July 2026. Changes proposed under Resolution No. 79/NQ-HĐND are flagged and apply only after the planning adjustment is approved.</p>
     <div class="search-row"><div class="search-box"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="enZone" type="text" placeholder="Search by name or commune, e.g. Tân Phước, Sa Đéc, Gia Thuận…" autocomplete="off" value="${enZoneQuery.replace(/"/g, '&quot;')}" /></div><span class="result-count">${list.length} results</span></div>
