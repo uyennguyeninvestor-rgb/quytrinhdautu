@@ -568,6 +568,7 @@
   }
   .step-tag.meta-authority { background: var(--surface-alt); color: var(--text-muted); }
   .step-tag.meta-duration { background: var(--accent-warm-soft); color: var(--accent-warm); }
+  .step-tag.meta-duration { white-space: normal; line-height: 1.45; }
   .step-body {
     display: none;
     padding: 0 18px 18px;
@@ -985,6 +986,37 @@
   }
   .ref-quote a:hover { text-decoration: underline; }
   .ref-quote a svg { width: 10px; height: 10px; stroke: currentColor; }
+
+  /* ---- Bấm vào số ngày ---- */
+  .days-btn { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; border: 1px dashed transparent; transition: box-shadow .15s ease, border-color .15s ease; }
+  .days-btn svg { width: 11px; height: 11px; flex-shrink: 0; opacity: .8; }
+  .days-btn:hover, .days-btn:focus-visible { border-color: currentColor; box-shadow: 0 0 0 2px var(--accent-warm-soft); outline: none; }
+  .days-btn[aria-expanded="true"] { border-color: currentColor; border-style: solid; }
+  .step-tag.dp-link { background: transparent; color: var(--accent-warm); border: 1px solid var(--accent-warm); }
+  .tl-days { font-weight: 700; color: var(--accent-warm); background: var(--accent-warm-soft); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+  .days-pop { position: absolute; z-index: 9000; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.18); max-height: min(70vh, 560px); display: flex; flex-direction: column; text-align: left; font-size: 13.5px; }
+  .days-pop.dp-up { transform: translateY(-100%); }
+  .days-pop.dp-sheet { position: fixed; left: 8px; right: 8px; bottom: 8px; max-height: 78vh; }
+  .dp-head { display: flex; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; border-bottom: 1px solid var(--border); }
+  .dp-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+  .dp-title { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15.5px; line-height: 1.3; margin-top: 2px; }
+  .dp-total { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--accent-warm); background: var(--accent-warm-soft); border-radius: 6px; padding: 3px 9px; font-size: 13px; }
+  .dp-close { border: none; background: var(--surface-alt); color: var(--text-muted); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; flex-shrink: 0; font-size: 14px; }
+  .dp-scroll { overflow-y: auto; padding: 4px 16px 14px; }
+  .dp-group { font-weight: 700; font-size: 13px; margin: 12px 0 4px; color: var(--accent); }
+  .dp-list { list-style: none; margin: 0; padding: 0; }
+  .dp-list li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .dp-list li:last-child { border-bottom: none; }
+  .dp-list li.dp-inner { padding-left: 18px; opacity: .92; }
+  .dp-d { flex-shrink: 0; min-width: 54px; text-align: center; font-weight: 800; font-size: 16px; color: var(--accent-warm); background: var(--accent-warm-soft); border-radius: 8px; padding: 4px 6px; height: fit-content; line-height: 1.1; }
+  .dp-d small { display: block; font-size: 10px; font-weight: 700; }
+  .dp-inner .dp-d { font-size: 13.5px; background: transparent; border: 1px dashed var(--accent-warm); }
+  .dp-body { flex: 1; min-width: 0; }
+  .dp-t { margin-bottom: 5px; line-height: 1.45; }
+  .dp-t i { color: var(--text-muted); font-size: 12px; }
+  .dp-body .ref-badge { font-size: 11.5px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 3px 7px; white-space: normal; text-align: left; }
+  .dp-note { margin-top: 10px; padding: 9px 11px; background: var(--surface-alt); border-radius: 8px; font-size: 12.5px; }
+  .dp-foot { margin-top: 10px; font-size: 11.5px; color: var(--text-muted); }
 
   /* ---- Địa bàn ưu đãi (Đồng Tháp) ---- */
   .commune-chips {
@@ -3117,6 +3149,210 @@ render();
 
 /* ---------------- Quy trình thực hiện dự án ---------------- */
 
+/* ---------------- Chi tiết số ngày: bấm vào "N ngày" để xem cách tính và căn cứ ---------------- */
+const U96 = "docs/nd-96-2026-nd-cp.pdf", U151 = "docs/nd-151-2025-nd-cp.pdf", U217 = "docs/nd-217-2026-nd-cp.pdf",
+  U207 = "docs/nd-207-2026-nd-cp.pdf", U105 = "docs/nd-105-2025-nd-cp.pdf", U347 = "docs/nd-347-2026-nd-cp.pdf",
+  U393 = "docs/nd-393-2026-nd-cp.pdf", ULDN = "docs/luat-doanh-nghiep-vbhn-2025.pdf";
+const Q_LAND_AGREE = "1. Tổ chức kinh tế có nhu cầu nhận chuyển nhượng, thuê quyền sử dụng đất, nhận góp vốn bằng quyền sử dụng đất để thực hiện dự án đầu tư thì có trích lục vị trí khu đất mà nhà đầu tư đề xuất thực hiện dự án và văn bản đề nghị theo Mẫu số 49 ban hành kèm theo Nghị định này gửi Ủy ban nhân dân cấp tỉnh nơi có đất. 2. Trong thời hạn không quá 03 ngày làm việc kể từ ngày nhận được văn bản đề nghị, Ủy ban nhân dân cấp tỉnh giao cơ quan có chức năng quản lý đất đai cấp tỉnh chủ trì, phối hợp với các cơ quan liên quan thẩm định, trình Ủy ban nhân dân cấp tỉnh xem xét, quyết định. 3. Trong thời hạn 15 ngày kể từ ngày nhận được chỉ đạo của Ủy ban nhân dân cấp tỉnh, cơ quan có chức năng quản lý đất đai cấp tỉnh phải có văn bản thẩm định trình Ủy ban nhân dân cấp tỉnh. ... 4. Trong thời hạn không quá 05 ngày làm việc kể từ ngày nhận được văn bản thẩm định do cơ quan có chức năng quản lý đất đai trình, Ủy ban nhân dân cấp tỉnh xem xét và có văn bản chấp thuận hoặc không chấp thuận tổ chức kinh tế được nhận chuyển nhượng, thuê quyền sử dụng đất, nhận góp vốn bằng quyền sử dụng đất để thực hiện dự án gửi tổ chức kinh tế có văn bản đề nghị. ...";
+const Q_LA2 = "2. Trong thời hạn không quá 03 ngày làm việc kể từ ngày nhận được văn bản đề nghị, Ủy ban nhân dân cấp tỉnh giao cơ quan có chức năng quản lý đất đai cấp tỉnh chủ trì, phối hợp với các cơ quan liên quan thẩm định, trình Ủy ban nhân dân cấp tỉnh xem xét, quyết định.";
+const Q_LA3 = "3. Trong thời hạn 15 ngày kể từ ngày nhận được chỉ đạo của Ủy ban nhân dân cấp tỉnh, cơ quan có chức năng quản lý đất đai cấp tỉnh phải có văn bản thẩm định trình Ủy ban nhân dân cấp tỉnh. Văn bản thẩm định gồm các nội dung sau: a) Điều kiện về sự phù hợp với quy hoạch sử dụng đất cấp xã hoặc quy hoạch chung hoặc quy hoạch phân khu hoặc quy hoạch xây dựng hoặc quy hoạch nông thôn đã được phê duyệt và công bố; ...";
+const Q_LA4 = "4. Trong thời hạn không quá 05 ngày làm việc kể từ ngày nhận được văn bản thẩm định do cơ quan có chức năng quản lý đất đai trình, Ủy ban nhân dân cấp tỉnh xem xét và có văn bản chấp thuận hoặc không chấp thuận tổ chức kinh tế được nhận chuyển nhượng, thuê quyền sử dụng đất, nhận góp vốn bằng quyền sử dụng đất để thực hiện dự án gửi tổ chức kinh tế có văn bản đề nghị. Nội dung của văn bản chấp thuận phải nêu rõ quy mô, diện tích, vị trí, thời hạn phải hoàn thành việc thỏa thuận và các nội dung khác có liên quan.";
+const Q_LAND_REG = "2. Đăng ký biến động đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất thì thời gian thực hiện như sau: a) Trường hợp chuyển đổi quyền sử dụng đất nông nghiệp mà không theo phương án dồn điền, đổi thửa hoặc trường hợp chuyển nhượng, thừa kế, tặng cho quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất, góp vốn bằng quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất là không quá 08 ngày làm việc; ... 10. Thời gian quy định tại các mục 1, 2, 3, 4, 5, 6, 7, 8 và 9 Phần II này được tính kể từ ngày nhận được hồ sơ đã đảm bảo tính đầy đủ; không tính thời gian cơ quan có thẩm quyền xác định nghĩa vụ tài chính về đất đai, thời gian thực hiện nghĩa vụ tài chính của người sử dụng đất, ... Đối với các xã miền núi, hải đảo, vùng sâu, vùng xa, vùng có điều kiện kinh tế - xã hội khó khăn, vùng có điều kiện kinh tế - xã hội đặc biệt khó khăn thì thời gian thực hiện đối với từng loại thủ tục quy định tại Phần II này được tăng thêm 10 ngày làm việc.";
+const Q_FS_TIME = "1. Thời gian thẩm định Báo cáo nghiên cứu khả thi được tính từ ngày cơ quan thẩm định nhận đủ hồ sơ hợp lệ, cụ thể như sau: a) Không quá 60 ngày đối với dự án quan trọng quốc gia; b) Không quá 25 ngày làm việc đối với dự án nhóm A có công trình cấp I trở lên; không quá 20 ngày làm việc đối với các dự án nhóm A còn lại; c) Không quá 20 ngày làm việc đối với dự án nhóm B có công trình cấp I trở lên; không quá 16 ngày làm việc đối với các dự án nhóm B còn lại; d) Không quá 15 ngày làm việc đối với dự án nhóm C có công trình cấp I trở lên; không quá 12 ngày làm việc đối với các dự án nhóm C còn lại.";
+const Q_GPXD = "b) Kể từ ngày nhận đủ hồ sơ hợp lệ, thời gian cấp giấy phép xây dựng mới, điều chỉnh, sửa chữa, cải tạo, di dời, có thời hạn của cơ quan có thẩm quyền đối với công trình nhà ở riêng lẻ trong thời hạn 07 ngày làm việc; đối với các công trình còn lại: thời gian cấp giấy phép xây dựng mới, di dời, có thời hạn của cơ quan có thẩm quyền trong thời hạn 10 ngày làm việc, thời gian cấp điều chỉnh, sửa chữa, cải tạo trong thời hạn 09 ngày làm việc. ...";
+const Q_PCCC = "6. Xử lý hồ sơ đề nghị thẩm định thiết kế về phòng cháy và chữa cháy: a) Đối với công trình thuộc dự án không phân biệt nguồn vốn đầu tư đáp ứng tiêu chí phân loại dự án quan trọng quốc gia, dự án nhóm A theo quy định của pháp luật về đầu tư công, thời hạn thẩm định thiết kế về phòng cháy và chữa cháy không quá 10 ngày từ ngày nhận đủ hồ sơ hợp lệ. Đối với các công trình còn lại không quá 06 ngày làm việc từ ngày nhận đủ hồ sơ hợp lệ; ...";
+const Q_PCCC_347 = "“1. Công trình thuộc đối tượng phải thẩm định Báo cáo nghiên cứu khả thi tại cơ quan chuyên môn về xây dựng và thuộc Phụ lục III kèm theo Nghị định này phải được cơ quan chuyên môn về xây dựng thẩm định thiết kế về phòng cháy và chữa cháy. Việc thực hiện thẩm định thiết kế về phòng cháy và chữa cháy trong Báo cáo nghiên cứu khả thi và thời gian trả kết quả thẩm định thiết kế về phòng cháy và chữa cháy được tích hợp, lồng ghép với quá trình thực hiện thẩm định Báo cáo nghiên cứu khả thi và trả kết quả thẩm định theo quy định của pháp luật về xây dựng.”";
+const Q_NT = "4. Trình tự kiểm tra công tác nghiệm thu hoàn thành công trình của cơ quan chuyên môn về xây dựng: ... b) ... Thời hạn ra văn bản của cơ quan chuyên môn về xây dựng không quá 16 ngày làm việc đối với công trình cấp I, cấp đặc biệt và 12 ngày làm việc đối với công trình còn lại kể từ khi nhận được hồ sơ đề nghị kiểm tra công tác nghiệm thu.";
+const Q_NT_TC = "3. ... b) Căn cứ thông tin khởi công công trình trên cơ sở dữ liệu quốc gia về hoạt động xây dựng, cơ quan chuyên môn về xây dựng quyết định thời điểm tổ chức kiểm tra và thông báo cho chủ đầu tư kế hoạch kiểm tra; ... thời hạn ra văn bản không quá 10 ngày làm việc kể từ ngày tổ chức kiểm tra.";
+const Q_ERC = "5. Trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ, Cơ quan đăng ký kinh doanh có trách nhiệm xem xét tính hợp lệ của hồ sơ đăng ký doanh nghiệp và cấp đăng ký doanh nghiệp; trường hợp hồ sơ chưa hợp lệ, Cơ quan đăng ký kinh doanh phải thông báo bằng văn bản nội dung cần sửa đổi, bổ sung cho người thành lập doanh nghiệp. ...";
+const Q_IRC5 = "1. ... a) Căn cứ Quyết định chấp thuận chủ trương đầu tư, Quyết định chấp thuận điều chỉnh chủ trương đầu tư, cơ quan đăng ký đầu tư cấp, điều chỉnh Giấy chứng nhận đăng ký đầu tư trong thời hạn 05 ngày làm việc kể từ ngày nhận được Quyết định chấp thuận chủ trương đầu tư, Quyết định chấp thuận điều chỉnh chủ trương đầu tư; ...";
+const Q_IRC10 = "3. Cơ quan đăng ký đầu tư lấy ý kiến các cơ quan quản lý nhà nước tại địa phương trong trường hợp cần thiết và cấp Giấy chứng nhận đăng ký đầu tư cho nhà đầu tư trong thời hạn 10 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ khi dự án đáp ứng các điều kiện sau: ...";
+const Q_GPLD = "3. Trong thời hạn 10 ngày làm việc, kể từ ngày nhận đủ hồ sơ đề nghị cấp giấy phép lao động, cơ quan có thẩm quyền xem xét chấp thuận nhu cầu và thực hiện cấp giấy phép lao động cho người lao động nước ngoài theo Mẫu số 04 Phụ lục I ban hành kèm theo Nghị định này. Trường hợp không chấp thuận nhu cầu sử dụng người lao động nước ngoài hoặc không cấp giấy phép lao động cho người lao động nước ngoài phải có văn bản trả lời và nêu rõ lý do trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ hồ sơ.";
+const Q_GPLD_NOP = "1. Trước ít nhất 10 ngày làm việc nhưng không quá 60 ngày tính đến ngày người lao động nước ngoài dự kiến làm việc, người sử dụng lao động nộp hồ sơ đề nghị cấp giấy phép lao động ... đến Trung tâm Phục vụ hành chính công tại địa phương nơi người lao động nước ngoài dự kiến làm việc hoặc trực tuyến tại Cổng dịch vụ công quốc gia.";
+
+const DI = (d, t, ref, url, quote, inner) => ({ d, t, ref, url, quote, inner });
+const D_CT_TINH = [
+  DI("02", "Sở Tài chính (cơ quan đăng ký đầu tư) gửi hồ sơ lấy ý kiến thẩm định các sở, UBND cấp xã nơi có dự án", "Điểm b khoản 7 Điều 35, NĐ 96/2026/NĐ-CP", U96, "b) Trong thời hạn 02 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ theo quy định tại điểm a khoản này, cơ quan đăng ký đầu tư gửi hồ sơ lấy ý kiến thẩm định của các sở, Ủy ban nhân dân cấp xã nơi dự kiến thực hiện dự án và các cơ quan tại địa phương có liên quan về nội dung thuộc phạm vi quản lý nhà nước của cơ quan đó theo quy định tại khoản 7 hoặc khoản 8 Điều 32 của Nghị định này. ...", true),
+  DI("07", "Các sở, UBND cấp xã có ý kiến thẩm định gửi lại Sở Tài chính", "Điểm c khoản 7 Điều 35, NĐ 96/2026/NĐ-CP", U96, "c) Trong thời hạn 07 ngày làm việc kể từ ngày nhận được đề nghị của cơ quan đăng ký đầu tư, cơ quan được lấy ý kiến có ý kiến thẩm định về nội dung thuộc phạm vi quản lý nhà nước của mình, gửi cơ quan đăng ký đầu tư. ...", true),
+  DI("14", "Sở Tài chính lập báo cáo thẩm định trình Chủ tịch UBND tỉnh (tính từ ngày nhận hồ sơ hợp lệ — đã gồm 02 + 07 ngày ở trên)", "Điểm d khoản 7 Điều 35, NĐ 96/2026/NĐ-CP", U96, "d) Trong thời hạn 14 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ theo quy định tại điểm a khoản này, cơ quan đăng ký đầu tư lập báo cáo thẩm định gồm các nội dung thẩm định theo quy định tại khoản 7 hoặc khoản 8 Điều 32 Nghị định này, trình Chủ tịch Ủy ban nhân dân cấp tỉnh."),
+  DI("03", "Chủ tịch UBND tỉnh xem xét, quyết định chấp thuận chủ trương đầu tư", "Khoản 8 Điều 35, NĐ 96/2026/NĐ-CP", U96, "8. Trong thời hạn 03 ngày làm việc kể từ ngày nhận được hồ sơ và báo cáo thẩm định, Chủ tịch Ủy ban nhân dân cấp tỉnh xem xét chấp thuận chủ trương đầu tư đối với dự án gồm những nội dung quy định tại khoản 8 Điều 34 Nghị định này.")
+];
+const D_CT_TTG = [
+  DI("03", "Bộ Tài chính gửi hồ sơ lấy ý kiến thẩm định các bộ, ngành, UBND tỉnh", "Khoản 4 Điều 34, NĐ 96/2026/NĐ-CP", U96, "4. Trong thời hạn 03 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ theo quy định tại khoản 2 Điều này, Bộ Tài chính gửi hồ sơ lấy ý kiến thẩm định của các bộ, cơ quan có liên quan, Ủy ban nhân dân cấp tỉnh nơi dự kiến thực hiện dự án về nội dung dự án đầu tư thuộc phạm vi quản lý nhà nước của cơ quan đó ...", true),
+  DI("10", "Các bộ, ngành, UBND tỉnh có ý kiến thẩm định gửi Bộ Tài chính", "Khoản 5 Điều 34, NĐ 96/2026/NĐ-CP", U96, "5. Trong thời hạn 10 ngày làm việc kể từ ngày nhận được đề nghị của Bộ Tài chính, cơ quan được lấy ý kiến có ý kiến thẩm định về nội dung thuộc phạm vi quản lý nhà nước của mình, gửi Bộ Tài chính. ...", true),
+  DI("20", "Bộ Tài chính thẩm định, lập báo cáo thẩm định (tính từ ngày nhận hồ sơ hợp lệ — đã gồm 03 + 10 ngày ở trên)", "Khoản 6 Điều 34, NĐ 96/2026/NĐ-CP", U96, "6. Trong thời hạn 20 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ theo quy định tại khoản 2 Điều này, Bộ Tài chính tổ chức thẩm định hồ sơ và lập báo cáo thẩm định gồm các nội dung quy định tại khoản 7 hoặc khoản 8 Điều 32 của Nghị định này. ..."),
+  DI("05", "Thủ tướng Chính phủ xem xét, chấp thuận chủ trương đầu tư", "Khoản 7 Điều 34, NĐ 96/2026/NĐ-CP", U96, "7. Trong thời hạn 05 ngày làm việc kể từ ngày nhận được báo cáo thẩm định của Bộ Tài chính, Thủ tướng Chính phủ xem xét, chấp thuận chủ trương đầu tư.")
+];
+const D_CT_BQL = [
+  DI("02", "Ban Quản lý Khu kinh tế gửi hồ sơ lấy ý kiến các cơ quan tại địa phương", "Điểm b khoản 10 Điều 35, NĐ 96/2026/NĐ-CP", U96, "b) Trong thời hạn 02 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ theo quy định tại điểm a khoản này, Ban quản lý khu công nghiệp, khu chế xuất, khu công nghệ cao, khu kinh tế gửi hồ sơ lấy ý kiến thẩm định của các cơ quan tại địa phương có liên quan về những nội dung thuộc phạm vi quản lý nhà nước của cơ quan đó ...", true),
+  DI("07", "Các cơ quan được hỏi có ý kiến thẩm định", "Điểm c khoản 10 Điều 35, NĐ 96/2026/NĐ-CP", U96, "c) Trong thời hạn 07 ngày làm việc kể từ ngày nhận được đề nghị của Ban quản lý khu công nghiệp, khu chế xuất, khu công nghệ cao, khu kinh tế, cơ quan được lấy ý kiến có ý kiến thẩm định về nội dung thuộc phạm vi quản lý nhà nước của mình, gửi Ban quản lý ...", true),
+  DI("17", "Ban Quản lý lập báo cáo thẩm định và quyết định chấp thuận chủ trương (tính từ ngày nhận hồ sơ hợp lệ — đã gồm 02 + 07 ngày ở trên)", "Điểm d khoản 10 Điều 35, NĐ 96/2026/NĐ-CP", U96, "d) Trong thời hạn 17 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ theo quy định tại điểm a khoản này, Ban quản lý khu công nghiệp, khu chế xuất, khu công nghệ cao, khu kinh tế lập báo cáo thẩm định gồm các nội dung quy định tại khoản 7 hoặc khoản 8 Điều 32 của Nghị định này và quyết định chấp thuận chủ trương đầu tư gồm những nội dung quy định tại khoản 8 Điều 34 của Nghị định này.")
+];
+const D_ERC = [DI("03", "Sở Tài chính (Cơ quan đăng ký kinh doanh) xem xét hồ sơ và cấp Giấy chứng nhận đăng ký doanh nghiệp", "Khoản 5 Điều 26, Luật Doanh nghiệp (VBHN 2025)", ULDN, Q_ERC)];
+const D_IRC5 = [DI("05", "Cấp IRC sau khi nhận được quyết định chấp thuận chủ trương đầu tư", "Điểm a khoản 1 Điều 38, NĐ 96/2026/NĐ-CP", U96, Q_IRC5)];
+const D_IRC10 = [DI("10", "Cấp IRC cho dự án không thuộc diện chấp thuận chủ trương (kể từ ngày nhận hồ sơ hợp lệ)", "Khoản 3 Điều 39, NĐ 96/2026/NĐ-CP", U96, Q_IRC10)];
+const D_LAND_AGREE = [
+  DI("03", "UBND tỉnh giao Sở Nông nghiệp và Môi trường chủ trì thẩm định (ngày làm việc)", "Khoản 2 Mục I Phần VII Phụ lục I, NĐ 151/2025/NĐ-CP", U151, Q_LA2),
+  DI("15", "Sở Nông nghiệp và Môi trường thẩm định, trình UBND tỉnh (Nghị định ghi “15 ngày”, không ghi “ngày làm việc”)", "Khoản 3 Mục I Phần VII Phụ lục I, NĐ 151/2025/NĐ-CP", U151, Q_LA3),
+  DI("05", "UBND tỉnh có văn bản chấp thuận hoặc không chấp thuận (ngày làm việc)", "Khoản 4 Mục I Phần VII Phụ lục I, NĐ 151/2025/NĐ-CP", U151, Q_LA4)
+];
+const D_LAND_REG = [DI("08", "Văn phòng Đăng ký đất đai đăng ký biến động khi nhận chuyển nhượng quyền sử dụng đất (không tính thời gian xác định và nộp nghĩa vụ tài chính)", "Điểm a khoản 2, khoản 10 Mục II nội dung A Phần V Phụ lục I, NĐ 151/2025/NĐ-CP", U151, Q_LAND_REG)];
+const D_QH = [DI("15", "UBND cấp xã/phường phê duyệt quy hoạch tổng mặt bằng (quy trình rút gọn) — chỉ khi khu đất chưa có quy hoạch chi tiết", "Nghị định 178/2025/NĐ-CP (sửa đổi bởi NĐ 34/2026/NĐ-CP) · thời hạn theo thủ tục hành chính tỉnh công bố", null, null)];
+const D_NUT = [DI("05", "Sở Xây dựng chấp thuận thiết kế, cấp phép thi công nút giao với đường tỉnh", "Quyết định 18/2026/QĐ-UBND tỉnh Đồng Tháp · thời hạn theo thủ tục hành chính tỉnh công bố", null, null)];
+const D_FS = [
+  DI("12–15", "Dự án nhóm C (12 ngày; có công trình cấp I trở lên: 15 ngày)", "Điểm d khoản 1 Điều 37, NĐ 217/2026/NĐ-CP", U217, Q_FS_TIME),
+  DI("16–20", "Dự án nhóm B (16 ngày; có công trình cấp I trở lên: 20 ngày) — lộ trình mẫu dùng mức 16 ngày", "Điểm c khoản 1 Điều 37, NĐ 217/2026/NĐ-CP", U217, Q_FS_TIME),
+  DI("20–25", "Dự án nhóm A (20 ngày; có công trình cấp I trở lên: 25 ngày)", "Điểm b khoản 1 Điều 37, NĐ 217/2026/NĐ-CP", U217, Q_FS_TIME),
+  DI("0", "Thẩm định thiết kế PCCC: lồng ghép, trả kết quả cùng lúc — không cộng thêm ngày (từ 15/9/2026)", "Khoản 2 Điều 12, NĐ 347/2026/NĐ-CP (sửa khoản 1 Điều 6 NĐ 105/2025)", U347, Q_PCCC_347),
+  DI("10", "Chỉ khi không được miễn: cấp giấy phép xây dựng (công trình không phải nhà ở riêng lẻ)", "Điểm b khoản 1 Điều 54, NĐ 217/2026/NĐ-CP", U217, Q_GPXD)
+];
+const D_PCCC = [DI("06", "Công an tỉnh thẩm định thiết kế PCCC (dự án quan trọng quốc gia, nhóm A: 10 ngày) — chỉ khi dự án không do cơ quan chuyên môn xây dựng thẩm định Báo cáo nghiên cứu khả thi", "Điểm a khoản 6 Điều 9, NĐ 105/2025/NĐ-CP", U105, Q_PCCC)];
+const D_NT = [
+  DI("12", "Kiểm tra công tác nghiệm thu hoàn thành — công trình cấp II trở xuống", "Điểm b khoản 4 Điều 27, NĐ 207/2026/NĐ-CP", U207, Q_NT),
+  DI("16", "Kiểm tra công tác nghiệm thu hoàn thành — công trình cấp I, cấp đặc biệt", "Điểm b khoản 4 Điều 27, NĐ 207/2026/NĐ-CP", U207, Q_NT),
+  DI("10", "Trong khi thi công: văn bản kết quả sau mỗi lần kiểm tra (không cộng vào tổng)", "Điểm b khoản 3 Điều 27, NĐ 207/2026/NĐ-CP", U207, Q_NT_TC)
+];
+const D_GPLD = [
+  DI("10", "Cơ quan có thẩm quyền chấp thuận nhu cầu và cấp giấy phép lao động (kể từ ngày nhận đủ hồ sơ)", "Khoản 3 Điều 23, NĐ 393/2026/NĐ-CP", U393, Q_GPLD),
+  DI("≥10", "Doanh nghiệp nộp hồ sơ trước ít nhất 10 ngày làm việc (không quá 60 ngày) trước ngày người lao động dự kiến làm việc", "Khoản 1 Điều 23, NĐ 393/2026/NĐ-CP", U393, Q_GPLD_NOP)
+];
+
+const DAYS_INFO = {
+  "2.2": { title: "Chấp thuận chủ trương đầu tư", total: "17 ngày làm việc (Chủ tịch UBND tỉnh) · 25 ngày làm việc (Thủ tướng)", groups: [
+    { h: "Thẩm quyền Chủ tịch UBND tỉnh — 14 + 03 = 17 ngày làm việc", items: D_CT_TINH },
+    { h: "Thẩm quyền Thủ tướng Chính phủ — 20 + 05 = 25 ngày làm việc", items: D_CT_TTG }] },
+  "kcn:2.2": { title: "Chấp thuận chủ trương đầu tư (dự án trong KCN)", total: "17 ngày làm việc", groups: [{ h: "Ban Quản lý Khu kinh tế thẩm định và quyết định — 17 ngày làm việc", items: D_CT_BQL }] },
+  "kcn_ht:2.2": { title: "Chấp thuận chủ trương đầu tư hạ tầng KCN", total: "17 ngày làm việc", groups: [{ h: "Sở Tài chính thẩm định 14 ngày + Chủ tịch UBND tỉnh quyết định 03 ngày", items: D_CT_TINH }] },
+  "kcn_ht:2.4": { title: "Giấy chứng nhận đăng ký đầu tư (IRC) — hạ tầng KCN", total: "05 ngày làm việc", groups: [{ h: "Dự án hạ tầng KCN luôn có quyết định chấp thuận chủ trương — 05 ngày", items: D_IRC5 }] },
+  "2.3": { title: "Thành lập doanh nghiệp (ERC)", total: "03 ngày làm việc", groups: [{ items: D_ERC }] },
+  "2.4": { title: "Giấy chứng nhận đăng ký đầu tư (IRC)", total: "05 hoặc 10 ngày làm việc", groups: [
+    { h: "Dự án đã có quyết định chấp thuận chủ trương — 05 ngày", items: D_IRC5 },
+    { h: "Dự án không thuộc diện chấp thuận chủ trương — 10 ngày", items: D_IRC10 }] },
+  "3.2": { title: "Đất tự thỏa thuận: chấp thuận và đăng ký biến động", total: "Tối đa 23 ngày + 08 ngày làm việc", groups: [
+    { h: "Chấp thuận việc thỏa thuận nhận quyền sử dụng đất — 03 + 15 + 05 = 23 ngày", items: D_LAND_AGREE },
+    { h: "Đăng ký biến động — 08 ngày làm việc", items: D_LAND_REG }],
+    note: "Ở bảng lộ trình mẫu, 15 ngày thẩm định được tính như ngày làm việc để ra mức tối đa 23 ngày. Xã khó khăn, đặc biệt khó khăn: đăng ký biến động cộng thêm 10 ngày làm việc." },
+  "5.1": { title: "Quy hoạch tổng mặt bằng & đấu nối", total: "15 ngày · 05 ngày làm việc", groups: [{ items: D_QH.concat(D_NUT) }],
+    note: "Hai mốc này lấy theo thủ tục hành chính tỉnh công bố; trang chưa có bản trích nguyên văn đã đối chiếu." },
+  "5.2": { title: "Thẩm định Báo cáo nghiên cứu khả thi & giấy phép xây dựng", total: "12–25 ngày làm việc (tùy nhóm dự án)", groups: [{ items: D_FS }],
+    note: "Đã được thẩm định Báo cáo nghiên cứu khả thi thì miễn giấy phép xây dựng (điểm e khoản 2 Điều 43 Luật Xây dựng 2025). Cơ quan thẩm định được gia hạn 01 lần, không quá thời gian thẩm định tương ứng (khoản 2 Điều 37 NĐ 217/2026)." },
+  "5.3": { title: "Thẩm định thiết kế về PCCC", total: "06 ngày làm việc (hoặc lồng ghép, không cộng thêm)", groups: [{ items: D_PCCC.concat([D_FS[3]]) }] },
+  "5.4": { title: "Kiểm tra công tác nghiệm thu", total: "12 ngày (cấp II trở xuống) · 16 ngày (cấp I, đặc biệt)", groups: [{ items: D_NT }] },
+  "6.3": { title: "Giấy phép lao động cho người nước ngoài", total: "10 ngày làm việc", groups: [{ items: D_GPLD }] },
+  "1.1": { title: "Cung cấp thông tin dự án khi nhà đầu tư đề nghị", total: "05 ngày làm việc", groups: [{ items: [DI("05", "Cơ quan nhà nước cung cấp thông tin quy hoạch, danh mục dự án theo đề nghị của nhà đầu tư", "Khoản 2 Điều 8, NĐ 96/2026/NĐ-CP", U96, "2. Trường hợp nhà đầu tư có yêu cầu cung cấp thông tin về quy hoạch, danh mục dự án đầu tư và các thông tin khác liên quan đến dự án đầu tư, các cơ quan quy định tại khoản 1 Điều này có trách nhiệm cung cấp thông tin theo thẩm quyền cho nhà đầu tư trong thời hạn 05 ngày làm việc kể từ ngày nhận được văn bản đề nghị của nhà đầu tư.")] }] },
+  // Từng dòng của bảng lộ trình mẫu
+  ct_tinh: { title: "Chấp thuận chủ trương (Chủ tịch UBND tỉnh)", total: "17 ngày làm việc", groups: [{ items: D_CT_TINH }], sum: { ref: "Khoản 7, 8 Điều 35, NĐ 96/2026/NĐ-CP", url: U96, quote: D_CT_TINH[2].quote + " ... " + D_CT_TINH[3].quote } },
+  erc: { title: "Thành lập doanh nghiệp (ERC)", total: "03 ngày làm việc", groups: [{ items: D_ERC }] },
+  irc10: { title: "Giấy chứng nhận đăng ký đầu tư", total: "10 ngày làm việc", groups: [{ items: D_IRC10 }] },
+  land_agree: { title: "Chấp thuận việc thỏa thuận nhận quyền sử dụng đất", total: "Tối đa 23 ngày", groups: [{ items: D_LAND_AGREE }], sum: { ref: "Khoản 2, 3, 4 Mục I Phần VII Phụ lục I, NĐ 151/2025/NĐ-CP", url: U151, quote: Q_LAND_AGREE }, note: "15 ngày thẩm định được tính như ngày làm việc để ra mức tối đa." },
+  land_reg: { title: "Đăng ký biến động đất đai", total: "08 ngày làm việc", groups: [{ items: D_LAND_REG }], note: "Xã khó khăn, đặc biệt khó khăn: cộng thêm 10 ngày làm việc." },
+  qh_tmb: { title: "Quy hoạch tổng mặt bằng", total: "15 ngày", groups: [{ items: D_QH }] },
+  nut_giao: { title: "Nút giao với đường tỉnh", total: "05 ngày làm việc", groups: [{ items: D_NUT }] },
+  fs: { title: "Thẩm định Báo cáo nghiên cứu khả thi", total: "16 ngày làm việc (dự án nhóm B không có công trình cấp I)", groups: [{ items: D_FS.slice(0, 4) }] },
+  pccc: { title: "Thẩm định thiết kế PCCC", total: "06 ngày làm việc", groups: [{ items: D_PCCC }] },
+  nt: { title: "Kiểm tra công tác nghiệm thu hoàn thành", total: "12 ngày làm việc (công trình cấp II)", groups: [{ items: D_NT.slice(0, 2) }] }
+};
+// Bước chính: liệt kê các bước con có thời hạn
+const GROUP_DAYS_NOTE = {
+  "ngoai:2": "Các bước con không cộng dồn hết: chấp thuận chủ trương chỉ áp dụng với dự án thuộc diện; ERC và IRC tính riêng.",
+  "ngoai:5": "Ví dụ dự án nhóm B, công trình cấp II: tối thiểu 16 + 12 = 28 ngày (đã có quy hoạch chi tiết, PCCC lồng ghép); tối đa 15 + 5 + 16 + 12 = 48 ngày (phải lập quy hoạch tổng mặt bằng và xin đấu nối).",
+  "kcn:2": "Trong KCN thường không phải chấp thuận chủ trương; khi phải làm, Ban Quản lý giải quyết trong 17 ngày làm việc.",
+  "kcn:5": "Ví dụ công trình cấp II: 6 + 12 = 18 ngày (Công an thẩm định PCCC) hoặc 16 + 12 = 28 ngày (Ban Quản lý thẩm định Báo cáo nghiên cứu khả thi, PCCC lồng ghép).",
+  "kcn_ht:2": "17 ngày chấp thuận chủ trương; thành lập doanh nghiệp mới thêm 03 ngày; IRC (nếu cần) thêm 05 ngày → tối đa 25 ngày làm việc.",
+  "kcn_ht:5": "Thẩm định Báo cáo nghiên cứu khả thi hạ tầng 16–25 ngày (tùy nhóm dự án, cấp công trình) + kiểm tra nghiệm thu 12–16 ngày → 28–41 ngày. Quy hoạch xây dựng KCN không có thời hạn cố định."
+};
+
+function daysInfoFor(key) {
+  return DAYS_INFO[processMode + ':' + key] || DAYS_INFO[key] || null;
+}
+function groupDaysInfo(g) {
+  const step = effGroup(g);
+  const groups = [];
+  visibleSubIdx(g).forEach(k => {
+    const sub = effSub(g, k);
+    if (sub.skip) return;
+    const info = daysInfoFor(subKey(g, k));
+    if (!info) return;
+    info.groups.forEach(gr => groups.push({ h: `Bước ${subKey(g, k)} · ${sub.title} — ${gr.h || info.total}`, items: gr.items }));
+  });
+  if (!groups.length) return null;
+  return { title: `Bước ${g + 1}. ${step.title}`, total: step.days, groups, note: GROUP_DAYS_NOTE[processMode + ':' + (g + 1)] || '' };
+}
+function daysBtn(label, key, cls) {
+  return `<span class="days-btn${cls ? ' ' + cls : ''}" role="button" tabindex="0" data-days="${key}" aria-haspopup="dialog" aria-expanded="false" aria-label="${String(label).replace(/<[^>]+>/g, '')} — bấm để xem cách tính số ngày và căn cứ pháp lý" title="Bấm để xem cách tính số ngày và căn cứ pháp lý">${label}<svg viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg></span>`;
+}
+function resolveDays(key) {
+  if (key.startsWith('g:')) return groupDaysInfo(Number(key.slice(2)));
+  if (key.startsWith('s:')) return daysInfoFor(key.slice(2));
+  if (key.startsWith('tot:')) return timelineTotalInfo();
+  return DAYS_INFO[key] || null;
+}
+function timelineTotalInfo() {
+  const T = TIMELINE_SAMPLES[processMode];
+  const items = T.rows.filter(r => r.days && !r.parallel).map(r => {
+    const info = r.dk && DAYS_INFO[r.dk];
+    const its = info ? info.groups[0].items : [];
+    const it = info ? (info.sum || its.find(x => parseInt(x.d, 10) === r.days) || its.find(x => x.d !== '0')) : null;
+    return DI(String(r.days).padStart(2, '0'), `Bước ${r.g}.${r.s} · ${r.task}${r.optional ? ' (tùy dự án)' : ''}${r.saves ? ` — thay bước 5.3 nên cộng thêm ${r.days - r.saves} ngày` : ''}`, it ? it.ref : '', it ? it.url : null, it ? it.quote : null);
+  });
+  const { min, max } = timelineRange(processMode);
+  return { title: T.title.replace(/ — .*/, ''), total: (max > min ? `${min}–${max}` : min) + ' ngày làm việc', groups: [{ h: 'Cộng tuần tự các thủ tục có thời hạn cố định (không cộng các bước làm song song)', items }], note: 'Chưa gồm thời gian chuẩn bị hồ sơ, bồi thường giải phóng mặt bằng, thẩm định ĐTM, nộp nghĩa vụ tài chính và thi công.' };
+}
+let daysPopEl = null, daysPopAnchor = null, daysSeq = 0;
+function closeDaysPop() {
+  if (daysPopEl) { daysPopEl.remove(); daysPopEl = null; }
+  if (daysPopAnchor) { daysPopAnchor.setAttribute('aria-expanded', 'false'); daysPopAnchor = null; }
+}
+function openDaysPop(anchor) {
+  const same = daysPopAnchor === anchor;
+  closeDaysPop();
+  if (same) return;
+  const info = resolveDays(anchor.dataset.days);
+  if (!info) return;
+  const rows = info.groups.map(gr => `
+    ${gr.h ? `<div class="dp-group">${gr.h}</div>` : ''}
+    <ol class="dp-list">${gr.items.map(it => {
+      const uid = 'dq' + (daysSeq++);
+      const refBtn = it.ref ? `<button class="ref-badge" type="button" data-quote-toggle="${uid}" aria-expanded="false">${it.ref}${QUOTE_CHEVRON}</button>` : '';
+      const quote = it.ref ? `<div class="ref-quote" id="${uid}">${it.quote ? `<p>“${it.quote.replace(/^“|”$/g, '')}”</p>` : '<p class="no-quote">Chưa có bản trích dẫn nguyên văn đã đối chiếu cho mốc này.</p>'}${it.url ? `<a href="${it.url}" target="_blank" rel="noopener noreferrer">Xem toàn văn văn bản gốc ${LINK_ICON}</a>` : ''}</div>` : '';
+      return `<li class="${it.inner ? 'dp-inner' : ''}"><span class="dp-d">${it.d === '0' ? '+0' : it.d}<small>ngày</small></span><div class="dp-body"><div class="dp-t">${it.inner ? '<i>nằm trong mốc bên dưới · </i>' : ''}${it.t}</div>${refBtn}${quote}</div></li>`;
+    }).join('')}</ol>`).join('');
+  const el = document.createElement('div');
+  el.className = 'days-pop';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', 'Chi tiết thời hạn');
+  el.innerHTML = `
+    <div class="dp-head"><div><div class="dp-kicker">Cách tính thời hạn</div><div class="dp-title">${info.title}</div><div class="dp-total">${info.total}</div></div><button type="button" class="dp-close" aria-label="Đóng">✕</button></div>
+    <div class="dp-scroll">${rows}${info.note ? `<div class="dp-note">${info.note}</div>` : ''}<div class="dp-foot">Ngày làm việc, tính từ khi cơ quan nhận đủ hồ sơ hợp lệ (trừ khi văn bản ghi khác). Bấm vào tên điều luật để xem nguyên văn.</div></div>`;
+  document.body.appendChild(el);
+  daysPopEl = el; daysPopAnchor = anchor;
+  anchor.setAttribute('aria-expanded', 'true');
+  el.querySelector('.dp-close').addEventListener('click', closeDaysPop);
+  const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+  if (vw > 640) {
+    const r = anchor.getBoundingClientRect();
+    const w = Math.min(560, vw - 24);
+    let left = r.left + window.scrollX;
+    left = Math.max(12 + window.scrollX, Math.min(left, window.scrollX + vw - w - 12));
+    el.style.width = w + 'px';
+    el.style.left = left + 'px';
+    const below = vh - r.bottom;
+    if (below < 320 && r.top > below) { el.style.top = (r.top + window.scrollY - 8) + 'px'; el.classList.add('dp-up'); }
+    else el.style.top = (r.bottom + window.scrollY + 8) + 'px';
+  } else el.classList.add('dp-sheet');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-days]');
+  if (b) { e.preventDefault(); e.stopPropagation(); openDaysPop(b); return; }
+  if (daysPopEl && !e.target.closest('.days-pop')) closeDaysPop();
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && daysPopEl) { const a = daysPopAnchor; closeDaysPop(); a && a.focus(); return; }
+  const b = e.target.closest && e.target.closest('[data-days]');
+  if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); openDaysPop(b); }
+}, true);
+
+
 const PROCESS_DATA = [
   {
     title: "Tiếp cận & tư vấn ban đầu",
@@ -3154,7 +3390,7 @@ const PROCESS_DATA = [
     title: "Thủ tục đầu tư & thành lập doanh nghiệp",
     cat: "luat",
     summary: "Xác định dự án có phải chấp thuận chủ trương không, sau đó làm các thủ tục tương ứng: chấp thuận chủ trương, thành lập doanh nghiệp (ERC), giấy chứng nhận đăng ký đầu tư (IRC).",
-    days: "3–38 ngày",
+    days: "3–25 ngày",
     authority: "Sở Tài chính / Ban Quản lý Khu kinh tế tỉnh Đồng Tháp",
     subs: [
       {
@@ -3180,9 +3416,9 @@ const PROCESS_DATA = [
       cat: "nd",
       summary: "Với dự án thuộc diện phải chấp thuận chủ trương, chuẩn bị hồ sơ và theo dõi thời hạn thẩm định liên ngành. Dự án không thuộc diện này bỏ qua bước con 2.2.",
       when: "Dự án thuộc Điều 24 Luật Đầu tư (giao/cho thuê đất không đấu giá, chuyển mục đích sử dụng đất, quy mô lớn…)",
-      days: "17–38 ngày",
+      days: "17–25 ngày",
       authority: "Sở Tài chính (dự án ngoài KCN) / Ban Quản lý Khu kinh tế tỉnh (trong KCN) — trình UBND tỉnh",
-      duration: "17 ngày làm việc (thẩm quyền Chủ tịch UBND tỉnh: 14 ngày thẩm định kể từ ngày nhận hồ sơ hợp lệ — đã gồm 02 ngày gửi lấy ý kiến và 07 ngày các sở góp ý — và 03 ngày quyết định, khoản 7, 8 Điều 35 NĐ 96/2026) · 38 ngày (thẩm quyền Thủ tướng Chính phủ)",
+      duration: "17 ngày làm việc (thẩm quyền Chủ tịch UBND tỉnh: 14 ngày thẩm định kể từ ngày nhận hồ sơ hợp lệ — đã gồm 02 ngày gửi lấy ý kiến và 07 ngày các sở góp ý — và 03 ngày quyết định, khoản 7, 8 Điều 35 NĐ 96/2026) · 25 ngày làm việc (thẩm quyền Thủ tướng Chính phủ: 20 ngày Bộ Tài chính thẩm định + 05 ngày Thủ tướng quyết định, khoản 4–7 Điều 34 NĐ 96/2026)",
       tasks: [
         "Soạn văn bản đề nghị thực hiện dự án (kèm cam kết chịu chi phí, rủi ro nếu không được chấp thuận).",
         "Chuẩn bị tài liệu pháp lý và năng lực tài chính của nhà đầu tư.",
@@ -3273,9 +3509,9 @@ const PROCESS_DATA = [
       cat: "lienquan",
       summary: "Nhà đầu tư nhận chuyển nhượng, nhận góp vốn hoặc thuê quyền sử dụng đất của người đang sử dụng đất. Cần văn bản chấp thuận của UBND tỉnh trước khi ký hợp đồng, sau đó công chứng hợp đồng và đăng ký biến động để đứng tên tổ chức.",
       when: "Nhận chuyển nhượng, nhận góp vốn, thuê quyền sử dụng đất của người dân, tổ chức",
-      days: "15 + 15 ngày",
+      days: "23 + 8 ngày",
       authority: "Sở Nông nghiệp và Môi trường (thẩm định, trình UBND tỉnh chấp thuận) — Chủ tịch UBND cấp xã chấp thuận nếu dự án sau đó thuê đất trả tiền hằng năm hoặc giao đất không thu tiền (QĐ 72/2026/QĐ-UBND) → Văn phòng Đăng ký đất đai (đăng ký biến động)",
-      duration: "Chấp thuận: 15 ngày làm việc · Đăng ký biến động: 15 ngày làm việc (10 ngày xử lý + 05 ngày nộp nghĩa vụ tài chính; không tính thời gian nhà đầu tư chậm nộp thuế)",
+      duration: "Chấp thuận: tối đa 23 ngày (03 ngày làm việc giao thẩm định + 15 ngày thẩm định + 05 ngày làm việc UBND tỉnh quyết định — Mục I Phần VII Phụ lục I NĐ 151/2025) · Đăng ký biến động (nhận chuyển nhượng): không quá 08 ngày làm việc, không tính thời gian xác định và nộp nghĩa vụ tài chính; xã khó khăn, đặc biệt khó khăn cộng thêm 10 ngày làm việc (Mục II nội dung A Phần V Phụ lục I NĐ 151/2025)",
       note: "Căn cứ dưới đây áp dụng cho hồ sơ nộp đến hết <b>30/6/2027</b>. Từ 01/7/2027, cơ chế thu hồi phần đất còn lại khi đã thỏa thuận trên 75% diện tích và số người được quy định trực tiếp trong <b>Luật Đất đai 2026 (47/2026/QH16)</b>, NQ 254/2025/QH15 hết hiệu lực.",
       tasks: [
         "Nộp văn bản đề nghị chấp thuận cho tổ chức kinh tế nhận chuyển nhượng, thuê, nhận góp vốn bằng quyền sử dụng đất (Mẫu số 49, Nghị định 151/2025/NĐ-CP sđ NĐ 226/2025/NĐ-CP) kèm trích lục vị trí khu đất.",
@@ -3288,8 +3524,8 @@ const PROCESS_DATA = [
         { ref: "Điểm c khoản 3 Điều 127, Luật Đất đai 2024", url: "docs/luat-dat-dai-2024-so-31-2024-qh15.pdf", detail: "Điều kiện sử dụng đất qua thỏa thuận nhận quyền sử dụng đất — phải có văn bản chấp thuận của UBND cấp tỉnh. (Trích bản gốc 2024.)", quote: "3. Điều kiện sử dụng đất để thực hiện dự án phát triển kinh tế - xã hội thông qua thỏa thuận về nhận quyền sử dụng đất quy định tại khoản 1 Điều này bao gồm: a) Phù hợp với quy hoạch sử dụng đất cấp huyện đã được phê duyệt và công bố; b) Chủ đầu tư phải đáp ứng các điều kiện quy định tại Điều 122 của Luật này; ... c) Có văn bản chấp thuận của Ủy ban nhân dân cấp tỉnh về việc thỏa thuận về nhận quyền sử dụng đất để thực hiện dự án." },
         { ref: "Điểm c khoản 19 Điều 3, QĐ 72/2026/QĐ-UBND tỉnh Đồng Tháp", url: "docs/dong-thap-qd-72-2026-phan-cap-dat-dai.pdf", detail: "Phân cấp cho Chủ tịch UBND cấp xã chấp thuận thỏa thuận nhận quyền sử dụng đất (hiệu lực 15/7/2026).", quote: "c) Chấp thuận bằng văn bản về việc thỏa thuận về nhận quyền sử dụng đất để thực hiện dự án đối với trường hợp quy định tại điểm c khoản 3 Điều 127 Luật Đất đai mà được Nhà nước giao đất không thu tiền sử dụng đất hoặc cho thuê đất thu tiền thuê đất hằng năm." },
         { ref: "Điểm b khoản 2 Điều 3, Nghị quyết 254/2025/QH15", url: "docs/nq-254-2025-qh15.pdf", detail: "Thu hồi phần đất còn lại khi đã thỏa thuận được trên 75% diện tích và số người.", quote: "b) Trường hợp sử dụng đất để thực hiện dự án thông qua thỏa thuận về nhận quyền sử dụng đất đã hết thời hạn phải hoàn thành việc thỏa thuận hoặc hết thời gian gia hạn phải hoàn thành việc thỏa thuận mà đã thoả thuận được trên 75% diện tích đất và trên 75% số lượng người sử dụng đất thì Hội đồng nhân dân cấp tỉnh xem xét, thông qua việc thu hồi phần diện tích đất còn lại để giao đất, cho thuê đất cho chủ đầu tư;" },
-        { ref: "Thời hạn chấp thuận 15 ngày làm việc; Mẫu số 49 NĐ 151/2025/NĐ-CP (sđ NĐ 226/2025/NĐ-CP)", detail: "Thời hạn và mẫu hồ sơ theo hướng dẫn thủ tục của Sở Tài chính tỉnh Đồng Tháp (2026) — chưa có trích dẫn nguyên văn được xác minh." },
-        { ref: "Đăng ký biến động 15 ngày làm việc", detail: "Văn phòng Đăng ký đất đai: 10 ngày xử lý + 05 ngày thực hiện nghĩa vụ tài chính — theo hướng dẫn thủ tục của Sở Tài chính tỉnh Đồng Tháp (2026) — chưa có trích dẫn nguyên văn được xác minh." }
+        { ref: "Khoản 1–4 Mục I Phần VII Phụ lục I, Nghị định 151/2025/NĐ-CP", url: "docs/nd-151-2025-nd-cp.pdf", detail: "Trình tự chấp thuận cho tổ chức kinh tế nhận chuyển nhượng, thuê, nhận góp vốn bằng quyền sử dụng đất để thực hiện dự án (văn bản đề nghị theo Mẫu số 49, được NĐ 226/2025/NĐ-CP sửa đổi): 03 ngày làm việc + 15 ngày + 05 ngày làm việc.", quote: Q_LAND_AGREE },
+        { ref: "Điểm a khoản 2, khoản 10 Mục II nội dung A Phần V Phụ lục I, Nghị định 151/2025/NĐ-CP", url: "docs/nd-151-2025-nd-cp.pdf", detail: "Đăng ký biến động khi nhận chuyển nhượng quyền sử dụng đất: không quá 08 ngày làm việc; không tính thời gian xác định, nộp nghĩa vụ tài chính; xã khó khăn, đặc biệt khó khăn cộng thêm 10 ngày làm việc.", quote: Q_LAND_REG }
       ]
       }
     ]
@@ -3408,9 +3644,9 @@ const PROCESS_DATA = [
       cat: "lienquan",
       summary: "Dự án kinh doanh có công trình ảnh hưởng lớn đến an toàn, lợi ích cộng đồng (ví dụ nhà máy chế biến cấp II) phải được Sở Xây dựng thẩm định Báo cáo nghiên cứu khả thi. Đã thẩm định thì được miễn giấy phép xây dựng.",
       when: "Dự án quy mô lớn hoặc có công trình ảnh hưởng lớn đến an toàn, lợi ích cộng đồng",
-      days: "16 ngày",
+      days: "12–25 ngày",
       authority: "Sở Xây dựng tỉnh Đồng Tháp",
-      duration: "16 ngày kể từ ngày nhận đủ hồ sơ hợp lệ",
+      duration: "Thẩm định Báo cáo nghiên cứu khả thi: 12–25 ngày làm việc tùy nhóm dự án, cấp công trình (dự án nhóm B không có công trình cấp I: 16 ngày làm việc — khoản 1 Điều 37 NĐ 217/2026) · Nếu phải xin giấy phép xây dựng: 10 ngày làm việc (điểm b khoản 1 Điều 54 NĐ 217/2026)",
       tasks: [
         "Xác định loại, cấp công trình và nhóm dự án (A/B/C) để biết dự án có thuộc diện cơ quan chuyên môn về xây dựng thẩm định không.",
         "Nộp hồ sơ thẩm định Báo cáo nghiên cứu khả thi (Điều 35 NĐ 217/2026/NĐ-CP), kèm kết quả đăng ký môi trường, quy hoạch tổng mặt bằng, thỏa thuận đấu nối.",
@@ -3419,7 +3655,8 @@ const PROCESS_DATA = [
       legal: [
         { ref: "Khoản 1 Điều 27, Luật Xây dựng 2025 (135/2025/QH15)", detail: "Dự án phải được cơ quan chuyên môn về xây dựng thẩm định.", quote: "1. Các dự án sau đây phải được cơ quan chuyên môn về xây dựng thẩm định: a) Dự án đầu tư công; b) Dự án PPP; c) Dự án đầu tư kinh doanh có quy mô lớn hoặc có công trình ảnh hưởng lớn đến an toàn, lợi ích cộng đồng theo quy định của Chính phủ." },
         { ref: "Điểm e khoản 2 Điều 43, Luật Xây dựng 2025", detail: "Miễn giấy phép xây dựng khi Báo cáo nghiên cứu khả thi đã được thẩm định.", quote: "2. Trước khi khởi công xây dựng công trình, chủ đầu tư phải có giấy phép xây dựng trừ các trường hợp sau đây: ... e) Công trình xây dựng thuộc dự án đầu tư xây dựng đã được cơ quan chuyên môn về xây dựng thẩm định Báo cáo nghiên cứu khả thi, Báo cáo nghiên cứu khả thi điều chỉnh và đã được phê duyệt theo quy định; ..." },
-        { ref: "Điểm c khoản 1 Điều 37, Nghị định 217/2026/NĐ-CP", detail: "Thời hạn thẩm định 16 ngày — theo hướng dẫn thủ tục của Sở Tài chính tỉnh Đồng Tháp (2026) — chưa có trích dẫn nguyên văn được xác minh." },
+        { ref: "Khoản 1 Điều 37, Nghị định 217/2026/NĐ-CP", url: "docs/nd-217-2026-nd-cp.pdf", detail: "Thời hạn thẩm định Báo cáo nghiên cứu khả thi theo nhóm dự án: nhóm C 12–15, nhóm B 16–20, nhóm A 20–25 ngày làm việc; dự án quan trọng quốc gia 60 ngày.", quote: Q_FS_TIME },
+        { ref: "Điểm b khoản 1 Điều 54, Nghị định 217/2026/NĐ-CP", url: "docs/nd-217-2026-nd-cp.pdf", detail: "Thời hạn cấp giấy phép xây dựng (khi không được miễn): 10 ngày làm việc với công trình không phải nhà ở riêng lẻ.", quote: Q_GPXD },
         { ref: "Nghị định 217/2026/NĐ-CP", url: "docs/nd-217-2026-nd-cp.pdf", detail: "Hướng dẫn Luật Xây dựng 2025 về quản lý hoạt động xây dựng (lập/thẩm định/phê duyệt dự án, thiết kế, khảo sát, cấp phép xây dựng) — thay thế Nghị định 175/2024/NĐ-CP từ 01/7/2026." }
       ],
       note: "Luật Xây dựng 2014 hết hiệu lực từ 01/7/2026 — số điều đã thay đổi (giấy phép xây dựng nay ở Điều 43)."
@@ -3574,10 +3811,10 @@ const BQL = "Ban Quản lý Khu kinh tế tỉnh Đồng Tháp";
 const PROCESS_KCN = {
   groups: {
     1: { authority: BQL + " (đầu mối một cửa cho dự án trong KCN)" },
-    2: { days: "3–15 ngày", authority: BQL + " · Sở Tài chính (ERC)" },
+    2: { days: "3–17 ngày", authority: BQL + " · Sở Tài chính (ERC)" },
     3: { days: "Theo hợp đồng", authority: "Doanh nghiệp hạ tầng KCN", summary: "Trong KCN, nhà đầu tư thuê lại đất đã có hạ tầng của doanh nghiệp đầu tư hạ tầng KCN — không làm thủ tục giao đất, cho thuê đất với Nhà nước." },
     4: { authority: "Sở Nông nghiệp và Môi trường / UBND theo phân cấp · " + BQL + " (giám sát môi trường trong KCN)" },
-    5: { days: "18–34 ngày", authority: BQL + " (vai trò cơ quan chuyên môn xây dựng) · Công an tỉnh (PCCC)", summary: "KCN đã có quy hoạch chi tiết và hạ tầng nên thường bỏ qua quy hoạch tổng mặt bằng, đấu nối; Ban Quản lý Khu kinh tế thẩm định dự án, thiết kế và kiểm tra nghiệm thu thay Sở Xây dựng." },
+    5: { days: "18–28 ngày", authority: BQL + " (vai trò cơ quan chuyên môn xây dựng) · Công an tỉnh (PCCC)", summary: "KCN đã có quy hoạch chi tiết và hạ tầng nên thường bỏ qua quy hoạch tổng mặt bằng, đấu nối; Ban Quản lý Khu kinh tế thẩm định dự án, thiết kế và kiểm tra nghiệm thu thay Sở Xây dựng." },
     6: { authority: "Bộ, ngành chuyên môn · Thuế tỉnh · " + BQL + " (giấy phép lao động)" },
     7: { authority: BQL }
   },
@@ -3628,10 +3865,10 @@ const L24K14 = { ref: "Khoản 14 Điều 24; khoản 3 Điều 25, Luật 143/2
 const PROCESS_HT = {
   groups: {
     1: { authority: "Sở Tài chính · " + BQL, summary: "Xác định KCN dự kiến có trong Danh mục KCN của Quy hoạch tỉnh và đáp ứng điều kiện đầu tư hạ tầng KCN (Điều 9 NĐ 35/2022)." },
-    2: { days: "26–34 ngày", authority: "Sở Tài chính → Chủ tịch UBND tỉnh (chấp thuận chủ trương) · " + BQL + " (IRC)", summary: "Dự án hạ tầng KCN luôn phải chấp thuận chủ trương đầu tư (khoản 14 Điều 24 Luật Đầu tư), kèm giải trình điều kiện tại Điều 9, 10 NĐ 35/2022; chọn nhà đầu tư bằng chấp thuận đồng thời hoặc đấu thầu." },
+    2: { days: "17–25 ngày", authority: "Sở Tài chính → Chủ tịch UBND tỉnh (chấp thuận chủ trương) · " + BQL + " (IRC)", summary: "Dự án hạ tầng KCN luôn phải chấp thuận chủ trương đầu tư (khoản 14 Điều 24 Luật Đầu tư), kèm giải trình điều kiện tại Điều 9, 10 NĐ 35/2022; chọn nhà đầu tư bằng chấp thuận đồng thời hoặc đấu thầu." },
     3: { days: "Theo tiến độ GPMB", authority: "Sở Nông nghiệp và Môi trường → UBND tỉnh; UBND cấp xã (bồi thường)", summary: "Nhà nước thu hồi đất, bồi thường, giải phóng mặt bằng rồi giao đất, cho thuê đất cho chủ đầu tư hạ tầng; chuyển mục đích sử dụng đất (kể cả đất lúa)." },
     4: { days: "Theo thẩm định ĐTM", authority: "Sở Nông nghiệp và Môi trường / Bộ Nông nghiệp và Môi trường (tùy quy mô)", summary: "Hạ tầng KCN thường thuộc diện lập báo cáo ĐTM; phải đầu tư hệ thống thu gom, xử lý nước thải tập trung và xin giấy phép môi trường trước khi vận hành." },
-    5: { days: "34–49 ngày", authority: "UBND tỉnh (quy hoạch xây dựng KCN) · Sở Xây dựng / " + BQL + " (thẩm định) · Công an tỉnh (PCCC)", summary: "Quy hoạch phân khu (chi tiết nếu cần) xây dựng KCN được duyệt là cơ sở lập dự án; thẩm định báo cáo nghiên cứu khả thi hạ tầng, PCCC hạ tầng, thi công và nghiệm thu." },
+    5: { days: "28–41 ngày", authority: "UBND tỉnh (quy hoạch xây dựng KCN) · Sở Xây dựng / " + BQL + " (thẩm định) · Công an tỉnh (PCCC)", summary: "Quy hoạch phân khu (chi tiết nếu cần) xây dựng KCN được duyệt là cơ sở lập dự án; thẩm định báo cáo nghiên cứu khả thi hạ tầng, PCCC hạ tầng, thi công và nghiệm thu." },
     6: { authority: BQL + " (khung giá thuê, phí hạ tầng) · Thuế tỉnh", summary: "Đăng ký khung giá cho thuê lại đất, phí sử dụng hạ tầng với Ban Quản lý Khu kinh tế; bắt đầu cho thuê lại đất cho nhà đầu tư thứ cấp." },
     7: { authority: BQL, summary: "Theo dõi tiến độ, tỷ lệ lấp đầy; giai đoạn sau (nếu phân kỳ) chỉ được chấp thuận khi giai đoạn trước lấp đầy tối thiểu 60% hoặc hoàn thành hạ tầng." }
   },
@@ -3733,7 +3970,7 @@ function buildFlowNode(i) {
   node.innerHTML = `
     <div class="flow-node-num">${i + 1}</div>
     <div class="flow-node-title">${step.title}</div>
-    ${step.days ? `<span class="flow-node-days">${step.days}</span>` : ''}
+    ${step.days ? (groupDaysInfo(i) ? daysBtn(step.days, 'g:' + i, 'flow-node-days') : `<span class="flow-node-days">${step.days}</span>`) : ''}
     ${vis.length > 1 ? `<span class="flow-node-subs">${applicable}/${vis.length} bước con áp dụng</span>` : ''}
   `;
   const select = () => openStep(activeStepIdx === i ? null : i, visibleSubIdx(i).find(s => !effSub(i, s).skip) ?? 0);
@@ -3757,7 +3994,7 @@ function renderFlowchart() {
   });
 }
 
-function renderSubDetail(sub, label) {
+function renderSubDetail(sub, label, key) {
   if (sub.skip) return `
     <div class="sub-detail">
       <div class="flow-detail-title-row"><span class="sub-detail-title">${label}. ${sub.title}</span></div>
@@ -3774,6 +4011,7 @@ function renderSubDetail(sub, label) {
       <div class="step-tags">
         ${sub.authority ? `<span class="step-tag meta-authority">Đầu mối: ${sub.authority}</span>` : ''}
         ${sub.duration ? `<span class="step-tag meta-duration">Thời hạn: ${sub.duration}</span>` : ''}
+        ${key && daysInfoFor(key) ? daysBtn('Xem cách tính số ngày', 's:' + key, 'step-tag dp-link') : ''}
       </div>
       <div class="step-body-inner">
         <h4>Công việc chính</h4>
@@ -3803,7 +4041,7 @@ function renderFlowDetail() {
           <span class="sub-num">${g}.${k + 1}${s.skip ? ' · không áp dụng' : ''}</span>
           <span class="sub-title">${s.title}</span>
           <span class="sub-when">${s.skip ? 'Bỏ qua' : (s.when || '')}</span>
-          ${!s.skip && s.days ? `<span class="flow-node-days">${s.days}</span>` : ''}
+          ${!s.skip && s.days ? (daysInfoFor(subKey(activeStepIdx, k)) ? daysBtn(s.days, 's:' + subKey(activeStepIdx, k), 'flow-node-days') : `<span class="flow-node-days">${s.days}</span>`) : ''}
         </button>`; }).join('')}
     </div>` : '';
   flowDetailEl.innerHTML = `
@@ -3816,13 +4054,13 @@ function renderFlowDetail() {
         <div class="flow-detail-summary">${step.summary}</div>
         <div class="step-tags">
           ${step.authority ? `<span class="step-tag meta-authority">${step.authority}</span>` : ''}
-          ${step.days ? `<span class="step-tag meta-duration">${step.days}</span>` : ''}
+          ${step.days ? (groupDaysInfo(activeStepIdx) ? daysBtn(step.days, 'g:' + activeStepIdx, 'step-tag meta-duration') : `<span class="step-tag meta-duration">${step.days}</span>`) : ''}
         </div>
       </div>
       <button class="flow-detail-close" type="button" aria-label="Đóng" title="Đóng">✕</button>
     </div>
     ${subList}
-    ${renderSubDetail(sub, multi ? `${g}.${activeSubIdx + 1}` : `Bước ${g}`)}
+    ${renderSubDetail(sub, multi ? `${g}.${activeSubIdx + 1}` : `Bước ${g}`, subKey(activeStepIdx, activeSubIdx))}
   `;
   flowDetailEl.querySelector('.flow-detail-close').addEventListener('click', () => openStep(null, 0));
   flowDetailEl.querySelectorAll('[data-sub]').forEach(btn => btn.addEventListener('click', () => {
@@ -3837,13 +4075,13 @@ const TIMELINE_SAMPLES = {
     title: "Lộ trình mẫu ĐẦU TƯ HẠ TẦNG KCN — tổng thời gian dự kiến",
     sub: "Tình huống: doanh nghiệp trong nước đầu tư xây dựng và kinh doanh hạ tầng một KCN (dưới 500 ha) có trong Danh mục KCN của Quy hoạch tỉnh, đã có quy hoạch phân khu xây dựng; chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư.",
     rows: [
-      { g: 2, s: 2, task: "Chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư", agency: "Sở Tài chính → Chủ tịch UBND tỉnh", days: 17 },
-      { g: 2, s: 3, task: "Thành lập doanh nghiệp dự án (ERC)", agency: "Sở Tài chính", days: 3 },
+      { g: 2, s: 2, task: "Chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư", agency: "Sở Tài chính → Chủ tịch UBND tỉnh", days: 17, dk: "ct_tinh" },
+      { g: 2, s: 3, task: "Thành lập doanh nghiệp dự án (ERC)", agency: "Sở Tài chính", days: 3, dk: "erc" },
       { g: 3, s: 1, task: "Thu hồi đất, bồi thường, giải phóng mặt bằng; giao đất, cho thuê đất", agency: "UBND cấp xã, Sở Nông nghiệp và Môi trường → UBND tỉnh", days: 0, parallel: true },
       { g: 4, s: 2, task: "Lập, thẩm định báo cáo đánh giá tác động môi trường (ĐTM)", agency: "Sở / Bộ Nông nghiệp và Môi trường", days: 0, parallel: true },
-      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi hạ tầng (được miễn giấy phép xây dựng)", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế", days: 16 },
+      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi hạ tầng (được miễn giấy phép xây dựng)", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế", days: 16, dk: "fs" },
       { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC — lồng ghép trong thẩm định Báo cáo nghiên cứu khả thi ở bước 5.2 (NĐ 347/2026/NĐ-CP, từ 15/9/2026)", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế (lồng ghép)", days: 0, parallel: true },
-      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành hạ tầng", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế", days: 12, optional: true },
+      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành hạ tầng", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế", days: 12, optional: true, dk: "nt" },
       { g: 6, s: 1, task: "Đăng ký khung giá cho thuê lại đất, phí sử dụng hạ tầng", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 0, parallel: true }
     ],
     noteExtra: "Khoảng {core} ngày làm việc cho các thủ tục có thời hạn cố định (tối đa {max} ngày kể cả kiểm tra nghiệm thu hoàn thành) — <b>chưa gồm thời gian bồi thường, giải phóng mặt bằng và thẩm định ĐTM</b>, thường là phần kéo dài nhất của dự án hạ tầng KCN. Nhà đầu tư nước ngoài cộng thêm IRC tại Ban Quản lý Khu kinh tế (05 ngày sau chủ trương)."
@@ -3852,15 +4090,15 @@ const TIMELINE_SAMPLES = {
     title: "Lộ trình mẫu NGOÀI KCN — tổng thời gian dự kiến",
     sub: "Tình huống: nhà đầu tư trong nước làm nhà máy chế biến (dự án nhóm B, công trình cấp II) trên đất tự nhận chuyển nhượng của người dân, đúng mục đích đất sản xuất — <b>không thuộc diện chấp thuận chủ trương</b>.",
     rows: [
-      { g: 3, s: 2, task: "UBND tỉnh chấp thuận việc thỏa thuận nhận quyền sử dụng đất", agency: "Sở Nông nghiệp và Môi trường → UBND tỉnh", days: 15 },
-      { g: 3, s: 2, task: "Công chứng hợp đồng, đăng ký biến động đất đai (gồm 05 ngày nộp nghĩa vụ tài chính)", agency: "Văn phòng Đăng ký đất đai", days: 15 },
+      { g: 3, s: 2, task: "UBND tỉnh chấp thuận việc thỏa thuận nhận quyền sử dụng đất (03 + 15 + 05 ngày)", agency: "Sở Nông nghiệp và Môi trường → UBND tỉnh", days: 23, dk: "land_agree" },
+      { g: 3, s: 2, task: "Công chứng hợp đồng, đăng ký biến động đất đai (không tính thời gian nộp nghĩa vụ tài chính)", agency: "Văn phòng Đăng ký đất đai", days: 8, dk: "land_reg" },
       { g: 4, s: 4, task: "Đăng ký môi trường (nộp trước khi thi công, không có bước thẩm định)", agency: "UBND cấp xã hoặc UBND tỉnh", days: 0, parallel: true },
-      { g: 5, s: 1, task: "Quy hoạch tổng mặt bằng — chỉ khi khu đất chưa có quy hoạch chi tiết", agency: "UBND cấp xã/phường", days: 15, optional: true },
-      { g: 5, s: 1, task: "Chấp thuận thiết kế, cấp phép thi công nút giao đường tỉnh", agency: "Sở Xây dựng", days: 5, optional: true },
-      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi (được miễn giấy phép xây dựng)", agency: "Sở Xây dựng", days: 16 },
+      { g: 5, s: 1, task: "Quy hoạch tổng mặt bằng — chỉ khi khu đất chưa có quy hoạch chi tiết", agency: "UBND cấp xã/phường", days: 15, optional: true, dk: "qh_tmb" },
+      { g: 5, s: 1, task: "Chấp thuận thiết kế, cấp phép thi công nút giao đường tỉnh", agency: "Sở Xây dựng", days: 5, optional: true, dk: "nut_giao" },
+      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi (được miễn giấy phép xây dựng)", agency: "Sở Xây dựng", days: 16, dk: "fs" },
       { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC — lồng ghép trong thẩm định Báo cáo nghiên cứu khả thi ở bước 5.2 (NĐ 347/2026/NĐ-CP, từ 15/9/2026)", agency: "Sở Xây dựng (lồng ghép)", days: 0, parallel: true },
-      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)", agency: "Sở Xây dựng", days: 12 },
-      { g: 2, s: 4, task: "Giấy chứng nhận đăng ký đầu tư — nếu nhà đầu tư trong nước có nhu cầu (làm song song)", agency: "Sở Tài chính", days: 10, parallel: true }
+      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)", agency: "Sở Xây dựng", days: 12, dk: "nt" },
+      { g: 2, s: 4, task: "Giấy chứng nhận đăng ký đầu tư — nếu nhà đầu tư trong nước có nhu cầu (làm song song)", agency: "Sở Tài chính", days: 10, parallel: true, dk: "irc10" }
     ],
     noteExtra: "Khoảng {core} ngày làm việc nếu khu đất đã có quy hoạch chi tiết và không đấu nối đường tỉnh; tối đa khoảng {max} ngày nếu phải lập quy hoạch tổng mặt bằng và xin đấu nối. Dự án thuộc diện chấp thuận chủ trương cộng thêm bước 2.2 (17 ngày — thẩm quyền Chủ tịch UBND tỉnh, Điều 35 NĐ 96/2026)."
   },
@@ -3869,12 +4107,12 @@ const TIMELINE_SAMPLES = {
     sub: "Tình huống: nhà đầu tư <b>nước ngoài</b> làm nhà máy sản xuất (công trình cấp II) trong KCN, thuê lại đất có hạ tầng — <b>không thuộc diện chấp thuận chủ trương</b>.",
     rows: [
       { g: 3, s: 3, task: "Thỏa thuận, ký hợp đồng thuê lại đất với doanh nghiệp hạ tầng KCN", agency: "Doanh nghiệp hạ tầng KCN", days: 0, parallel: true },
-      { g: 2, s: 3, task: "Thành lập doanh nghiệp (ERC) — làm trước IRC", agency: "Sở Tài chính", days: 3 },
-      { g: 2, s: 4, task: "Giấy chứng nhận đăng ký đầu tư (IRC) — bắt buộc với nhà đầu tư nước ngoài", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 10 },
+      { g: 2, s: 3, task: "Thành lập doanh nghiệp (ERC) — làm trước IRC", agency: "Sở Tài chính", days: 3, dk: "erc" },
+      { g: 2, s: 4, task: "Giấy chứng nhận đăng ký đầu tư (IRC) — bắt buộc với nhà đầu tư nước ngoài", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 10, dk: "irc10" },
       { g: 4, s: 4, task: "Đăng ký môi trường / giấy phép môi trường theo nhóm dự án; đấu nối nước thải vào trạm xử lý tập trung của KCN", agency: "Theo phân cấp — hỏi Ban Quản lý Khu kinh tế", days: 0, parallel: true },
-      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi (được miễn giấy phép xây dựng) — đã lồng ghép thẩm định PCCC nên không cộng 6 ngày ở bước 5.3 (cộng thêm 10 ngày)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 16, saves: 6, optional: true },
-      { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC (khi không thẩm định Báo cáo nghiên cứu khả thi)", agency: "Công an tỉnh", days: 6 },
-      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 12 },
+      { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi (được miễn giấy phép xây dựng) — đã lồng ghép thẩm định PCCC nên không cộng 6 ngày ở bước 5.3 (cộng thêm 10 ngày)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 16, saves: 6, optional: true, dk: "fs" },
+      { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC (khi không thẩm định Báo cáo nghiên cứu khả thi)", agency: "Công an tỉnh", days: 6, dk: "pccc" },
+      { g: 5, s: 4, task: "Kiểm tra công tác nghiệm thu hoàn thành (công trình cấp II)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 12, dk: "nt" },
       { g: 6, s: 3, task: "Giấy phép lao động cho chuyên gia nước ngoài (làm song song)", agency: "Ban Quản lý Khu kinh tế tỉnh", days: 0, parallel: true }
     ],
     noteExtra: "Khoảng {core} ngày làm việc nếu dự án không thuộc diện Ban Quản lý thẩm định báo cáo nghiên cứu khả thi; tối đa khoảng {max} ngày nếu phải thẩm định. So với ngoài KCN, dự án trong KCN bỏ được thủ tục đất đai, quy hoạch tổng mặt bằng, đấu nối hạ tầng và làm phần lớn thủ tục tại một đầu mối là Ban Quản lý Khu kinh tế."
@@ -3898,15 +4136,15 @@ function renderTimeline() {
       <td><button type="button" class="timeline-step-link" data-goto-g="${r.g - 1}" data-goto-s="${r.s - 1}">Bước ${r.g}.${r.s}</button></td>
       <td>${r.task}${r.optional ? ' <i>(tùy dự án)</i>' : ''}${r.parallel ? ' <i>(song song, không cộng)</i>' : ''}</td>
       <td>${r.agency}</td>
-      <td class="num">${r.days ? r.days + ' ngày' : '—'}</td>
+      <td class="num">${r.days ? (r.dk ? daysBtn(r.days + ' ngày', r.dk, 'tl-days') : r.days + ' ngày') : '—'}</td>
     </tr>`).join('');
   el.innerHTML = `
     <h3>${T.title}</h3>
-    <div class="timeline-sub">${T.sub} Thời hạn tính theo ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ.</div>
+    <div class="timeline-sub">${T.sub} Thời hạn tính theo ngày làm việc, kể từ khi nhận đủ hồ sơ hợp lệ. <b>Bấm vào số ngày</b> để xem cách tính và điều luật.</div>
     <table class="timeline-table">
       <thead><tr><th>Bước</th><th>Thủ tục</th><th>Cơ quan đầu mối</th><th>Thời hạn</th></tr></thead>
       <tbody>${rows}
-        <tr class="total"><td></td><td colspan="2">Tổng thời gian giải quyết thủ tục (cộng tuần tự)</td><td class="num">${opt ? core + '–' + (core + opt) : core} ngày</td></tr>
+        <tr class="total"><td></td><td colspan="2">Tổng thời gian giải quyết thủ tục (cộng tuần tự)</td><td class="num">${daysBtn((opt ? core + '–' + (core + opt) : core) + ' ngày', 'tot:', 'tl-days')}</td></tr>
       </tbody>
     </table>
     <div class="note">${T.noteExtra.replace('{core}', `<b>${core}</b>`).replace('{max}', `<b>${core + opt}</b>`)} Chưa gồm thời gian chuẩn bị hồ sơ, đàm phán đất, nộp thuế chậm và thời gian thi công. Ngành có điều kiện cộng thêm thời hạn cấp giấy phép ngành (bước 6.1). Muốn tính cho một dự án cụ thể, dùng tab "Sơ đồ tra cứu nhanh dự án".</div>
@@ -4581,12 +4819,12 @@ function computeRoadmap() {
   const fdi = wizardState.investorType === 'nuoc_ngoai';
   const items = [];
   const add = (code, task, agency, days, kind, note) => items.push({ code, task, agency, days, kind, note });
-  if (auth.tier !== 'none') add('2.2', `Chấp thuận chủ trương đầu tư (${AUTHORITY_LABEL[auth.tier]})`, auth.tier === 'banql' ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Tài chính → UBND tỉnh', auth.tier === 'ttg' ? 38 : auth.tier === 'qh' ? null : 17, 'must');
+  if (auth.tier !== 'none') add('2.2', `Chấp thuận chủ trương đầu tư (${AUTHORITY_LABEL[auth.tier]})`, auth.tier === 'banql' ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Tài chính → UBND tỉnh', auth.tier === 'ttg' ? 25 : auth.tier === 'qh' ? null : 17, 'must');
   if (fdi) add('2.3', 'Thành lập doanh nghiệp (ERC) — làm trước IRC', 'Sở Tài chính', 3, 'must');
   if (fdi) add('2.4', 'Giấy chứng nhận đăng ký đầu tư (IRC) — bắt buộc', wizardState.inKCN ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Tài chính', auth.tier !== 'none' ? 5 : 10, 'must');
   else add('2.4', 'Giấy chứng nhận đăng ký đầu tư (IRC) — không bắt buộc, làm nếu có nhu cầu (song song)', 'Sở Tài chính', 10, 'parallel');
   const lm = wizardState.landMethod;
-  if (lm === 'dat_dan_dung_muc_dich') { add('3.2', 'UBND tỉnh chấp thuận thỏa thuận nhận quyền sử dụng đất', 'Sở Nông nghiệp và Môi trường → UBND tỉnh', 15, 'must'); add('3.2', 'Công chứng hợp đồng, đăng ký biến động đất đai', 'Văn phòng Đăng ký đất đai', 15, 'must'); }
+  if (lm === 'dat_dan_dung_muc_dich') { add('3.2', 'UBND tỉnh chấp thuận thỏa thuận nhận quyền sử dụng đất (03 + 15 + 05 ngày)', 'Sở Nông nghiệp và Môi trường → UBND tỉnh', 23, 'must'); add('3.2', 'Công chứng hợp đồng, đăng ký biến động đất đai (không tính thời gian nộp nghĩa vụ tài chính)', 'Văn phòng Đăng ký đất đai', 8, 'must'); }
   else if (lm === 'thue_lai_kcn') add('3.3', 'Ký hợp đồng thuê lại đất với doanh nghiệp hạ tầng KCN', 'Doanh nghiệp hạ tầng KCN', null, 'info');
   else if (lm === 'dau_gia') add('3.1', 'Tham gia đấu giá quyền sử dụng đất, nhận quyết định giao/cho thuê đất', 'Sở Nông nghiệp và Môi trường / tổ chức đấu giá', null, 'info', 'theo kế hoạch đấu giá');
   else if (lm === 'dau_thau_ndt') add('3.1', 'Đấu thầu lựa chọn nhà đầu tư, ký hợp đồng dự án, giao/cho thuê đất', 'Sở Tài chính / Sở Nông nghiệp và Môi trường', null, 'info', 'theo kế hoạch đấu thầu (NĐ 274/2026)');
@@ -5606,14 +5844,15 @@ const HB_SECTIONS = [
     <div class="zone-table-wrap"><table class="timeline-table"><thead><tr><th>Thủ tục</th><th>Thời hạn</th><th>Căn cứ</th></tr></thead><tbody>
       <tr><td>Cung cấp thông tin dự án, Danh mục khi nhà đầu tư đề nghị</td><td>05 ngày</td><td>Khoản 2 Điều 8 NĐ 96/2026</td></tr>
       <tr><td>Chấp thuận chủ trương đầu tư (Chủ tịch UBND tỉnh)</td><td>14 + 03 ngày</td><td>Khoản 7, 8 Điều 35 NĐ 96/2026</td></tr>
+      <tr><td>Chấp thuận chủ trương đầu tư (Thủ tướng Chính phủ)</td><td>20 + 05 ngày</td><td>Khoản 6, 7 Điều 34 NĐ 96/2026</td></tr>
       <tr><td>Chấp thuận nhà đầu tư</td><td>05 ngày thông báo; 14 + 03 ngày</td><td>Khoản 4 Điều 30, Điều 31 NĐ 96/2026</td></tr>
       <tr><td>IRC — dự án đã có chủ trương / trúng đấu giá, trúng thầu</td><td>05 ngày</td><td>Điều 38 NĐ 96/2026</td></tr>
       <tr><td>IRC — dự án không thuộc diện chủ trương</td><td>10 ngày</td><td>Khoản 3 Điều 39 NĐ 96/2026</td></tr>
       <tr><td>IRC — thủ tục đầu tư đặc biệt</td><td>15 ngày</td><td>Khoản 5 Điều 47 NĐ 96/2026</td></tr>
       <tr><td>Thành lập doanh nghiệp (ERC)</td><td>03 ngày</td><td>Luật Doanh nghiệp</td></tr>
-      <tr><td>Chấp thuận thỏa thuận nhận quyền sử dụng đất; đăng ký biến động</td><td>15 ngày; 15 ngày</td><td>Theo hướng dẫn thủ tục của tỉnh</td></tr>
+      <tr><td>Chấp thuận thỏa thuận nhận quyền sử dụng đất; đăng ký biến động (nhận chuyển nhượng)</td><td>03 + 15 + 05 ngày; 08 ngày (không tính thời gian nộp nghĩa vụ tài chính)</td><td>Mục I Phần VII và Mục II nội dung A Phần V Phụ lục I NĐ 151/2025</td></tr>
       <tr><td>Thông báo thu hồi đất trước khi quyết định</td><td>60 ngày (nông nghiệp) / 120 ngày (phi nông nghiệp)</td><td>Khoản 9 Điều 3 NQ 254/2025/QH15 (theo Sổ tay đất đai) — đến 30/6/2027; sau đó theo Luật Đất đai 2026</td></tr>
-      <tr><td>Thẩm định Báo cáo nghiên cứu khả thi; thẩm định PCCC; kiểm tra nghiệm thu</td><td>16; 06; 12 ngày</td><td>Xem bước 5.2–5.4 Quy trình</td></tr>
+      <tr><td>Thẩm định Báo cáo nghiên cứu khả thi; thẩm định PCCC; kiểm tra nghiệm thu</td><td>12–25 (nhóm B không có công trình cấp I: 16); 06 (hoặc lồng ghép); 12–16 ngày</td><td>Khoản 1 Điều 37 NĐ 217/2026; điểm a khoản 6 Điều 9 NĐ 105/2025, NĐ 347/2026; khoản 4 Điều 27 NĐ 207/2026</td></tr>
     </tbody></table></div>
     <p>Tổng thời gian theo tình huống mẫu: ${hbGo('process', 'Lộ trình mẫu ở tab Quy trình')}.</p>
     <div class="note">Thời hạn theo NĐ 96/2026 giữ nguyên đến khi có nghị định hướng dẫn Luật 24/2026 và Luật 34/2026. Thời hạn thủ tục đất đai, môi trường, PCCC có thể thay đổi khi Luật Đất đai 2026 (01/7/2027), Luật 46/2026 và Luật 42/2026 (01/3/2027) có hiệu lực và có nghị định hướng dẫn.</div>` },
@@ -5852,8 +6091,8 @@ function enTimeline(key) {
       title: 'Indicative timeline — PROJECT OUTSIDE INDUSTRIAL PARKS',
       sub: 'Scenario: a domestic investor builds a processing plant (Group B project, Grade II works) on land acquired by agreement from land users, with land use purpose already suitable for production — <b>not subject to investment policy approval</b>.',
       rows: [
-        ['Provincial People’s Committee approval of the agreement to receive land use rights', 'Department of Agriculture and Environment → Provincial People’s Committee'],
-        ['Notarisation of the contract and registration of changes in land use rights (including 5 days for payment of financial obligations)', 'Land Registration Office'],
+        ['Provincial People’s Committee approval of the agreement to receive land use rights (3 + 15 + 5 days)', 'Department of Agriculture and Environment → Provincial People’s Committee'],
+        ['Notarisation of the contract and registration of changes in land use rights (excluding time for payment of financial obligations)', 'Land Registration Office'],
         ['Environmental registration (filed before construction; no appraisal step)', 'Commune-level or Provincial People’s Committee'],
         ['Master layout plan — only where no detailed plan exists for the site', 'Commune-level People’s Committee'],
         ['Design approval and construction permit for a junction with a provincial road', 'Department of Construction'],
@@ -5931,7 +6170,7 @@ function enOverview() {
 function enProcedure() {
   const steps = [
     ['Initial contact and advisory services', 'Identify the investor’s needs, screen the proposed business lines, and present suitable locations and incentive policies.', 'Advisory service (not an administrative procedure)', 'Department of Finance'],
-    ['Investment procedures and enterprise establishment', 'Determine whether investment policy approval is required, then carry out the corresponding procedures: investment policy approval, enterprise establishment (ERC) and the Investment Registration Certificate (IRC).', '3–38 working days', 'Department of Finance / Economic Zone Management Board'],
+    ['Investment procedures and enterprise establishment', 'Determine whether investment policy approval is required, then carry out the corresponding procedures: investment policy approval, enterprise establishment (ERC) and the Investment Registration Certificate (IRC).', '3–25 working days', 'Department of Finance / Economic Zone Management Board'],
     ['Access to land', 'Two routes, depending on the land source: land allocated or leased by the State, or land acquired by agreement with current land users.', 'Depends on the land source', 'Department of Agriculture and Environment → Provincial People’s Committee'],
     ['Environmental procedures', 'Determine the environmental project group, then carry out an EIA, an environmental permit or an environmental registration as applicable.', 'Before construction', 'Department of Agriculture and Environment / Commune-level People’s Committee'],
     ['Construction and fire safety', 'Planning and infrastructure connection; feasibility study appraisal (after which no construction permit is required), with fire safety design appraisal integrated from 15 September 2026; construction and completion acceptance.', '28–48 working days', 'Department of Construction · Provincial Police · Commune-level People’s Committee'],
@@ -5944,14 +6183,14 @@ function enProcedure() {
     <h3 class="zone-head">Statutory time limits for key procedures</h3>
     <table class="timeline-table en-table"><thead><tr><th>Procedure</th><th>Competent authority</th><th>Time limit</th></tr></thead><tbody>
       <tr><td>Investment policy approval (provincial level)</td><td>Department of Finance → Chairman of the Provincial People’s Committee</td><td class="num">17 days</td></tr>
-      <tr><td>Investment policy approval (Prime Minister)</td><td>Ministry of Finance → Prime Minister</td><td class="num">38 days</td></tr>
+      <tr><td>Investment policy approval (Prime Minister)</td><td>Ministry of Finance → Prime Minister</td><td class="num">25 days</td></tr>
       <tr><td>Enterprise Registration Certificate (ERC)</td><td>Department of Finance</td><td class="num">3 days</td></tr>
       <tr><td>Investment Registration Certificate (IRC)</td><td>Department of Finance / Economic Zone Management Board</td><td class="num">10 days</td></tr>
-      <tr><td>Approval of agreement to receive land use rights</td><td>Provincial People’s Committee</td><td class="num">15 days</td></tr>
+      <tr><td>Approval of agreement to receive land use rights</td><td>Provincial People’s Committee</td><td class="num">23 days</td></tr>
       <tr><td>Feasibility study appraisal (including fire safety design appraisal)</td><td>Department of Construction / Economic Zone Management Board</td><td class="num">16 days</td></tr>
       <tr><td>Completion acceptance inspection (Grade II works)</td><td>Department of Construction / Economic Zone Management Board</td><td class="num">12 days</td></tr>
     </tbody></table>
-    <div class="note">Sources: Law on Investment No. 143/2025/QH15; Decree No. 96/2026/NĐ-CP (Articles 31 and 35); Decree No. 347/2026/NĐ-CP; administrative procedures published by the Provincial People’s Committee. Time limits are counted in working days from receipt of a complete and valid dossier.</div>
+    <div class="note">Sources: Law on Investment No. 143/2025/QH15; Decree No. 96/2026/NĐ-CP (Articles 34, 35, 38 and 39); Decree No. 151/2025/NĐ-CP (land procedures); Decree No. 217/2026/NĐ-CP (Article 37); Decree No. 207/2026/NĐ-CP (Article 27); Decree No. 347/2026/NĐ-CP; administrative procedures published by the Provincial People’s Committee. Time limits are counted in working days from receipt of a complete and valid dossier.</div>
     ${enTimeline('kcn')}${enTimeline('ngoai')}${enTimeline('kcn_ht')}
     <h3 class="zone-head">Upcoming legal changes in 2027</h3>
     <ul class="dash-list en-list">
