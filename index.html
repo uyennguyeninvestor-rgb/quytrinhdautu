@@ -863,6 +863,22 @@
   .zone-table-wrap { overflow-x: auto; margin-top: 10px; }
   .zone-table td { font-size: 13px; }
   .zone-type { font-size: 11px; color: var(--text-muted); }
+  .fill-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 10px 0 8px; }
+  .fill-tile { display: flex; flex-direction: column; gap: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .fill-num { font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .fill-lbl { font-weight: 600; color: var(--text); }
+  .fill-sub { font-size: 12.5px; color: var(--text-muted); }
+  .fill-h { margin: 16px 0 6px; }
+  .fill-table td, .fill-table th { vertical-align: middle; }
+  .fill-table td:first-child { white-space: nowrap; }
+  .fill-note { min-width: 260px; }
+  .fill-cell { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fill-total td { border-top: 2px solid var(--border); font-weight: 600; }
+  .fill-off td { color: var(--text-muted); }
+  .fill-bar { display: inline-block; width: 56px; height: 6px; border-radius: 3px; background: var(--surface-alt); vertical-align: middle; margin-right: 6px; overflow: hidden; }
+  .fill-bar > span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .zone-fill { margin-top: 4px; font-size: 12px; color: var(--accent); font-weight: 600; }
+  .zone-fill.zf-off { color: var(--cat-diaban); }
   .flow-node-subs { font-size: 11px; color: var(--text-muted); }
   .sub-list-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 700; margin: 0 0 8px; }
   .sub-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-bottom: 16px; }
@@ -1302,6 +1318,8 @@
       <b>Dự án trong KCN, CCN, KCX</b> hưởng ưu đãi đầu tư như địa bàn khó khăn; <b>khu kinh tế, khu công nghệ cao</b> như địa bàn đặc biệt khó khăn (khoản 7 Điều 22 NĐ 96/2026). Riêng <b>thuế TNDN</b>: KCN, CCN không thuộc địa bàn ưu đãi thuế TNDN — địa bàn ưu đãi thuế chỉ gồm xã đặc biệt khó khăn, xã khó khăn (khoản 2, 3 Điều 22 NĐ 96/2026), khu kinh tế, khu công nghệ cao (khoản 3 Điều 18 NĐ 320/2025, sửa đổi bởi NĐ 441/2026). Vì vậy dự án trong KCN, CCN hưởng ưu đãi thuế TNDN theo <b>xã/phường nơi đặt dự án</b>; KCN ở xã đặc biệt khó khăn được mức của địa bàn đặc biệt khó khăn. Ngoài ra, dự án nằm trên nhiều xã xác định theo xã có phần lớn diện tích (khoản 6). Nếu cùng lúc đáp ứng nhiều mức, áp dụng mức cao nhất.
       <b>Miễn tiền thuê đất:</b> dự án thông thường theo Điều 39 NĐ 103/2024/NĐ-CP (sđ NĐ 261/2025, 291/2025, 50/2026); dự án xã hội hóa, phi lợi nhuận theo Nghị quyết 56/2026/NQ-HĐND (hiệu lực 05/10/2026). Đất thương mại, dịch vụ và nhà ở thương mại không được miễn, giảm (điểm a khoản 1 Điều 157 Luật Đất đai).
         </div>
+    <h3 class="zone-head" id="fillHead">Tình hình lấp đầy khu công nghiệp, cụm công nghiệp đang hoạt động</h3>
+    <div id="fillPanel"></div>
     <h3 class="zone-head">Khu kinh tế, khu công nghiệp, cụm công nghiệp theo Quy hoạch tỉnh</h3>
     <p class="process-intro" style="margin-top:0;">Danh mục theo <b>Quyết định 1410/QĐ-UBND ngày 13/5/2026</b> phê duyệt điều chỉnh Quy hoạch tỉnh Đồng Tháp (Phụ lục II, III, IV). Gõ tên khu, cụm hoặc xã/phường để tìm vị trí, diện tích, tình trạng và mức ưu đãi địa bàn.</p>
     <div class="search-row">
@@ -1323,7 +1341,7 @@
 
   <footer>
     <div><b style="color:var(--text)">Lưu ý:</b> Nội dung tóm tắt phục vụ tra cứu nhanh, kết quả chỉ để tham khảo và không thay thế văn bản trả lời của cơ quan nhà nước có thẩm quyền; dựa trên Luật Đầu tư số 143/2025/QH15 (hiệu lực 01/3/2026), Nghị định 96/2026/NĐ-CP và các văn bản liên quan. Bấm vào mã điều luật để xem trích dẫn ngay trên trang; toàn văn văn bản là bản PDF lưu kèm trang web (bản chính thức tải từ vanban.chinhphu.vn, Công báo hoặc bản do Sở cung cấp). Trước khi áp dụng vào hồ sơ, quyết định hoặc tư vấn nhà đầu tư, vẫn cần đối chiếu văn bản gốc vì các nghị định, thông tư hướng dẫn chi tiết có thể tiếp tục được sửa đổi.</div>
-    <div>Cập nhật lần cuối: 24/12/2026</div>
+    <div>Cập nhật lần cuối: 25/12/2026</div>
   </footer>
 </div>
 
@@ -2609,6 +2627,78 @@ const DATA = [
     `
   },
   {
+    id: "kh-1033-2026-dt",
+    cat: "lienquan",
+    parentLaw: "nd-35-2022",
+    parentLabel: "Văn bản địa phương (Đồng Tháp) áp dụng",
+    code: "Kế hoạch 1033/KH-UBND (01/7/2026)",
+    url: "docs/dong-thap-kh-1033-2026-phat-trien-kcn.pdf",
+    title: "Đồng Tháp — triển khai phát triển các khu công nghiệp giai đoạn 2026–2030 (kèm tỷ lệ lấp đầy từng KCN)",
+    date: "UBND tỉnh ban hành 01/7/2026 — căn cứ QĐ 1410/QĐ-UBND (13/5/2026)",
+    summary: "6 KCN đang hoạt động lấp đầy bình quân 93,14% (đã cho thuê 744,96/799,83 ha đất công nghiệp); 4 KCN đang đầu tư xây dựng (1.113,76 ha); 14 KCN ưu tiên kêu gọi đầu tư (3.799 ha). Đến 2030 phát triển thêm 18 KCN mới, khoảng 4.912,76 ha.",
+    body: `
+      <h4>1. KCN đang hoạt động (Phụ lục 1)</h4>
+      <ul>
+        <li>Tỷ lệ lấp đầy: <b>Trần Quốc Toản, Tân Hương, Mỹ Tho 100%</b>; Sông Hậu 97,97%; Sa Đéc 94,15%; Long Giang 87,9%.</li>
+        <li>Đất công nghiệp còn chưa cho thuê <b>54,87 ha</b>: Long Giang 47,75 ha, Sa Đéc 6,06 ha, Sông Hậu 1,06 ha. Kế hoạch ghi nhận phần đất còn lại đa số nhỏ, manh mún, khó kêu gọi dự án quy mô lớn.</li>
+        <li>Thu hút 182 dự án (102 FDI, 80 DDI). Vốn đăng ký: phần thân Kế hoạch ghi lũy kế 90.650,02 tỷ đồng, Phụ lục 1 cộng 90.847,76 tỷ đồng.</li>
+      </ul>
+      <h4>2. KCN đang đầu tư xây dựng (4 KCN, 1.113,76 ha)</h4>
+      <ul>
+        <li><b>Bình Đông</b> (phường Sơn Qui): đang bồi thường, giải phóng mặt bằng; dự kiến hoạt động năm 2028.</li>
+        <li><b>Tân Phước 1</b> (xã Tân Phước 3): giai đoạn 1 là 360 ha, đã thu hồi 341/358,92 ha (95%); dự kiến hoạt động năm 2028. UBND tỉnh đã chấp thuận chủ trương giao thêm 110 ha cho giai đoạn 2.</li>
+        <li><b>Tân Kiều</b> (xã Tháp Mười): đã san lấp toàn bộ, hạ tầng bên trong chưa xây dựng do chủ đầu tư khó khăn tài chính; dự kiến hoạt động năm 2029.</li>
+        <li><b>Dịch vụ dầu khí Soài Rạp</b> (xã Gia Thuận): dự kiến lựa chọn nhà đầu tư hạ tầng năm 2026, xây dựng năm 2027, hoạt động năm 2028.</li>
+      </ul>
+      <h4>3. 14 KCN ưu tiên kêu gọi đầu tư (3.799 ha)</h4>
+      <ul>
+        <li>Đã có quy hoạch phân khu: <b>Tân Phước 2</b> (đã có nhà đầu tư đăng ký, dự kiến chấp thuận chủ trương năm 2026, hoạt động năm 2029) và <b>Cao Lãnh III</b>.</li>
+        <li>Lập quy hoạch năm 2026, dự kiến hoạt động năm 2030: Mỹ Phước, Tân Phước 3, Gò Công, Tân Phước 4, Tân Phước 5, Lai Vung.</li>
+        <li>Lập quy hoạch, kêu gọi đầu tư năm 2027: Tân Phước 6, 7, 8, 9, 10 và Hòa Tân.</li>
+      </ul>
+      <div class="note">Bảng lấp đầy từng KCN, CCN (đất còn trống, số dự án, vốn) ở tab <b>"Ưu đãi theo địa bàn (Đồng Tháp)"</b>, mục <b>Tình hình lấp đầy</b>. Bản PDF là bản sao y điện tử của văn bản đã ban hành.</div>
+    `,
+    legal: [
+      { ref: "Mục II.1 Kế hoạch 1033/KH-UBND ngày 01/7/2026", url: "docs/dong-thap-kh-1033-2026-phat-trien-kcn.pdf", detail: "Số KCN đang hoạt động, diện tích đã cho thuê và tỷ lệ lấp đầy bình quân 93,14%.", quote: "Hiện nay, toàn tỉnh có 06 KCN đang hoạt động gồm: KCN Sa Đéc, KCN Trần Quốc Toản, KCN Sông Hậu, KCN Mỹ Tho, KCN Tân Hương, KCN Long Giang, với tổng diện tích quy hoạch là 1.070 ha, diện tích đất đã cho thuê 744,96 ha/799,83 ha đất công nghiệp, tỷ lệ lấp đầy bình quân các KCN là 93,14%. Đến nay, các KCN này đã thu hút được 182 dự án (có 102 dự án FDI và 80 dự án DDI), lũy kế tổng vốn đầu tư là 90.650,02 tỷ đồng (Kèm theo Phụ lục 1)." }
+    ]
+  },
+  {
+    id: "kh-1032-2026-dt",
+    cat: "lienquan",
+    parentLaw: "nd-32-2024-ccn",
+    parentLabel: "Văn bản địa phương (Đồng Tháp) áp dụng",
+    code: "Kế hoạch 1032/KH-UBND (01/7/2026)",
+    url: "docs/dong-thap-kh-1032-2026-phat-trien-ccn.pdf",
+    title: "Đồng Tháp — triển khai phát triển cụm công nghiệp giai đoạn 2026–2030 (kèm tỷ lệ lấp đầy từng CCN)",
+    date: "UBND tỉnh ban hành 01/7/2026 — Sở Công Thương theo dõi, tổng hợp",
+    summary: "17 CCN đang hoạt động (578,12 ha) lấp đầy bình quân khoảng 71,34%, phấn đấu 100% năm 2027; 5 CCN đang làm thủ tục, xây dựng hạ tầng (242,9 ha); 17 CCN ưu tiên thu hút đầu tư (1.160,14 ha), phấn đấu thành lập mới tối thiểu 08 CCN.",
+    body: `
+      <h4>1. CCN đang hoạt động (Phụ lục 1)</h4>
+      <ul>
+        <li><b>9 CCN lấp đầy 100%:</b> Cái Tàu Hạ - An Nhơn, Vàm Cống, Bắc Sông Xáng, Cần Lố, Bình Thành, Phong Mỹ, Phú Cường, Trung An, An Thạnh.</li>
+        <li><b>Còn đất cho thuê:</b> Quảng Khánh 86,84% (giai đoạn 1), Tân Mỹ Chánh 84,07%, Mỹ Hiệp 82,01%, Gia Thuận 1 75,76%, Tân Lập 45,85%, Trường Xuân 40,03%; Gia Thuận 2 hạ tầng xong nhưng chưa có dự án thứ cấp (dự kiến lấp đầy năm 2028).</li>
+        <li>CCN Tân Dương (16,6 ha) dừng hoạt động.</li>
+        <li>126 dự án (17 FDI, 109 DDI), vốn đăng ký khoảng 207,9 triệu USD và 14.481 tỷ đồng, khoảng 34.600 lao động.</li>
+      </ul>
+      <h4>2. CCN đang làm thủ tục, xây dựng hạ tầng (Phụ lục 1, mục II — 242,9 ha)</h4>
+      <ul>
+        <li>Thạnh Tân (50 ha, xã Tân Phước 2): dự kiến vận hành quý IV/2026.</li>
+        <li>Tiểu thủ công nghiệp (50 ha, phường Mỹ Ngãi): quý IV/2027.</li>
+        <li>Định An (49,9 ha, xã Lai Vung) và Mỹ Phước Tây (50 ha, phường Mỹ Phước Tây): quý II/2028.</li>
+        <li>An Hòa (43 ha, phường Hồng Ngự): quý III/2028.</li>
+      </ul>
+      <h4>3. Thu hút đầu tư mới (Phụ lục 2)</h4>
+      <ul>
+        <li>17 CCN ưu tiên thu hút đầu tư, tổng 1.160,14 ha: Tân Đông, Gia Thuận 3, Gáo Lồng Đèn, Phú Tân, Mỹ Lợi, Tân Lập 1, Hưng Thạnh 1, Gia Thuận 4, Long Bình, Mỹ Hạnh Trung, Tịnh Mỹ, Tân Thạnh, Bình Hưng, Thanh Bình, Ba Sao, Thường Phước, Tân Nghĩa.</li>
+        <li>Phấn đấu thành lập mới tối thiểu 08 CCN (khoảng 552 ha); nhu cầu vốn hạ tầng khoảng 4.200 tỷ đồng, chưa gồm bồi thường, giải phóng mặt bằng.</li>
+      </ul>
+      <div class="note"><b>Lưu ý:</b> CCN Tân Lập 1 và CCN Hưng Thạnh 1 trong danh mục ưu tiên đã được Nghị quyết 79/NQ-HĐND (23/11/2026) đề nghị đưa ra khỏi quy hoạch — chờ Chủ tịch UBND tỉnh phê duyệt điều chỉnh. Bản PDF là bản sao y điện tử của văn bản đã ban hành.</div>
+    `,
+    legal: [
+      { ref: "Mục II.1 Kế hoạch 1032/KH-UBND ngày 01/7/2026", url: "docs/dong-thap-kh-1032-2026-phat-trien-ccn.pdf", detail: "17 CCN đang hoạt động, tỷ lệ lấp đầy bình quân khoảng 71,34%; mục tiêu 100% năm 2027.", quote: "Đến nay, tỉnh có 17 CCN đã đi vào hoạt động với diện tích khoảng 578,12 ha. Tỷ lệ lấp đầy bình quân đạt khoảng 71,34%; các CCN đã thu hút 126 dự án đầu tư (17 dự án FDI và 109 dự án DDI), tổng vốn đầu tư đăng ký đạt khoảng 207,9 triệu USD và 14.481 tỷ đồng, giải quyết việc làm khoảng 34.600 lao động. Đẩy nhanh tiến độ hoàn thành hạ tầng kỹ thuật CCN Trường Xuân, CCN Tân Lập; đến năm 2027, phấn đấu đạt 100% tỷ lệ lấp đầy diện tích đất công nghiệp đối với các CCN đang hoạt động." }
+    ]
+  },
+  {
     id: "qd-1410-2026-dt",
     cat: "lienquan",
     code: "Quyết định 1410/QĐ-UBND (13/5/2026)",
@@ -2961,10 +3051,10 @@ const LAW_FIELDS = [
   { id: "doanh-nghiep", label: "Luật Doanh nghiệp", ids: ["luat-doanh-nghiep", "dt-nq-80-2026", "dt-nq-34-2026"] },
   { id: "thue", label: "Luật Thuế (TNDN, xuất nhập khẩu)", ids: ["luat-thue-tndn", "luat-33-2026", "nd-320-2025", "uu-dai-thue-nk-khauhao", "khau-hao-nhanh"] },
   { id: "dau-tu-cong-ppp", label: "Luật Đầu tư công & PPP", ids: ["luat-dau-tu-cong", "luat-ppp", "nd-377-2026"] },
-  { id: "kcn", label: "Khu công nghiệp, cụm công nghiệp", ids: ["nd-35-2022", "nd-32-2024-ccn", "dt-qd-78-2026", "dt-nq-57-2026"] },
+  { id: "kcn", label: "Khu công nghiệp, cụm công nghiệp", ids: ["nd-35-2022", "nd-32-2024-ccn", "dt-qd-78-2026", "kh-1033-2026-dt", "kh-1032-2026-dt", "dt-nq-57-2026"] },
   { id: "quy-hoach", label: "Luật Quy hoạch (Quy hoạch tỉnh)", ids: ["qd-1410-2026-dt", "nq-79-2026-dt"] }
 ];
-const LOCAL_IDS = new Set(["dt-nq-91-2026", "dt-nq-71-2026", "dt-qd-73-2026", "dt-qd-74-2026", "dt-qd-85-2026", "dt-qd-86-2026", "dt-qd-100-2026", "dt-nq-74-2026", "dt-nq-43-2026-ct", "dt-qd-78-2026", "dt-nq-57-2026", "dt-nq-80-2026", "dt-nq-34-2026", "nq-56-2026-dt", "nq-40-46-2026-dt", "dt-nha-o-xa-hoi", "qd-1410-2026-dt", "dt-qd-72-2026", "so-tay-dau-tu", "nq-79-2026-dt"]);
+const LOCAL_IDS = new Set(["dt-nq-91-2026", "dt-nq-71-2026", "dt-qd-73-2026", "dt-qd-74-2026", "dt-qd-85-2026", "dt-qd-86-2026", "dt-qd-100-2026", "dt-nq-74-2026", "dt-nq-43-2026-ct", "dt-qd-78-2026", "dt-nq-57-2026", "dt-nq-80-2026", "dt-nq-34-2026", "nq-56-2026-dt", "nq-40-46-2026-dt", "dt-nha-o-xa-hoi", "qd-1410-2026-dt", "dt-qd-72-2026", "so-tay-dau-tu", "nq-79-2026-dt", "kh-1033-2026-dt", "kh-1032-2026-dt"]);
 const FIELD_INDEX = new Map();
 LAW_FIELDS.forEach((f, i) => f.ids.forEach(id => FIELD_INDEX.set(id, i)));
 const fieldIdxOf = item => FIELD_INDEX.has(item.id) ? FIELD_INDEX.get(item.id) : LAW_FIELDS.length;
@@ -2983,12 +3073,12 @@ const STATUS = {
   "khau-hao-nhanh": "suadoi", "luat-dau-thau": "suadoi", "nd-214-2025": "suadoi", "nd-349-2026": "hieuluc", "tt-dau-thau-mau": "hieuluc",
   "nd-274-2026": "hieuluc", "nq-40-46-2026-dt": "hieuluc", "luat-kd-bds": "suadoi", "nd-96-2024-bds": "suadoi", "luat-nha-o": "suadoi",
   "nd-95-100-2024": "suadoi", "nq-201-2025": "hieuluc", "dt-nha-o-xa-hoi": "hieuluc", "luat-dau-gia": "suadoi", "nd-172-2024": "hieuluc",
-  "nd-35-2022": "hieuluc", "nd-32-2024-ccn": "suadoi", "luat-pccc": "suadoi", "luat-ppp": "suadoi", "nd-377-2026": "hieuluc", "qd-1410-2026-dt": "hieuluc", "nq-79-2026-dt": "hieuluc",
+  "nd-35-2022": "hieuluc", "nd-32-2024-ccn": "suadoi", "luat-pccc": "suadoi", "luat-ppp": "suadoi", "nd-377-2026": "hieuluc", "qd-1410-2026-dt": "hieuluc", "nq-79-2026-dt": "hieuluc", "kh-1033-2026-dt": "hieuluc", "kh-1032-2026-dt": "hieuluc",
   "nq-254-2025": "hieuluc", "nd-151-2025": "suadoi", "dt-qd-72-2026": "hieuluc", "nq-66-3-2025": "het", "so-tay-dau-tu": "thamkhao", "tt-55-2026": "hieuluc", "nd-393-2026": "hieuluc", "luat-dat-dai-2026": "sap", "luat-dau-thau-2026": "sap", "luat-nha-o-2026": "sap", "luat-kd-bds-2026": "sap", "luat-bvmt-2026": "sap",
   "luat-33-2026": "sap", "luat-dau-gia-2026": "sap"
 };
 const STATUS_LABEL = { hieuluc: "Còn hiệu lực", suadoi: "Đã sửa đổi", sap: "Sắp có hiệu lực", het: "Hết hiệu lực", thamkhao: "Tài liệu tổng hợp" };
-const STATUS_NOTE = { "qd-1410-2026-dt": "Đang áp dụng — sắp điều chỉnh theo NQ 79/NQ-HĐND", "nq-79-2026-dt": "Hiệu lực 23/11/2026 — chờ Chủ tịch UBND tỉnh phê duyệt", "luat-24-2026": "Sắp có hiệu lực 01/3/2027", "luat-34-2026": "Hiệu lực 31/3/2027", "luat-pccc": "Sửa đổi bởi Luật 42/2026/QH16 từ 01/3/2027", "luat-dat-dai": "Áp dụng đến 30/6/2027 — thay bằng Luật 47/2026/QH16", "luat-dat-dai-2026": "Hiệu lực 01/7/2027", "luat-dau-thau-2026": "Hiệu lực 01/3/2027", "luat-nha-o-2026": "Hiệu lực 01/7/2027", "luat-kd-bds-2026": "Hiệu lực 01/7/2027", "luat-bvmt-2026": "Hiệu lực 01/3/2027", "luat-nha-o": "Áp dụng đến 30/6/2027 — thay bằng Luật 56/2026/QH16", "luat-kd-bds": "Áp dụng đến 30/6/2027 — thay bằng Luật 48/2026/QH16", "luat-bvmt": "Sửa đổi bởi Luật 46/2026/QH16 từ 01/3/2027", "nq-201-2025": "Hết hiệu lực 01/7/2027", "luat-dau-thau": "Áp dụng đến 28/02/2027 — thay bằng Luật 60/2026/QH16", "nq-254-2025": "Hết hiệu lực 01/7/2027", "nq-66-3-2025": "Hết áp dụng (QH sử dụng đất quốc gia đã điều chỉnh)", "nd-393-2026": "Hiệu lực từ 05/12/2026 — thay NĐ 219/2025", "luat-2025": "Còn hiệu lực — có 2 luật sửa đổi (01/3 và 31/3/2027)", "luat-33-2026": "Sắp có hiệu lực 01/01/2027", "luat-dau-gia": "Áp dụng đến 30/6/2027 — có luật mới 29/2026", "luat-dau-gia-2026": "Sắp có hiệu lực 01/7/2027" };
+const STATUS_NOTE = { "kh-1033-2026-dt": "Đang triển khai", "kh-1032-2026-dt": "Đang triển khai", "qd-1410-2026-dt": "Đang áp dụng — sắp điều chỉnh theo NQ 79/NQ-HĐND", "nq-79-2026-dt": "Hiệu lực 23/11/2026 — chờ Chủ tịch UBND tỉnh phê duyệt", "luat-24-2026": "Sắp có hiệu lực 01/3/2027", "luat-34-2026": "Hiệu lực 31/3/2027", "luat-pccc": "Sửa đổi bởi Luật 42/2026/QH16 từ 01/3/2027", "luat-dat-dai": "Áp dụng đến 30/6/2027 — thay bằng Luật 47/2026/QH16", "luat-dat-dai-2026": "Hiệu lực 01/7/2027", "luat-dau-thau-2026": "Hiệu lực 01/3/2027", "luat-nha-o-2026": "Hiệu lực 01/7/2027", "luat-kd-bds-2026": "Hiệu lực 01/7/2027", "luat-bvmt-2026": "Hiệu lực 01/3/2027", "luat-nha-o": "Áp dụng đến 30/6/2027 — thay bằng Luật 56/2026/QH16", "luat-kd-bds": "Áp dụng đến 30/6/2027 — thay bằng Luật 48/2026/QH16", "luat-bvmt": "Sửa đổi bởi Luật 46/2026/QH16 từ 01/3/2027", "nq-201-2025": "Hết hiệu lực 01/7/2027", "luat-dau-thau": "Áp dụng đến 28/02/2027 — thay bằng Luật 60/2026/QH16", "nq-254-2025": "Hết hiệu lực 01/7/2027", "nq-66-3-2025": "Hết áp dụng (QH sử dụng đất quốc gia đã điều chỉnh)", "nd-393-2026": "Hiệu lực từ 05/12/2026 — thay NĐ 219/2025", "luat-2025": "Còn hiệu lực — có 2 luật sửa đổi (01/3 và 31/3/2027)", "luat-33-2026": "Sắp có hiệu lực 01/01/2027", "luat-dau-gia": "Áp dụng đến 30/6/2027 — có luật mới 29/2026", "luat-dau-gia-2026": "Sắp có hiệu lực 01/7/2027" };
 function statusPill(item) {
   const st = STATUS[item.id] || 'thamkhao';
   return `<span class="status st-${st}">${STATUS_NOTE[item.id] || STATUS_LABEL[st]}</span>`;
@@ -4297,6 +4387,79 @@ communeSearchInput.addEventListener('input', renderIncentives);
 renderIncentives();
 
 const DT_ZONES = [{"t": "KKT", "n": "Khu kinh tế cửa khẩu tỉnh Đồng Tháp", "x": "Toàn bộ xã Thường Phước, phường Hồng Ngự, phường Thường Lạc; một phần xã Tân Hồng, Tân Hộ Cơ, Tân Thành, phường An Bình", "ha": "31.936", "s": "Đã thành lập (QĐ 191/2001, 166/2008/QĐ-TTg)", "g": "K"}, {"t": "KKT", "n": "Khu kinh tế ven biển Gò Công", "x": "Toàn bộ xã Gia Thuận, Tân Điền; một phần xã Tân Đông, Gò Công Đông, Tân Phú Đông", "ha": "26.700", "s": "Dự kiến (Phụ lục II QĐ 1410)", "g": "K"}, {"t": "KCN", "n": "KCN Mỹ Tho", "x": "Phường Trung An", "ha": "80,9", "s": "Đang hoạt động", "g": "A"}, {"t": "KCN", "n": "KCN Tân Hương", "x": "Xã Tân Hương", "ha": "197,3", "s": "Đang hoạt động", "g": "A"}, {"t": "KCN", "n": "KCN Long Giang", "x": "Xã Tân Phước 3", "ha": "540", "s": "Đang hoạt động", "g": "A"}, {"t": "KCN", "n": "KCN Sa Đéc", "x": "Phường Sa Đéc", "ha": "132", "s": "Đang hoạt động", "g": "A"}, {"t": "KCN", "n": "KCN Trần Quốc Toản", "x": "Phường Mỹ Ngãi", "ha": "56,3", "s": "Đang hoạt động", "g": "A"}, {"t": "KCN", "n": "KCN Sông Hậu", "x": "Xã Lai Vung", "ha": "63,5", "s": "Đang hoạt động", "g": "A"}, {"t": "KCN", "n": "KCN Tân Kiều", "x": "Xã Tháp Mười", "ha": "148,7", "s": "Đang đầu tư xây dựng", "g": "A"}, {"t": "KCN", "n": "KCN Bình Đông", "x": "Phường Sơn Qui", "ha": "210,06", "s": "Đang bồi thường GPMB", "g": "A"}, {"t": "KCN", "n": "KCN Tân Phước 1", "x": "Xã Tân Phước 3", "ha": "470", "s": "Đang bồi thường GPMB", "g": "A"}, {"t": "KCN", "n": "KCN Dịch vụ dầu khí Soài Rạp", "x": "Xã Gia Thuận", "ha": "285", "s": "Các KCN đang đầu tư xây dựng", "g": "A"}, {"t": "KCN", "n": "KCN Cao Lãnh III", "x": "Xã Bình Hàng Trung", "ha": "94", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Tân Phước 2", "x": "Xã Tân Phước 3", "ha": "300", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Tân Phước 3", "x": "Xã Hưng Thạnh", "ha": "450", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Tân Phước 4", "x": "Xã Hưng Thạnh", "ha": "440", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Tân Phước 5", "x": "Xã Tân Phước 3", "ha": "270", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Tân Phước 6", "x": "Xã Tân Phước 3", "ha": "140", "s": "Ưu tiên kêu gọi đầu tư — NQ 79/NQ-HĐND (23/11/2026): đề nghị nâng lên 255 ha; chờ Chủ tịch UBND tỉnh phê duyệt điều chỉnh quy hoạch", "g": "B"}, {"t": "KCN", "n": "KCN Tân Phước 7", "x": "Xã Tân Phước 3", "ha": "450", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Tân Phước 8", "x": "Xã Hưng Thạnh", "ha": "300", "s": "Ưu tiên kêu gọi đầu tư — NQ 79/NQ-HĐND (23/11/2026): đề nghị nâng lên 355 ha; chờ Chủ tịch UBND tỉnh phê duyệt điều chỉnh quy hoạch", "g": "B"}, {"t": "KCN", "n": "KCN Tân Phước 9", "x": "Xã Tân Phước 1", "ha": "185", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Tân Phước 10", "x": "Xã Tân Phước 1", "ha": "330", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Lai Vung", "x": "Xã Lai Vung", "ha": "250", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Gò Công", "x": "Xã Gia Thuận", "ha": "200", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Mỹ Phước", "x": "Xã Tân Phước 1", "ha": "200", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Hòa Tân", "x": "Xã Tân Nhuận Đông", "ha": "190", "s": "Ưu tiên kêu gọi đầu tư", "g": "B"}, {"t": "KCN", "n": "KCN Tân Mỹ", "x": "Xã Mỹ An Hưng", "ha": "200", "s": "Dự kiến mở mới khi đủ điều kiện", "g": "C"}, {"t": "KCN", "n": "KCN Sông Hậu 3", "x": "Xã Lai Vung", "ha": "300", "s": "Dự kiến mở mới khi đủ điều kiện", "g": "C"}, {"t": "KCN", "n": "KCN Tân Phước 11", "x": "Xã Tân Phước 1", "ha": "220", "s": "Dự kiến mở mới khi đủ điều kiện", "g": "C"}, {"t": "KCN", "n": "KCN Tân Phước 12", "x": "Xã Tân Phước 3", "ha": "170", "s": "Dự kiến mở mới khi đủ điều kiện — NQ 79/NQ-HĐND (23/11/2026): đưa ra khỏi danh mục; chờ Chủ tịch UBND tỉnh phê duyệt điều chỉnh quy hoạch", "g": "C"}, {"t": "KCN", "n": "KCN Tân Phước 13", "x": "Xã Tân Phước 1", "ha": "177", "s": "Dự kiến mở mới khi đủ điều kiện — NQ 79/NQ-HĐND (23/11/2026): đổi tên thành KCN Tân Phước 12; chờ Chủ tịch UBND tỉnh phê duyệt điều chỉnh quy hoạch", "g": "C"}, {"t": "KCN", "n": "KCN Cao Lãnh II", "x": "Xã Mỹ Hiệp", "ha": "200", "s": "Dự kiến mở mới khi đủ điều kiện", "g": "C"}, {"t": "KCN", "n": "KCN Phú Tân", "x": "Xã Tân Phú Đông", "ha": "225", "s": "Dự kiến mở mới khi đủ điều kiện", "g": "C"}, {"t": "KCN", "n": "KCN Lấp Vò", "x": "Xã Lấp Vò", "ha": "202", "s": "Dự kiến mở mới khi đủ điều kiện", "g": "C"}, {"t": "KCN", "n": "KCN Thường Phước", "x": "Xã Thường Phước", "ha": "500", "s": "Triển khai lập quy hoạch phân khu KCN sau khi quy hoạch chung Khu kinh tế cửa khẩu đến năm 2045 được duyệt", "g": "C"}, {"t": "KCN", "n": "KCN Bình Thạnh", "x": "Phường Hồng Ngự", "ha": "150", "s": "Dự kiến mở mới khi đủ điều kiện", "g": "C"}, {"t": "KCN", "n": "KCN Dinh Bà", "x": "Xã Tân Hộ Cơ", "ha": "300", "s": "Dự kiến mở mới khi đủ điều kiện", "g": "C"}, {"t": "CCN", "n": "CCN Cái Tàu Hạ - An Nhơn", "x": "Xã Phú Hựu", "ha": "41,4", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Vàm Cống", "x": "Xã Lấp Vò", "ha": "18,7", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Bắc Sông Xáng", "x": "Xã Lấp Vò", "ha": "15,4", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Trường Xuân", "x": "Xã Trường Xuân", "ha": "93,1", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Cần Lố", "x": "Phường Mỹ Trà", "ha": "15", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Bình Thành", "x": "Xã Bình Thành", "ha": "49,3", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Phong Mỹ", "x": "Xã Phong Mỹ", "ha": "5,5", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Mỹ Hiệp", "x": "Xã Mỹ Hiệp", "ha": "58", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Phú Cường", "x": "Xã Phú Cường", "ha": "14,5", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Quảng Khánh", "x": "Phường Mỹ Trà", "ha": "50", "s": "Hoàn thành hạ tầng, đưa vào hoạt động giai đoạn 1, diện tích 16,78 ha. Giai đoạn 2 diện tích 33,2 ha", "g": "A"}, {"t": "CCN", "n": "CCN Tân Lập", "x": "Xã Tân Nhuận Đông", "ha": "49,6", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Trung An", "x": "Phường Trung An", "ha": "17,46", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Tân Mỹ Chánh", "x": "Phường Mỹ Phong", "ha": "23,57", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN An Thạnh", "x": "Xã Cái Bè", "ha": "9,99", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Gia Thuận 1", "x": "Xã Gia Thuận", "ha": "50", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Gia Thuận 2", "x": "Xã Gia Thuận", "ha": "50", "s": "Đang hoạt động", "g": "A"}, {"t": "CCN", "n": "CCN Tân Dương", "x": "Xã Tân Dương", "ha": "16,6", "s": "Chưa đầu tư hoàn thiện", "g": "A"}, {"t": "CCN", "n": "CCN Định An", "x": "Xã Lai Vung", "ha": "49,9", "s": "Đang làm thủ tục đầu tư, xây dựng hạ tầng", "g": "B"}, {"t": "CCN", "n": "CCN An Hòa", "x": "Phường Hồng Ngự", "ha": "43", "s": "Đang làm thủ tục đầu tư, xây dựng hạ tầng", "g": "B"}, {"t": "CCN", "n": "CCN Tiểu thủ CN", "x": "Phường Mỹ Ngãi", "ha": "50", "s": "Đang làm thủ tục đầu tư, xây dựng hạ tầng", "g": "B"}, {"t": "CCN", "n": "CCN Mỹ Phước Tây", "x": "Phường Mỹ Phước Tây", "ha": "50", "s": "Đang làm thủ tục đầu tư, xây dựng hạ tầng", "g": "B"}, {"t": "CCN", "n": "CCN Thạnh Tân", "x": "Xã Tân Phước 2", "ha": "50", "s": "Đang làm thủ tục đầu tư, xây dựng hạ tầng", "g": "B"}, {"t": "CCN", "n": "CCN Tân Thạnh", "x": "Xã Tân Thạnh", "ha": "74", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Vĩnh Thới", "x": "Xã Phong Hòa", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Phú Hiệp", "x": "Xã Tam Nông", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Tân Lập 2", "x": "Xã Tân Nhuận Đông", "ha": "50", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Phong Hòa", "x": "Xã Phong Hòa", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Phú Thành A", "x": "Xã Phú Thọ", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Tân Phước", "x": "Xã An Phước", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Bình Hưng", "x": "Phường Hồng Ngự", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Hòa Bình", "x": "Xã Phú Cường", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Phương Thịnh", "x": "Xã Phương Thịnh", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Mỹ Thọ", "x": "Xã Mỹ Thọ", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Mỹ Hạnh Đông", "x": "Xã Tân Phú", "ha": "50", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Mỹ Lợi", "x": "Phường Sơn Qui", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Bình Xuân", "x": "Phường Bình Xuân", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN An Cư", "x": "Xã Hội Cư", "ha": "50", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Phước Lập", "x": "Xã Tân Phước 3", "ha": "60", "s": "Kêu gọi đầu tư (chưa thành lập) — NQ 79/NQ-HĐND (23/11/2026): đưa ra khỏi danh mục; chờ Chủ tịch UBND tỉnh phê duyệt điều chỉnh quy hoạch", "g": "B"}, {"t": "CCN", "n": "CCN Vĩnh Hựu", "x": "Xã Vĩnh Hựu", "ha": "70", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Phú Tân", "x": "Xã Tân Phú Đông", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Thạnh Hòa", "x": "Xã Tân Phước 2", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Phước Trung", "x": "Xã Tân Hòa", "ha": "75", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Mỹ Phước Tây 2", "x": "Phường Mỹ Phước Tây", "ha": "50", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Mỹ Hạnh Trung", "x": "Phường Mỹ Phước Tây", "ha": "50", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Thạnh Phú", "x": "Xã Thạnh Phú", "ha": "50", "s": "Kêu gọi đầu tư (chưa thành lập)", "g": "B"}, {"t": "CCN", "n": "CCN Gia Thuận 1 (mở rộng)", "x": "Xã Gia Thuận", "ha": "25", "s": "Đề xuất mở rộng thêm khi đủ điều kiện", "g": "C"}, {"t": "CCN", "n": "CCN Gia Thuận 2 (mở rộng)", "x": "Xã Gia Thuận", "ha": "13,5", "s": "Đề xuất mở rộng thêm khi đủ điều kiện", "g": "C"}, {"t": "CCN", "n": "CCN Thạnh Tân (mở rộng)", "x": "xã Tân Phước 2", "ha": "25", "s": "Đề xuất mở rộng thêm khi đủ điều kiện", "g": "C"}, {"t": "CCN", "n": "CCN Bình Hiệp", "x": "Xã Lấp Vò", "ha": "64,5", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Tân Nghĩa", "x": "Phường Mỹ Ngãi", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Phú Thành", "x": "Xã An Hòa", "ha": "50", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Hưng Thạnh 1", "x": "Xã Hưng Thạnh", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch — NQ 79/NQ-HĐND (23/11/2026): đưa ra khỏi danh mục; chờ Chủ tịch UBND tỉnh phê duyệt điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Hưng Thạnh 2", "x": "Xã Hưng Thạnh", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Thường Phước", "x": "Xã Thường Phước", "ha": "68,5", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Thanh Bình", "x": "Xã Thanh Bình", "ha": "70", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Long Bình", "x": "Xã Long Bình", "ha": "70", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Tân Đông", "x": "Xã Tân Đông", "ha": "70", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Tân Dương 2", "x": "Xã Tân Dương", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Gia Thuận 3", "x": "Xã Gia Thuận", "ha": "70", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Gia Thuận 4", "x": "Xã Gia Thuận", "ha": "37", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Ba Sao", "x": "Xã Ba Sao", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Mỹ Trà", "x": "Phường Mỹ Trà", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Tân Điền", "x": "Xã Tân Điền", "ha": "65", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Tân Lập 1", "x": "Xã Tân Phước 3", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch — NQ 79/NQ-HĐND (23/11/2026): đưa ra khỏi danh mục; chờ Chủ tịch UBND tỉnh phê duyệt điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Thạnh Mỹ", "x": "Xã Tân Phước 1", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Phú Hựu", "x": "Xã Phú Hựu", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Tịnh Mỹ", "x": "Phường Cao Lãnh", "ha": "50,64", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Gáo Lồng Đèn", "x": "Xã Tân Hồng", "ha": "75", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}, {"t": "CCN", "n": "CCN Thống Nhất", "x": "Xã Tân Hồng", "ha": "50", "s": "Bổ sung mới tại kỳ điều chỉnh quy hoạch", "g": "C"}];
+/* ---- Tỷ lệ lấp đầy KCN, CCN đang hoạt động — KH 1033/KH-UBND và 1032/KH-UBND ngày 01/7/2026 ---- */
+const Q_FILL_KCN = "Hiện nay, toàn tỉnh có 06 KCN đang hoạt động gồm: KCN Sa Đéc, KCN Trần Quốc Toản, KCN Sông Hậu, KCN Mỹ Tho, KCN Tân Hương, KCN Long Giang, với tổng diện tích quy hoạch là 1.070 ha, diện tích đất đã cho thuê 744,96 ha/799,83 ha đất công nghiệp, tỷ lệ lấp đầy bình quân các KCN là 93,14%. Đến nay, các KCN này đã thu hút được 182 dự án (có 102 dự án FDI và 80 dự án DDI), lũy kế tổng vốn đầu tư là 90.650,02 tỷ đồng (Kèm theo Phụ lục 1).";
+const Q_FILL_CCN = "Đến nay, tỉnh có 17 CCN đã đi vào hoạt động với diện tích khoảng 578,12 ha. Tỷ lệ lấp đầy bình quân đạt khoảng 71,34%; các CCN đã thu hút 126 dự án đầu tư (17 dự án FDI và 109 dự án DDI), tổng vốn đầu tư đăng ký đạt khoảng 207,9 triệu USD và 14.481 tỷ đồng, giải quyết việc làm khoảng 34.600 lao động.";
+const Q_FILL_CCN27 = "Đẩy nhanh tiến độ hoàn thành hạ tầng kỹ thuật CCN Trường Xuân, CCN Tân Lập; đến năm 2027, phấn đấu đạt 100% tỷ lệ lấp đầy diện tích đất công nghiệp đối với các CCN đang hoạt động.";
+const KCN_FILL = [
+  { n: "KCN Sa Đéc", x: "Phường Sa Đéc", ha: "132", lease: "103,51", leased: "97,45", left: "6,06", fdi: 9, ddi: 32, von: "8.100,73", r: 94.15 },
+  { n: "KCN Sông Hậu", x: "Xã Lai Vung", ha: "63,5", lease: "52,28", leased: "51,22", left: "1,06", fdi: 2, ddi: 9, von: "3.012,72", r: 97.97 },
+  { n: "KCN Trần Quốc Toản", x: "Phường Mỹ Ngãi", ha: "56,3", lease: "39,98", leased: "39,98", left: "", fdi: 2, ddi: 10, von: "2.690,40", r: 100 },
+  { n: "KCN Tân Hương", x: "Xã Tân Hương", ha: "197,3", lease: "148,52", leased: "148,52", left: "", fdi: 19, ddi: 7, von: "13.366,16", r: 100 },
+  { n: "KCN Long Giang", x: "Xã Tân Phước 3", ha: "540", lease: "394,48", leased: "346,73", left: "47,75", fdi: 61, ddi: 3, von: "57.825,31", r: 87.9 },
+  { n: "KCN Mỹ Tho", x: "Phường Trung An", ha: "80,90", lease: "61,06", leased: "61,06", left: "", fdi: 9, ddi: 19, von: "5.852,44", r: 100 }
+];
+const KCN_FILL_TOTAL = { ha: "1.070", lease: "799,83", leased: "744,96", left: "54,87", fdi: 102, ddi: 80, von: "90.847,76", r: 93.14 };
+const HT100 = "Hạ tầng hoàn thành 100%";
+const CCN_FILL = [
+  { n: "CCN Cái Tàu Hạ - An Nhơn", x: "Xã Phú Hựu", ha: "41,4", r: 100, ht: HT100 },
+  { n: "CCN Vàm Cống", x: "Xã Lấp Vò", ha: "18,7", r: 100, ht: HT100 },
+  { n: "CCN Bắc Sông Xáng", x: "Xã Lấp Vò", ha: "15,4", r: 100, ht: HT100 },
+  { n: "CCN Cần Lố", x: "Phường Mỹ Trà", ha: "15", r: 100, ht: HT100 },
+  { n: "CCN Bình Thành", x: "Xã Bình Thành", ha: "49,3", r: 100, ht: HT100 },
+  { n: "CCN Phong Mỹ", x: "Xã Phong Mỹ", ha: "5,5", r: 100, ht: HT100 },
+  { n: "CCN Phú Cường", x: "Xã Phú Cường", ha: "14,5", r: 100, ht: HT100 },
+  { n: "CCN Trung An", x: "Phường Trung An", ha: "17,46", r: 100, ht: HT100 },
+  { n: "CCN An Thạnh", x: "Xã Cái Bè", ha: "9,99", r: 100, ht: HT100 },
+  { n: "CCN Trường Xuân", x: "Xã Trường Xuân", ha: "93,1", r: 40.03, ht: "Hạ tầng hoàn thành khoảng 80% (chưa có hệ thống xử lý nước thải tập trung, cổng, hàng rào, chiếu sáng…), dự kiến hoàn thành năm 2026" },
+  { n: "CCN Mỹ Hiệp", x: "Xã Mỹ Hiệp", ha: "58", r: 82.01, ht: HT100, plan: "Dự kiến lấp đầy 100% năm 2027" },
+  { n: "CCN Quảng Khánh", x: "Phường Mỹ Trà", ha: "50", r: 86.84, phase: true, ht: "Hạ tầng giai đoạn 1 hoàn thành 100% (chưa đầu tư hệ thống xử lý nước thải tập trung)", plan: "Tỷ lệ tính trên giai đoạn 1; tiếp tục mời gọi đầu tư giai đoạn 2" },
+  { n: "CCN Tân Lập", x: "Xã Tân Nhuận Đông", ha: "49,6", r: 45.85, ht: "Hạ tầng hoàn thành khoảng 85% (chưa đầu tư một số mô-đun xử lý nước thải tập trung và cầu, kè), dự kiến hoàn thành năm 2027", plan: "Dự kiến lấp đầy 100% năm 2027" },
+  { n: "CCN Tân Mỹ Chánh", x: "Phường Mỹ Phong", ha: "23,57", r: 84.07, ht: HT100, plan: "Dự kiến lấp đầy 100% năm 2027" },
+  { n: "CCN Gia Thuận 1", x: "Xã Gia Thuận", ha: "50", r: 75.76, ht: HT100, plan: "Dự kiến lấp đầy 100% năm 2027" },
+  { n: "CCN Gia Thuận 2", x: "Xã Gia Thuận", ha: "50", r: 0, empty: true, ht: HT100 + ", chưa có dự án thứ cấp", plan: "Dự kiến lấp đầy 100% năm 2028" },
+  { n: "CCN Tân Dương", x: "Xã Tân Dương", ha: "16,6", r: null, ht: "Dừng hoạt động" }
+];
+const fmtPct = v => v == null ? '—' : v.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + '%';
+const FILL_BY_NAME = new Map([...KCN_FILL.map(f => [f.n, { ...f, t: 'KCN' }]), ...CCN_FILL.map(f => [f.n, { ...f, t: 'CCN' }])]);
+function zoneFillTag(z) {
+  const f = FILL_BY_NAME.get(z.n);
+  if (!f) return '';
+  const src = f.t === 'KCN' ? 'KH 1033/KH-UBND' : 'KH 1032/KH-UBND';
+  if (f.r == null) return `<div class="zone-fill zf-off">${f.ht} (${src})</div>`;
+  return `<div class="zone-fill">Lấp đầy ${fmtPct(f.r)}${f.phase ? ' (giai đoạn 1)' : ''}${f.empty ? ' — chưa có dự án thứ cấp' : ''} · ${src}</div>`;
+}
+function fillBar(r) { return `<span class="fill-bar" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, r || 0))}%"></span></span>`; }
+function renderFillPanel() {
+  const el = document.getElementById('fillPanel');
+  if (!el) return;
+  const n100 = CCN_FILL.filter(f => f.r === 100).length;
+  const t = KCN_FILL_TOTAL;
+  el.innerHTML = `
+    <p class="process-intro" style="margin-top:0;">Số liệu theo <b>Kế hoạch 1033/KH-UBND</b> (khu công nghiệp) và <b>Kế hoạch 1032/KH-UBND</b> (cụm công nghiệp) do UBND tỉnh ban hành ngày <b>01/7/2026</b> — hai văn bản đã ban hành mới nhất có tỷ lệ lấp đầy từng khu, cụm. Dùng để giới thiệu địa điểm còn đất cho nhà đầu tư thứ cấp.</p>
+    <div class="fill-tiles">
+      <div class="fill-tile"><span class="fill-num">${fmtPct(t.r)}</span><span class="fill-lbl">lấp đầy bình quân 6 KCN đang hoạt động</span><span class="fill-sub">Đã cho thuê ${t.leased}/${t.lease} ha đất công nghiệp · còn <b>${t.left} ha</b> · ${t.fdi + t.ddi} dự án (${t.fdi} FDI, ${t.ddi} DDI)</span></div>
+      <div class="fill-tile"><span class="fill-num">71,34%</span><span class="fill-lbl">lấp đầy bình quân 17 CCN đang hoạt động</span><span class="fill-sub">578,12 ha · ${n100} CCN đã đầy · 126 dự án (17 FDI, 109 DDI) · khoảng 34.600 lao động · mục tiêu 100% năm 2027</span></div>
+    </div>
+    <h4 class="fill-h">Khu công nghiệp đang hoạt động <span class="zone-type">— Phụ lục 1, KH 1033/KH-UBND</span></h4>
+    <div class="zone-table-wrap"><table class="timeline-table fill-table">
+      <thead><tr><th>KCN</th><th>Vị trí</th><th class="num">Quy hoạch (ha)</th><th class="num">Đã cho thuê / đất CN (ha)</th><th class="num">Còn trống (ha)</th><th class="num">Dự án FDI / DDI</th><th class="num">Vốn (tỷ đồng)</th><th>Lấp đầy</th></tr></thead>
+      <tbody>${KCN_FILL.map(f => `<tr><td><b>${f.n}</b></td><td>${f.x}</td><td class="num">${f.ha}</td><td class="num">${f.leased} / ${f.lease}</td><td class="num">${f.left ? `<b>${f.left}</b>` : '—'}</td><td class="num">${f.fdi} / ${f.ddi}</td><td class="num">${f.von}</td><td class="fill-cell">${fillBar(f.r)}${fmtPct(f.r)}</td></tr>`).join('')}
+      <tr class="fill-total"><td colspan="2"><b>Tổng cộng</b></td><td class="num">${t.ha}</td><td class="num">${t.leased} / ${t.lease}</td><td class="num"><b>${t.left}</b></td><td class="num">${t.fdi} / ${t.ddi}</td><td class="num">${t.von}</td><td class="fill-cell">${fillBar(t.r)}${fmtPct(t.r)}</td></tr></tbody>
+    </table></div>
+    <p class="dash-note">Phần thân Kế hoạch ghi lũy kế vốn đầu tư 90.650,02 tỷ đồng; cộng Phụ lục 1 được 90.847,76 tỷ đồng. Kế hoạch nhận định phần đất còn trống đa số nhỏ, manh mún, khó kêu gọi dự án quy mô lớn.</p>
+    <h4 class="fill-h">Cụm công nghiệp đã thành lập, đang hoạt động <span class="zone-type">— Phụ lục 1, KH 1032/KH-UBND</span></h4>
+    <div class="zone-table-wrap"><table class="timeline-table fill-table">
+      <thead><tr><th>CCN</th><th>Vị trí</th><th class="num">Diện tích (ha)</th><th>Lấp đầy</th><th>Hạ tầng, ghi chú</th></tr></thead>
+      <tbody>${CCN_FILL.map(f => `<tr${f.r == null ? ' class="fill-off"' : ''}><td><b>${f.n}</b></td><td>${f.x}</td><td class="num">${f.ha}</td><td class="fill-cell">${f.r == null ? 'Dừng hoạt động' : fillBar(f.r) + fmtPct(f.r) + (f.phase ? ' <span class="zone-type">(GĐ 1)</span>' : '')}</td><td class="fill-note">${f.r == null ? '—' : f.ht}${f.plan ? `<div class="zone-type">${f.plan}</div>` : ''}</td></tr>`).join('')}
+      <tr class="fill-total"><td colspan="2"><b>Tổng cộng 17 CCN</b></td><td class="num">578,12</td><td class="fill-cell">${fillBar(71.34)}71,34% <span class="zone-type">(bình quân)</span></td><td class="fill-note">Phấn đấu 100% năm 2027</td></tr></tbody>
+    </table></div>
+    <div class="note">Tỷ lệ lấp đầy thay đổi theo từng dự án thuê đất. Trước khi giới thiệu địa điểm cụ thể, đề nghị xác nhận diện tích còn trống với <b>Ban Quản lý Khu kinh tế tỉnh</b> (KCN) hoặc <b>Sở Công Thương</b> và chủ đầu tư hạ tầng (CCN). Toàn văn: <a href="docs/dong-thap-kh-1033-2026-phat-trien-kcn.pdf" target="_blank" rel="noopener">KH 1033/KH-UBND</a> · <a href="docs/dong-thap-kh-1032-2026-phat-trien-ccn.pdf" target="_blank" rel="noopener">KH 1032/KH-UBND</a>.</div>
+    <h4 style="margin-top:14px;">Căn cứ</h4>${renderLegalList([
+      { ref: "Mục II.1 Kế hoạch 1033/KH-UBND ngày 01/7/2026", url: "docs/dong-thap-kh-1033-2026-phat-trien-kcn.pdf", detail: "6 KCN đang hoạt động: đã cho thuê 744,96/799,83 ha đất công nghiệp, lấp đầy bình quân 93,14%.", quote: Q_FILL_KCN },
+      { ref: "Mục II.1 Kế hoạch 1032/KH-UBND ngày 01/7/2026", url: "docs/dong-thap-kh-1032-2026-phat-trien-ccn.pdf", detail: "17 CCN đang hoạt động, lấp đầy bình quân khoảng 71,34%; phấn đấu 100% năm 2027.", quote: Q_FILL_CCN + ' … ' + Q_FILL_CCN27 }
+    ])}`;
+}
 const ZONE_TYPE_LABEL = { KKT: "Khu kinh tế", KCN: "Khu công nghiệp", CCN: "Cụm công nghiệp" };
 const ZONE_INCENTIVE = { KKT: "Như địa bàn đặc biệt khó khăn", KCN: "Như địa bàn khó khăn", CCN: "Như địa bàn khó khăn" };
 function zoneCommuneCat(x) {
@@ -4316,7 +4479,7 @@ function renderZones() {
   const list = DT_ZONES.filter(z => (zoneFilter === 'all' || z.t === zoneFilter || (zoneFilter === 'uutien' && /ưu tiên kêu gọi|kêu gọi đầu tư|bổ sung mới/i.test(z.s))) && (!q || normalizeVN(z.n + ' ' + z.x + ' ' + z.s).includes(q)));
   document.getElementById('zoneCount').textContent = `${list.length} / ${DT_ZONES.length}`;
   document.getElementById('zoneTable').innerHTML = `<thead><tr><th>Tên</th><th>Vị trí (xã/phường mới)</th><th>Diện tích (ha)</th><th>Tình trạng</th><th>Ưu đãi địa bàn</th></tr></thead><tbody>${
-    list.map(z => `<tr><td><b>${z.n}</b><div class="zone-type">${ZONE_TYPE_LABEL[z.t]}</div></td><td>${z.x}</td><td class="num">${z.ha || '—'}</td><td>${z.s}</td><td>${zoneIncentiveCell(z)}</td></tr>`).join('') || '<tr><td colspan="5">Không tìm thấy.</td></tr>'}</tbody>`;
+    list.map(z => `<tr><td><b>${z.n}</b><div class="zone-type">${ZONE_TYPE_LABEL[z.t]}</div></td><td>${z.x}</td><td class="num">${z.ha || '—'}</td><td>${z.s}${zoneFillTag(z)}</td><td>${zoneIncentiveCell(z)}</td></tr>`).join('') || '<tr><td colspan="5">Không tìm thấy.</td></tr>'}</tbody>`;
 }
 (function initZones() {
   const chips = document.getElementById('zoneChips');
@@ -4328,6 +4491,7 @@ function renderZones() {
     renderZones();
   }));
   document.getElementById('zoneSearch').addEventListener('input', renderZones);
+  renderFillPanel();
   document.getElementById('zoneLegal').innerHTML = '<h4 style="margin-top:14px;">Căn cứ pháp lý</h4>' + renderLegalList([{ ref: "Quyết định 1410/QĐ-UBND ngày 13/5/2026", url: "docs/dong-thap-qd-1410-2026-quy-hoach-tinh.pdf", detail: "UBND tỉnh Đồng Tháp phê duyệt điều chỉnh Quy hoạch tỉnh thời kỳ 2021–2030, tầm nhìn 2050 — Phụ lục II, III, IV: danh mục khu kinh tế, KCN, CCN." }, { ref: "Khoản 6, 7 Điều 22, Nghị định 96/2026/NĐ-CP", url: "docs/nd-96-2026-nd-cp.pdf", detail: "KCN, CCN, KCX hưởng ưu đãi như địa bàn khó khăn; khu kinh tế, khu công nghệ cao hưởng như địa bàn đặc biệt khó khăn. Dự án trên nhiều xã: xác định theo xã có phần lớn diện tích.", quote: "6. Trường hợp dự án đầu tư được thực hiện trên địa bàn có từ hai đơn vị hành chính cấp xã trở lên thuộc các địa bàn có điều kiện kinh tế - xã hội khác nhau thì địa bàn ưu đãi đầu tư của dự án được xác định theo đơn vị hành chính cấp xã nơi thực hiện phần lớn diện tích sử dụng đất của dự án. Trường hợp diện tích sử dụng đất của dự án giữa các xã bằng nhau thì xác định theo đơn vị hành chính cấp xã có mức ưu đãi cao hơn. 7. Xác định địa bàn ưu đãi đầu tư đối với khu công nghiệp, cụm công nghiệp, khu chế xuất, khu công nghệ cao, khu nông nghiệp ứng dụng công nghệ cao, khu công nghệ số tập trung, khu thương mại tự do, trung tâm tài chính quốc tế, khu kinh tế như sau: a) Khu kinh tế, khu công nghệ cao, khu nông nghiệp ứng dụng công nghệ cao, khu công nghệ số tập trung, khu thương mại tự do và trung tâm tài chính quốc tế là địa bàn ưu đãi đầu tư, được hưởng ưu đãi đầu tư áp dụng đối với địa bàn có điều kiện kinh tế - xã hội đặc biệt khó khăn theo quy định tại khoản 2 Điều này; b) Khu công nghiệp, cụm công nghiệp và khu chế xuất là địa bàn ưu đãi đầu tư, được hưởng ưu đãi đầu tư áp dụng đối với địa bàn có điều kiện kinh tế - xã hội khó khăn theo quy định tại khoản 3 Điều này." }]);
   renderZones();
 })();
@@ -5337,6 +5501,7 @@ function lawNewHtml() {
 }
 
 const DASH_UPDATES = [
+  { d: "25/12/2026", k: "Bổ sung", t: "Tỷ lệ lấp đầy khu, cụm công nghiệp đang hoạt động: 6 KCN bình quân 93,14%, 17 CCN khoảng 71,34% — Kế hoạch 1033/KH-UBND và 1032/KH-UBND (01/7/2026) của UBND tỉnh", id: "kh-1033-2026-dt" },
   { d: "16/12/2026", k: "Bổ sung", t: "13 văn bản của HĐND, UBND tỉnh Đồng Tháp về đất đai, nhà ở, KCN, doanh nghiệp: NQ 91/NQ-HĐND (thu hồi đất 2027), QĐ 85/2026 (bồi thường, tái định cư), QĐ 86/2026 (hệ số giá đất), QĐ 73, 74, 78, 100/2026…", id: "dt-nq-91-2026" },
   { d: "16/12/2026", k: "Trang web", t: "Tải 32 mẫu văn bản thực hiện dự án đầu tư (file Word, Thông tư 55/2026/TT-BTC) — mở mục để xem và tải từng mẫu", id: "tt-55-2026" },
   { d: "16/12/2026", k: "Rà soát", t: "Rà soát hiệu lực toàn bộ văn bản: thêm 8 luật mới thông qua tại Kỳ họp thứ 2 Quốc hội khóa XVI (công bố 11/12/2026)", id: "luat-dau-thau-2026" },
@@ -5387,8 +5552,8 @@ function dashGroups() {
   return { kcn, ccn, kcnG, ccnG, kcnHa: sum(kcn), ccnHa: sum(ccn), kktHa: sum(DT_ZONES.filter(z => z.t === 'KKT')) };
 }
 
-function barChart(id, title, rows, unit, note) {
-  const max = Math.max(...rows.map(r => r.v)) || 1;
+function barChart(id, title, rows, unit, note, fixedMax) {
+  const max = fixedMax || Math.max(...rows.map(r => r.v)) || 1;
   return `
     <figure class="dash-chart" id="${id}">
       <figcaption class="dash-chart-title">${title}</figcaption>
@@ -5429,8 +5594,8 @@ function renderDashboard() {
   const tiles = [
     { v: DATA.length, l: 'văn bản pháp luật', s: `${LAW_FIELDS.length} nhóm luật · ${LOCAL_IDS.size} văn bản của tỉnh`, go: 'lookup' },
     { v: nDbkk + nKk, l: 'xã, phường ưu đãi đầu tư', s: `${nDbkk} đặc biệt khó khăn · ${nKk} khó khăn (QĐ 1717)`, go: 'incentive' },
-    { v: g.kcn.length, l: 'khu công nghiệp', s: `${fmtHa(g.kcnHa)} ha quy hoạch · ${g.kcnG[2].n} KCN ưu tiên kêu gọi · sắp điều chỉnh theo NQ 79`, go: 'incentive' },
-    { v: g.ccn.length, l: 'cụm công nghiệp', s: `${fmtHa(g.ccnHa)} ha quy hoạch · ${g.ccnG[0].n} đã thành lập · sắp điều chỉnh theo NQ 79`, go: 'incentive' },
+    { v: g.kcn.length, l: 'khu công nghiệp', s: `${fmtHa(g.kcnHa)} ha quy hoạch · 6 KCN hoạt động lấp đầy 93,14% · ${g.kcnG[2].n} KCN ưu tiên kêu gọi · sắp điều chỉnh theo NQ 79`, go: 'incentive' },
+    { v: g.ccn.length, l: 'cụm công nghiệp', s: `${fmtHa(g.ccnHa)} ha quy hoạch · 17 CCN hoạt động lấp đầy 71,34% · sắp điều chỉnh theo NQ 79`, go: 'incentive' },
     { v: 2, l: 'khu kinh tế', s: `${fmtHa(g.kktHa)} ha · cửa khẩu Đồng Tháp, ven biển Gò Công`, go: 'incentive' },
     { v: nCore + nUd, l: 'ngành nghề ưu đãi', s: `${nCore} đặc biệt ưu đãi · ${nUd} ưu đãi (Phụ lục II NĐ 96/2026)`, go: 'wizard' }
   ];
@@ -5460,6 +5625,8 @@ function renderDashboard() {
     <div class="dash-grid">
       ${barChart('chartKcn', 'Khu công nghiệp theo tình trạng — diện tích quy hoạch (ha)', g.kcnG.map(x => ({ label: x.label, v: x.ha, text: `${fmtHa(x.ha)} ha · ${x.n} KCN`, tip: `${x.label}: ${x.n} KCN, ${fmtHa(x.ha)} ha — ${x.items.map(z => z.n.replace('KCN ', '')).join(', ')}` })), 'ha', 'Nguồn: Phụ lục III, Quyết định 1410/QĐ-UBND ngày 13/5/2026.')}
       ${barChart('chartCcn', 'Cụm công nghiệp theo tình trạng — diện tích quy hoạch (ha)', g.ccnG.map(x => ({ label: x.label, v: x.ha, text: `${fmtHa(x.ha)} ha · ${x.n} CCN`, tip: `${x.label}: ${x.n} CCN, ${fmtHa(x.ha)} ha` })), 'ha', 'Nguồn: Phụ lục IV, Quyết định 1410/QĐ-UBND. Nhóm bổ sung mới gồm cả 3 CCN đề xuất mở rộng.')}
+      ${barChart('chartFillKcn', 'Tỷ lệ lấp đầy 6 KCN đang hoạt động (%)', KCN_FILL.slice().sort((a, b) => b.r - a.r).map(f => ({ label: f.n.replace('KCN ', ''), v: f.r, text: fmtPct(f.r), tip: `${f.n}: đã cho thuê ${f.leased}/${f.lease} ha đất công nghiệp${f.left ? `, còn ${f.left} ha` : ', đã kín'}; ${f.fdi} dự án FDI, ${f.ddi} dự án DDI` })), '%', 'Bình quân 93,14% — còn 54,87 ha đất công nghiệp chưa cho thuê. Nguồn: Phụ lục 1, Kế hoạch 1033/KH-UBND ngày 01/7/2026.', 100)}
+      ${barChart('chartFillCcn', 'Cụm công nghiệp còn đất cho thuê — tỷ lệ lấp đầy (%)', CCN_FILL.filter(f => f.r != null && f.r < 100).sort((a, b) => b.r - a.r).map(f => ({ label: f.n.replace('CCN ', '') + (f.phase ? ' (GĐ 1)' : ''), v: f.r, text: f.empty ? 'chưa có dự án' : fmtPct(f.r), tip: `${f.n} (${f.ha} ha): ${f.ht}${f.plan ? '. ' + f.plan : ''}` })), '%', `Bình quân 17 CCN đang hoạt động: 71,34%. ${CCN_FILL.filter(f => f.r === 100).length} CCN đã lấp đầy 100%; CCN Tân Dương dừng hoạt động. Nguồn: Phụ lục 1, Kế hoạch 1032/KH-UBND ngày 01/7/2026.`, 100)}
       ${rangeChart('chartTime', 'Thời gian giải quyết thủ tục — lộ trình mẫu (ngày làm việc)', [
         { label: 'Trong KCN — nhà đầu tư thứ cấp', ...timelineRange('kcn'), tip: 'ERC, IRC, PCCC, nghiệm thu; thêm 10 ngày nếu Ban Quản lý thẩm định báo cáo nghiên cứu khả thi (đã lồng ghép PCCC)' },
         { label: 'Đầu tư hạ tầng KCN', ...timelineRange('kcn_ht'), tip: 'Chưa gồm thời gian bồi thường, giải phóng mặt bằng và thẩm định ĐTM; PCCC lồng ghép trong thẩm định báo cáo nghiên cứu khả thi' },
@@ -5645,6 +5812,7 @@ const HB_SECTIONS = [
   { id: "hb-khu", part: "I", num: "1.2", title: "Khu kinh tế, khu công nghiệp, cụm công nghiệp", html: () => { const g = dashGroups(); return `
     <p>Theo Quy hoạch tỉnh (QĐ 1410/QĐ-UBND): <b>${g.kcn.length} KCN</b> (${fmtHa(g.kcnHa)} ha, trong đó ${g.kcnG[0].n} KCN đang hoạt động, ${g.kcnG[2].n} KCN ưu tiên kêu gọi đầu tư), <b>${g.ccn.length} CCN</b> (${fmtHa(g.ccnHa)} ha) và <b>2 khu kinh tế</b> (KKT cửa khẩu Đồng Tháp, KKT ven biển Gò Công).</p>
     <ul>
+      <li><b>Tỷ lệ lấp đầy:</b> 6 KCN đang hoạt động bình quân 93,14% (còn 54,87 ha đất công nghiệp, chủ yếu ở KCN Long Giang 47,75 ha) — ${hbDoc('kh-1033-2026-dt', 'KH 1033/KH-UBND')}; 17 CCN đang hoạt động bình quân khoảng 71,34%, phấn đấu 100% năm 2027 — ${hbDoc('kh-1032-2026-dt', 'KH 1032/KH-UBND')}. Bảng từng khu, cụm: ${hbGo('incentive', 'tab Ưu đãi theo địa bàn')}.</li>
       <li><b>Đầu mối dự án trong KCN, khu kinh tế:</b> Ban Quản lý Khu kinh tế tỉnh Đồng Tháp — thành lập theo Quyết định 1548/QĐ-TTg ngày 17/7/2025 trên cơ sở hợp nhất Ban Quản lý các KCN Tiền Giang và Ban Quản lý Khu kinh tế Đồng Tháp.</li>
       <li><b>Dự án trong CCN:</b> làm thủ tục như dự án ngoài KCN (Sở Tài chính, các sở chuyên ngành); đất thuê lại của chủ đầu tư hạ tầng CCN.</li>
       <li><b>Ưu đãi:</b> dự án trong KCN, CCN hưởng ưu đãi đầu tư như địa bàn khó khăn; trong khu kinh tế hưởng như địa bàn đặc biệt khó khăn (khoản 7 Điều 22 NĐ 96/2026). Riêng thuế TNDN: KCN, CCN không phải địa bàn ưu đãi thuế, nên áp dụng theo xã nơi đặt dự án (khoản 3 Điều 18 NĐ 320/2025, sđ NĐ 441/2026).</li>
@@ -6049,6 +6217,13 @@ const EN_ZONE_STATUS = {
   'Đã thành lập (QĐ 191/2001, 166/2008/QĐ-TTg)': 'Established (Prime Minister’s Decisions No. 191/2001 and No. 166/2008/QĐ-TTg)',
   'Dự kiến (Phụ lục II QĐ 1410)': 'Proposed (Appendix II, Decision No. 1410/QĐ-UBND)'
 };
+function enFillTag(z) {
+  const f = FILL_BY_NAME.get(z.n);
+  if (!f) return '';
+  const src = f.t === 'KCN' ? 'Plan No. 1033/KH-UBND' : 'Plan No. 1032/KH-UBND';
+  if (f.r == null) return `<div class="zone-fill zf-off">Operations suspended (${src})</div>`;
+  return `<div class="zone-fill">Occupancy ${String(f.r)}%${f.phase ? ' (phase 1)' : ''}${f.empty ? ' — no tenant projects yet' : ''} · ${src}</div>`;
+}
 function enZoneStatus(s) {
   const [base, note] = s.split(' — NQ 79/NQ-HĐND (23/11/2026): ');
   let out = EN_ZONE_STATUS[base] || base;
@@ -6233,12 +6408,12 @@ function enZones() {
   const typeLabel = { KKT: 'Economic zone', KCN: 'Industrial park', CCN: 'Industrial cluster' };
   const chip = (v, l) => `<button type="button" class="chip" data-en-ztype="${v}" data-active="${enZoneType === v}">${l}</button>`;
   return `
-    <p class="process-intro">List of economic zones, industrial parks and industrial clusters under the <b>Provincial Planning of Đồng Tháp for the 2021–2030 period, with a vision to 2050</b> (Decision No. 1410/QĐ-UBND dated 13 May 2026, Appendices II, III and IV). Changes proposed under Resolution No. 79/NQ-HĐND are flagged and apply only after the planning adjustment is approved.</p>
+    <p class="process-intro">List of economic zones, industrial parks and industrial clusters under the <b>Provincial Planning of Đồng Tháp for the 2021–2030 period, with a vision to 2050</b> (Decision No. 1410/QĐ-UBND dated 13 May 2026, Appendices II, III and IV). Occupancy rates of operating parks and clusters are taken from Plans No. 1033/KH-UBND and 1032/KH-UBND of the Provincial People’s Committee dated 1 July 2026. Changes proposed under Resolution No. 79/NQ-HĐND are flagged and apply only after the planning adjustment is approved.</p>
     <div class="search-row"><div class="search-box"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke-width="2" stroke-linecap="round"/></svg>
       <input id="enZone" type="text" placeholder="Search by name or commune, e.g. Tân Phước, Sa Đéc, Gia Thuận…" autocomplete="off" value="${enZoneQuery.replace(/"/g, '&quot;')}" /></div><span class="result-count">${list.length} results</span></div>
     <div class="chips" style="margin:10px 0">${chip('all', 'All')}${chip('KKT', 'Economic zones')}${chip('KCN', 'Industrial parks')}${chip('CCN', 'Industrial clusters')}</div>
     <div class="en-table-wrap"><table class="timeline-table en-table"><thead><tr><th>Name</th><th>Type</th><th>Location</th><th class="num">Area (ha)</th><th>Status</th><th>Location-based incentive</th></tr></thead><tbody>
-      ${list.map(z => { const cat = z.t === 'KKT' ? 'dbkk' : enCommuneCat(z.x); const inc = z.t === 'KKT' ? 'Treated as an area with extremely difficult conditions; CIT 10% for 15 years' + (z.g === 'K' && /^Dự kiến/.test(z.s) ? ' (once established)' : '') : `Investment incentives: as for difficult areas<div class="en-vn">CIT: ${cat === 'dbkk' ? 'commune with extremely difficult conditions — 10% for 15 years' : cat === 'kk' ? 'commune with difficult conditions — 17% for 10 years' : 'commune not in an incentive area — sector-based incentives only'}</div>`; return `<tr><td><b>${enZoneName(z)}</b><div class="en-vn">${z.n}</div></td><td>${typeLabel[z.t]}</td><td>${enLoc(z.x)}</td><td class="num">${enHa(z.ha)}</td><td>${enZoneStatus(z.s)}</td><td>${inc}</td></tr>`; }).join('')}
+      ${list.map(z => { const cat = z.t === 'KKT' ? 'dbkk' : enCommuneCat(z.x); const inc = z.t === 'KKT' ? 'Treated as an area with extremely difficult conditions; CIT 10% for 15 years' + (z.g === 'K' && /^Dự kiến/.test(z.s) ? ' (once established)' : '') : `Investment incentives: as for difficult areas<div class="en-vn">CIT: ${cat === 'dbkk' ? 'commune with extremely difficult conditions — 10% for 15 years' : cat === 'kk' ? 'commune with difficult conditions — 17% for 10 years' : 'commune not in an incentive area — sector-based incentives only'}</div>`; return `<tr><td><b>${enZoneName(z)}</b><div class="en-vn">${z.n}</div></td><td>${typeLabel[z.t]}</td><td>${enLoc(z.x)}</td><td class="num">${enHa(z.ha)}</td><td>${enZoneStatus(z.s)}${enFillTag(z)}</td><td>${inc}</td></tr>`; }).join('')}
     </tbody></table></div>`;
 }
 
@@ -6285,6 +6460,8 @@ const EN_LEGAL = [
   ['Đồng Tháp Province', [
     ['qd-1410-2026-dt', 'Decision No. 1410/QĐ-UBND approving the adjusted Provincial Planning for 2021–2030, with a vision to 2050', '13 May 2026'],
     ['nq-79-2026-dt', 'Resolution No. 79/NQ-HĐND on the adjustment of the Provincial Planning', 'Adopted 23 November 2026; pending approval of the planning adjustment'],
+    ['kh-1033-2026-dt', 'Plan No. 1033/KH-UBND on the development of industrial parks in 2026–2030', '1 July 2026; average occupancy of the six operating parks: 93.14%'],
+    ['kh-1032-2026-dt', 'Plan No. 1032/KH-UBND on the development of industrial clusters in 2026–2030', '1 July 2026; average occupancy of the 17 operating clusters: about 71.34%'],
     ['nq-56-2026-dt', 'Resolution No. 56/2026/NQ-HĐND on land rent exemption for socialisation and non-profit projects', 'Effective 5 October 2026'],
     ['nq-40-46-2026-dt', 'Resolution No. 40/2026/NQ-HĐND on criteria for selecting investors through bidding for urban areas and rural residential areas', ''],
     ['dt-nha-o-xa-hoi', 'Resolution No. 43/2026/NQ-HĐND on support for social housing projects', ''],
