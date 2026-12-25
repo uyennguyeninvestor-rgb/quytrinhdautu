@@ -5199,14 +5199,14 @@ function renderDashboard() {
   el.innerHTML = `
     <p class="process-intro">Tóm tắt nhanh môi trường đầu tư tỉnh <b>Đồng Tháp</b> theo các văn bản đang lưu trên trang (Quy hoạch tỉnh — QĐ 1410/QĐ-UBND, địa bàn ưu đãi — QĐ 1717/QĐ-UBND, Luật Đầu tư 2025 và các nghị định). Bấm vào ô số liệu để mở mục chi tiết. Hướng dẫn thủ tục đầy đủ theo từng trường hợp: tab <b>Sổ tay đầu tư</b>.</p>
     <section class="vid-guide" aria-label="Video hướng dẫn sử dụng trang">
-      <video id="guideVideo" controls preload="none" playsinline poster="docs/video/huong-dan-poster.jpg?v=2">
-        <source src="docs/video/huong-dan-su-dung.mp4?v=2" type="video/mp4" />
+      <video id="guideVideo" controls preload="none" playsinline poster="docs/video/huong-dan-poster.jpg?v=3">
+        <source src="docs/video/huong-dan-su-dung.mp4?v=3" type="video/mp4" />
         Trình duyệt không phát được video — <a href="docs/video/huong-dan-su-dung.mp4">tải video về</a>.
       </video>
       <div>
-        <h3>▶ Video hướng dẫn sử dụng trang (gần 2 phút)</h3>
-        <p>Quay thao tác thực tế trên trang, có chú thích tiếng Việt. Bấm từng mục để xem nhanh phần cần tìm.</p>
-        <ol class="vid-chap">${[[0, 'Giới thiệu 6 phần của trang'], [8.7, 'Tổng quan: luật mới, mẫu văn bản'], [26.2, 'Sổ tay đầu tư: việc cần làm theo dự án'], [48.9, 'Tra cứu văn bản luật'], [62.4, 'Quy trình 7 bước thực hiện dự án'], [74.9, 'Ưu đãi theo xã, phường'], [82.9, 'Sơ đồ tra cứu nhanh (ví dụ nhà ở xã hội)']].map(([t, n]) => `<li><button type="button" data-vid-t="${t}"><time>${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}</time>${n}</button></li>`).join('')}</ol>
+        <h3>▶ Video hướng dẫn sử dụng trang (1 phút 45 giây)</h3>
+        <p>Có giọng đọc thuyết minh và phụ đề tiếng Việt. Bấm từng mục để xem nhanh phần cần tìm. Bản tiếng Anh: bấm nút <b>English</b>.</p>
+        <ol class="vid-chap">${[[0, 'Giới thiệu'], [8.9, 'Tổng quan: số liệu đầu tư của tỉnh'], [18.4, 'Sổ tay đầu tư: việc cần làm theo dự án'], [32.6, 'Tra cứu văn bản, xem nguyên văn điều luật'], [47.2, 'Quy trình 7 bước và lộ trình mẫu'], [62.0, 'Ưu đãi theo xã, phường; khu, cụm công nghiệp'], [77.3, 'Sơ đồ tra cứu nhanh (ví dụ chế biến nông sản)'], [91.8, 'Bản tiếng Anh']].map(([t, n]) => `<li><button type="button" data-vid-t="${t}"><time>${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}</time>${n}</button></li>`).join('')}</ol>
       </div>
     </section>
     ${lawNewHtml()}
@@ -5899,6 +5899,17 @@ function enOverview() {
     { v: nDbkk + nKk, l: 'communes and wards eligible for location-based incentives', s: `${nDbkk} extremely difficult · ${nKk} difficult (Decision No. 1717/QĐ-UBND)`, go: 'incentives' }
   ];
   return `
+    <section class="vid-guide" aria-label="Video guide to this website">
+      <video id="enGuideVideo" controls preload="none" playsinline poster="docs/video/user-guide-poster-en.jpg?v=1">
+        <source src="docs/video/user-guide-en.mp4?v=1" type="video/mp4" />
+        Your browser cannot play this video — <a href="docs/video/user-guide-en.mp4">download it</a>.
+      </video>
+      <div>
+        <h3>▶ Video guide to this website (1 min 46 s)</h3>
+        <p>Narrated in English, with subtitles. Click a chapter to jump to it.</p>
+        <ol class="vid-chap">${[[0, 'Introduction'], [9.9, 'Overview'], [21.2, 'Investment procedures and time limits'], [37.3, 'Investment incentives by commune'], [59.9, 'Industrial parks and clusters'], [73.8, 'Legal framework'], [92.9, 'Switching language']].map(([t, n]) => `<li><button type="button" data-envid-t="${t}"><time>${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}</time>${n}</button></li>`).join('')}</ol>
+      </div>
+    </section>
     <p class="process-intro">Located in the Mekong Delta, Đồng Tháp Province was formed in 2025 through the merger of the former Tiền Giang and Đồng Tháp provinces. It shares a border with Cambodia and has a coastline on the East Sea. This page summarises the investment environment, procedures and incentives on the basis of the legal documents published on this website. Figures on industrial parks and clusters are taken from the Provincial Planning (Decision No. 1410/QĐ-UBND dated 13 May 2026). The planning adjustment adopted by the Provincial People’s Council under Resolution No. 79/NQ-HĐND dated 23 November 2026 is awaiting a decision by the Chairman of the Provincial People’s Committee.</p>
     <div class="dash-tiles en-tiles">${tiles.map(t => `<button type="button" class="dash-tile" data-en-go="${t.go}"><span class="dash-num">${t.v.toLocaleString('en-US')}</span><span class="dash-lbl">${t.l}</span><span class="dash-sub">${t.s}</span></button>`).join('')}</div>
     <section class="dash-chart"><div class="dash-chart-title">Key messages for investors</div>
@@ -6062,6 +6073,7 @@ function renderEn() {
 
 document.getElementById('enView').addEventListener('click', e => {
   const t = e.target.closest('[data-en-tab]'); if (t) { enTab = t.dataset.enTab; renderEn(); window.scrollTo({ top: 0 }); return; }
+  const c = e.target.closest('[data-envid-t]'); if (c) { const v = document.getElementById('enGuideVideo'); const go = () => { v.currentTime = +c.dataset.envidT; v.play(); }; if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); } return; }
   const g = e.target.closest('[data-en-go]'); if (g) { enTab = g.dataset.enGo; renderEn(); return; }
   const z = e.target.closest('[data-en-ztype]'); if (z) { enZoneType = z.dataset.enZtype; renderEn(); }
 });
