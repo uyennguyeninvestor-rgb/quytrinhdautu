@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>IELTS Speaking mỗi ngày</title>
+<meta name="claude:search" content="A daily IELTS Speaking coach in Vietnamese and English. The learner talks aloud with an AI partner that speaks back, gets corrections and Band 9 rewrites, takes a shortened three-part mock test, reviews phrases as flashcards and tracks a streak. Crimson and white with a large microphone button; an English conversation tutor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="app.css"></head><body>
+<nav id="nav" aria-label="Các mục"><a href="#hom-nay">Hôm nay</a><a href="#noi">Nói chuyện</a><a href="#so-tu">Sổ từ</a><a href="#tien-bo">Tiến bộ</a><a href="#tai-lieu">Tài liệu</a></nav>
+
+<main>
+<section data-v="hom-nay">
+ <div class="band hero"><div class="in"><div><p id="hDay"></p><h1 id="hT"></h1><p id="hVi"></p><div class="row"><button class="go" id="goTalk">Bắt đầu nói</button><button id="goExam" style="background:transparent;color:#fff">Thi thử chủ đề này</button></div></div><div class="say" id="hCue"></div></div></div>
+ <div class="band"><div class="in"><h2>Học trước năm cụm từ</h2><p class="mut">Nghe, nhại lại, rồi cố dùng ít nhất hai cụm khi nói chuyện.</p><div id="hPh"></div></div></div>
+ <div class="band tint"><div class="in two"><div><h2 id="sT"></h2><p id="sD"></p><p><b id="sE" lang="en"></b></p><div class="row"><button id="sL">Nghe</button><button id="sS">Nhại lại</button></div></div>
+ <div><h2>Câu hỏi để khởi động</h2><ul id="hQ" lang="en"></ul><button id="hMod">Xem bài nói mẫu Part 2</button></div></div></div>
+ <div class="band" id="modBox" hidden><div class="in"><h2>Bài nói mẫu theo hướng band 9</h2><p class="mut">Do Claude viết, để học cách phát triển ý. Đừng học thuộc: giám khảo nhận ra bài thuộc lòng.</p><p id="modT" lang="en" style="font-size:18px;white-space:pre-wrap"></p><div class="row" id="modB"></div></div></div>
+</section>
+
+<section data-v="noi" hidden>
+ <div class="band" id="setup"><div class="in"><h1>Hôm nay mình nói gì?</h1>
+  <div class="set"><label>Trình độ hiện tại<select id="lvl"><option value="5">Khoảng band 5</option><option value="6">Khoảng band 6</option><option value="7">Khoảng band 7</option><option value="8">Band 8 trở lên</option></select></label>
+  <label>Giọng đọc<select id="voice"><option value="">Mặc định</option><option value="buttery">Buttery</option><option value="airy">Airy</option><option value="glassy">Glassy</option><option value="rounded">Rounded</option></select></label>
+  <label>Tốc độ nói<select id="rate"><option value="0.8">Chậm</option><option value="0.9">Hơi chậm</option><option value="1">Tự nhiên</option><option value="1.15">Nhanh</option></select></label>
+  <label>Khi mình ngừng nói<select id="auto"><option value="1">Tự gửi sau 4 giây</option><option value="0">Chờ bấm micro</option></select></label></div>
+  <p class="warn" id="micWarn" hidden>Ở đây chưa bật được micro của app. Hãy mở trang bằng Chrome hoặc Edge trên máy tính, hoặc chạm ô nhập rồi dùng micro trên bàn phím điện thoại (chọn tiếng Anh).</p>
+  <p class="warn" id="aiWarn" hidden>Chưa kết nối được Claude nên chưa trò chuyện được. Hãy mở trang này trên claude.ai khi đã đăng nhập.</p>
+  <div class="row" style="margin-bottom:26px"><button class="go" id="goFree">Tán gẫu tự do</button><button id="goExam2">Thi thử ba phần, khoảng 10 phút</button></div>
+  <h2>Hoặc chọn chủ đề</h2><div class="chips" id="chips"></div>
+  <div class="row" style="margin-top:14px;flex-wrap:nowrap"><input type="text" id="own" aria-label="Chủ đề riêng" placeholder="Chủ đề riêng, tiếng Việt cũng được"><button id="goOwn">Nói</button></div></div></div>
+ <div id="chat" hidden>
+  <div class="band" style="padding-bottom:12px"><div class="in"><div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 id="cT" style="margin:0"></h2><div class="row"><button class="small" id="help">Gợi ý</button><button class="small" id="end">Kết thúc và nhận xét</button><button class="small" id="quit">Thoát</button></div></div>
+  <div id="p2" hidden></div><div id="log" aria-live="polite"></div><div id="rep"></div></div></div>
+  <div class="dock" id="dock"><div class="in"><button class="mic" id="mic" aria-label="Bấm để nói"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button><textarea id="txt" aria-label="Câu trả lời" lang="en" placeholder="Bấm micro và nói, hoặc gõ ở đây"></textarea><button class="go" id="send">Gửi</button><p id="live" class="mut" aria-live="polite"></p></div></div>
+ </div>
+</section>
+
+<section data-v="so-tu" hidden><div class="band"><div class="in"><h1>Sổ từ</h1><div id="rev"></div><h2>Cụm từ đã lưu</h2><div id="phL"></div><h2 style="margin-top:32px">Lỗi cần nhớ</h2><div id="fxL"></div></div></div></section>
+<section data-v="tien-bo" hidden><div class="band"><div class="in"><h1>Tiến bộ</h1><div class="nums" id="nums"></div><h2>Số từ đã nói, 14 ngày qua</h2><div class="days" id="days"></div><h2>Các buổi đã học</h2><div id="ses"></div></div></div></section>
+<section data-v="tai-lieu" hidden><div class="band"><div class="in"><h1>Tài liệu luyện Speaking</h1><p>Các đường dẫn này lấy từ kết quả tìm kiếm ngày 27/12/2026, chưa mở kiểm tra từng trang. Phần cụm từ và câu hỏi trong app được soạn riêng theo dạng bài thi, không phải đề thật.</p><div class="src" id="src"></div></div></div>
+<div class="band tint"><div class="in"><h2>Band 9 trông như thế nào</h2><p>Tóm tắt theo tiêu chí công khai. Bản gốc ở liên kết đầu tiên phía trên.</p><ul><li><b>Trôi chảy và mạch lạc.</b> Nói liền mạch, hiếm khi lặp hay tự sửa. Nếu ngừng thì là để nghĩ ý, không phải để tìm từ.</li><li><b>Từ vựng.</b> Linh hoạt, chính xác ở mọi chủ đề, dùng thành ngữ tự nhiên.</li><li><b>Ngữ pháp.</b> Đủ loại cấu trúc, gần như không lỗi ngoài những sơ suất người bản xứ cũng mắc.</li><li><b>Phát âm.</b> Dễ nghe suốt bài, trọng âm và ngữ điệu tinh tế. Không cần giọng Anh hay Mỹ.</li></ul></div></div></section>
+</main>
+
+<dialog id="sh" aria-label="Nhại lại"><p class="mut">Nghe, rồi bấm micro và đọc lại. Từ gạch chân là từ máy chưa nghe ra.</p><p id="shT" lang="en"></p><p id="shR" aria-live="polite"></p><div class="row"><button id="shL">Nghe</button><button id="shSl">Nghe chậm</button><button class="go" id="shM">Đọc lại</button><button id="shX">Đóng</button></div></dialog>
+<script src="topics.js"></script><script src="app.js"></script></body></html>
