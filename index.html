@@ -1368,6 +1368,7 @@
       <b>Dự án trong KCN, CCN, KCX</b> hưởng ưu đãi đầu tư như địa bàn khó khăn; <b>khu kinh tế, khu công nghệ cao</b> như địa bàn đặc biệt khó khăn (khoản 7 Điều 22 NĐ 96/2026). Riêng <b>thuế TNDN</b>: KCN, CCN không thuộc địa bàn ưu đãi thuế TNDN — địa bàn ưu đãi thuế chỉ gồm xã đặc biệt khó khăn, xã khó khăn (khoản 2, 3 Điều 22 NĐ 96/2026), khu kinh tế, khu công nghệ cao (khoản 3 Điều 18 NĐ 320/2025, sửa đổi bởi NĐ 441/2026). Vì vậy dự án trong KCN, CCN hưởng ưu đãi thuế TNDN theo <b>xã/phường nơi đặt dự án</b>; KCN ở xã đặc biệt khó khăn được mức của địa bàn đặc biệt khó khăn. Ngoài ra, dự án nằm trên nhiều xã xác định theo xã có phần lớn diện tích (khoản 6). Nếu cùng lúc đáp ứng nhiều mức, áp dụng mức cao nhất.
       <b>Miễn tiền thuê đất:</b> dự án thông thường theo Điều 39 NĐ 103/2024/NĐ-CP (sđ NĐ 261/2025, 291/2025, 50/2026); dự án xã hội hóa, phi lợi nhuận theo Nghị quyết 56/2026/NQ-HĐND (hiệu lực 05/10/2026). Đất thương mại, dịch vụ và nhà ở thương mại không được miễn, giảm (điểm a khoản 1 Điều 157 Luật Đất đai).
         </div>
+    <div id="incSectorPanel"></div>
     <h3 class="zone-head" id="fillHead">Tình hình lấp đầy khu công nghiệp, cụm công nghiệp đang hoạt động</h3>
     <div id="fillPanel"></div>
     <h3 class="zone-head">Khu kinh tế, khu công nghiệp, cụm công nghiệp theo Quy hoạch tỉnh</h3>
@@ -4307,7 +4308,7 @@ const TIMELINE_SAMPLES = {
     rows: [
       { g: 2, s: 2, task: "Chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư", agency: "Sở Tài chính → Chủ tịch UBND tỉnh", days: 17, dk: "ct_tinh" },
       { g: 2, s: 3, task: "Thành lập doanh nghiệp dự án (ERC)", agency: "Sở Tài chính", days: 3, dk: "erc" },
-      { g: 3, s: 1, task: "Thu hồi đất, bồi thường, giải phóng mặt bằng; giao đất, cho thuê đất", agency: "UBND cấp xã, Sở Nông nghiệp và Môi trường → UBND tỉnh", days: 0, parallel: true },
+      { g: 3, s: 1, task: "Ký quỹ bảo đảm thực hiện dự án (3% / 2% / 1% lũy tiến trên vốn đầu tư — khoản 1 Điều 30 Luật Đầu tư, Điều 27 NĐ 96/2026); thu hồi đất, bồi thường, giải phóng mặt bằng; giao đất, cho thuê đất", agency: "UBND cấp xã, Sở Nông nghiệp và Môi trường → UBND tỉnh", days: 0, parallel: true },
       { g: 4, s: 2, task: "Lập, thẩm định báo cáo đánh giá tác động môi trường (ĐTM)", agency: "Sở / Bộ Nông nghiệp và Môi trường", days: 0, parallel: true },
       { g: 5, s: 2, task: "Thẩm định Báo cáo nghiên cứu khả thi hạ tầng (được miễn giấy phép xây dựng)", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế", days: 16, dk: "fs" },
       { g: 5, s: 3, task: "Thẩm định thiết kế về PCCC — lồng ghép trong thẩm định Báo cáo nghiên cứu khả thi ở bước 5.2 (NĐ 347/2026/NĐ-CP, từ 15/9/2026)", agency: "Sở Xây dựng / Ban Quản lý Khu kinh tế (lồng ghép)", days: 0, parallel: true },
@@ -4412,8 +4413,8 @@ const INCENTIVE_DATA = [
     cat: "diaban",
     communes: ["Tân Thới","Tân Phú Đông","Tân Phước 1","Tân Phước 2","Tân Phước 3","Hưng Thạnh","Thường Phước","Long Khánh","Long Phú Thuận","Thường Lạc","An Bình","Hồng Ngự","Tân Hồng","Tân Thành","Tân Hộ Cơ","An Phước","An Hòa","Tam Nông","Phú Thọ","Tràm Chim","Phú Cường","An Long","Tháp Mười","Thanh Mỹ","Mỹ Quí","Đốc Binh Kiều","Trường Xuân","Phương Thịnh"],
     incentives: [
-      { label: "Thuế suất TNDN", detail: "10% trong 15 năm (mức phổ thông 20%).", ref: "Điểm c khoản 1, Điều 19 NĐ 320/2025/NĐ-CP" },
-      { label: "Miễn/giảm thuế TNDN", detail: "Miễn 4 năm, giảm 50% số thuế phải nộp trong 9 năm tiếp theo.", ref: "Khoản 1, Điều 20 NĐ 320/2025/NĐ-CP" },
+      { label: "Thuế suất TNDN", detail: "10% trong 15 năm (mức phổ thông 20%).", ref: "Điểm c khoản 1 Điều 13 Luật 67/2025/QH15; điểm c khoản 1, Điều 19 NĐ 320/2025/NĐ-CP" },
+      { label: "Miễn/giảm thuế TNDN", detail: "Miễn 4 năm, giảm 50% số thuế phải nộp trong 9 năm tiếp theo.", ref: "Điểm a khoản 1 Điều 14 Luật 67/2025/QH15; khoản 1, Điều 20 NĐ 320/2025/NĐ-CP" },
       { label: "Miễn tiền thuê đất (thuê trực tiếp từ Nhà nước)", detail: "11 năm (mức thường) — 15 năm (kèm ngành ưu đãi đầu tư) — toàn bộ thời gian thuê (kèm ngành đặc biệt ưu đãi đầu tư).", ref: "Khoản 2; điểm b/c/d/đ khoản 3, Điều 39 NĐ 103/2024/NĐ-CP (sđ NĐ 291/2025/NĐ-CP)" },
       { label: "Miễn tiền thuê đất — dự án xã hội hóa (giáo dục, y tế, văn hóa, thể thao, môi trường…)", detail: "25 năm — 30 năm (kèm ngành ưu đãi đầu tư) — toàn bộ thời gian thuê (kèm ngành đặc biệt ưu đãi đầu tư); dự án phi lợi nhuận: toàn bộ thời gian thuê. Tính sau thời gian miễn trong xây dựng cơ bản.", ref: "Điều 3 NQ 56/2026/NQ-HĐND tỉnh Đồng Tháp (hiệu lực 05/10/2026)" },
       { label: "Miễn thuế NK hàng hóa tạo TSCĐ", detail: "Miễn 100% (máy móc, thiết bị, phương tiện vận tải chuyên dùng, vật tư xây dựng trong nước chưa sản xuất được).", ref: "Khoản 11 Điều 16 Luật 107/2016/QH13; Điều 14 NĐ 134/2016/NĐ-CP (sđ NĐ 182/2025)" },
@@ -4428,8 +4429,8 @@ const INCENTIVE_DATA = [
     cat: "diaban",
     communes: ["Gò Công Đông","Tân Điền","Tân Hòa","Tân Đông","Gia Thuận","Vĩnh Bình","Đồng Sơn","Phú Thành","Long Bình","Vĩnh Hựu","Phong Mỹ","Ba Sao","Mỹ Thọ","Bình Hàng Trung","Mỹ Hiệp","Phú Hựu","Tân Nhuận Đông","Tân Phú Trung","Lai Vung","Hòa Long","Phong Hòa","Tân Dương","Mỹ An Hưng","Tân Khánh Trung","Lấp Vò","Thanh Bình","Tân Thạnh","Bình Thành","Tân Long","Mỹ Trà"],
     incentives: [
-      { label: "Thuế suất TNDN", detail: "17% trong 10 năm; nếu dự án thuộc ngành nghề ưu đãi nhóm cao thì hưởng mức 10%/15 năm như địa bàn đặc biệt khó khăn.", ref: "Điểm b khoản 4, Điều 19 NĐ 320/2025/NĐ-CP" },
-      { label: "Miễn/giảm thuế TNDN", detail: "Miễn 2 năm, giảm 50% số thuế phải nộp trong 4 năm tiếp theo (hoặc hưởng như địa bàn đặc biệt khó khăn nếu thuộc ngành ưu đãi nhóm cao).", ref: "Khoản 2, Điều 20 NĐ 320/2025/NĐ-CP" },
+      { label: "Thuế suất TNDN", detail: "17% trong 10 năm. Dự án thuộc ngành ưu đãi thuế TNDN tại các điểm a–đ khoản 2 Điều 12 Luật Thuế TNDN (công nghệ cao, công nghiệp hỗ trợ ưu tiên, năng lượng tái tạo, hạ tầng…) hưởng 10% trong 15 năm ở mọi địa bàn; doanh nghiệp được chọn mức có lợi nhất.", ref: "Điểm b khoản 4 Điều 13, khoản 1 Điều 12 Luật 67/2025/QH15; điểm b khoản 4, Điều 19 NĐ 320/2025/NĐ-CP" },
+      { label: "Miễn/giảm thuế TNDN", detail: "Miễn 2 năm, giảm 50% số thuế phải nộp trong 4 năm tiếp theo (dự án thuộc các điểm a–đ nêu trên: miễn 4 năm, giảm 50% trong 9 năm tiếp theo).", ref: "Khoản 2 Điều 14 Luật 67/2025/QH15; khoản 2, Điều 20 NĐ 320/2025/NĐ-CP" },
       { label: "Miễn tiền thuê đất (thuê trực tiếp từ Nhà nước)", detail: "7 năm (mức thường) — 11 năm (kèm ngành ưu đãi đầu tư) — 15 năm (kèm ngành đặc biệt ưu đãi đầu tư).", ref: "Khoản 2; điểm b/c/d/đ khoản 3, Điều 39 NĐ 103/2024/NĐ-CP (sđ NĐ 291/2025/NĐ-CP)" },
       { label: "Miễn tiền thuê đất — dự án xã hội hóa (giáo dục, y tế, văn hóa, thể thao, môi trường…)", detail: "20 năm — 25 năm (kèm ngành ưu đãi đầu tư) — 30 năm (kèm ngành đặc biệt ưu đãi đầu tư); dự án phi lợi nhuận: toàn bộ thời gian thuê. Tính sau thời gian miễn trong xây dựng cơ bản.", ref: "Điều 3 NQ 56/2026/NQ-HĐND tỉnh Đồng Tháp (hiệu lực 05/10/2026)" },
       { label: "Miễn thuế NK hàng hóa tạo TSCĐ", detail: "Miễn 100%, áp dụng như địa bàn đặc biệt khó khăn.", ref: "Khoản 11 Điều 16 Luật 107/2016/QH13; Điều 14 NĐ 134/2016/NĐ-CP (sđ NĐ 182/2025)" },
@@ -4903,6 +4904,38 @@ const TNDN_LEGAL = [
   { ref: "Khoản 7 Điều 14, Luật 143/2025/QH15", url: "docs/luat-dau-tu-2025-so-143-2025-qh15.pdf", detail: "Dự án không được ưu đãi đầu tư theo địa bàn.", quote: "7. Ưu đãi đầu tư quy định tại điểm b khoản 1 Điều này không áp dụng đối với các dự án đầu tư sau đây: a) Dự án đầu tư khai thác khoáng sản theo quy định của pháp luật về địa chất và khoáng sản; b) Dự án đầu tư sản xuất, kinh doanh hàng hóa, dịch vụ thuộc đối tượng chịu thuế tiêu thụ đặc biệt theo quy định của Luật Thuế tiêu thụ đặc biệt, trừ dự án sản xuất ô tô, tàu bay, du thuyền; c) Dự án đầu tư xây dựng nhà ở thương mại theo quy định của pháp luật về nhà ở." },
   { ref: "Khoản 3, 5 Điều 19, NĐ 96/2026/NĐ-CP", url: "docs/nd-96-2026-nd-cp.pdf", detail: "Ngưỡng ưu đãi theo quy mô vốn, lao động.", quote: "3. Dự án đầu tư có quy mô vốn đầu tư từ 6.000 tỷ đồng trở lên khi đáp ứng đủ các điều kiện sau: a) Thực hiện giải ngân tối thiểu 6.000 tỷ đồng trong thời hạn 03 năm kể từ ngày được cấp Giấy chứng nhận đăng ký đầu tư, Quyết định chấp thuận chủ trương đầu tư đồng thời với chấp thuận nhà đầu tư (đối với dự án không thuộc diện cấp Giấy chứng nhận đăng ký đầu tư) hoặc Quyết định chấp thuận nhà đầu tư (đối với dự án không thuộc diện cấp Giấy chứng nhận đăng ký đầu tư); b) Có tổng doanh thu tối thiểu đạt 10.000 tỷ đồng mỗi năm trong thời gian chậm nhất sau 03 năm kể từ năm có doanh thu hoặc sử dụng từ 3.000 lao động thường xuyên bình quân hằng năm trở lên theo quy định của pháp luật về lao động chậm nhất sau 03 năm kể từ năm có doanh thu. … 5. Dự án đầu tư tại vùng nông thôn sử dụng từ 500 lao động thường xuyên bình quân hằng năm trở lên theo quy định của pháp luật về lao động (không bao gồm lao động làm việc không trọn thời gian và lao động có hợp đồng lao động dưới 12 tháng)." }
 ];
+const TNDN_SECTOR_VI = `      <li><b>Thuế TNDN theo ngành — áp dụng ở mọi địa bàn</b> (khoản 2 Điều 12, Điều 13, 14 Luật Thuế TNDN 67/2025):
+        <ul>
+          <li>Năng lượng tái tạo, năng lượng sạch; công nghiệp hỗ trợ ưu tiên (tiêu chí c1, c2); phần mềm, chip bán dẫn, trung tâm dữ liệu trí tuệ nhân tạo; vật liệu composit, vật liệu xây dựng nhẹ; sản phẩm cơ khí, hóa chất trọng điểm; nhà máy nước, nhà máy điện, cầu, đường, cảng: <b>10% trong 15 năm, miễn 4 năm, giảm 50% trong 9 năm</b>.</li>
+          <li>Trồng rừng; giống cây trồng, vật nuôi; muối; nhà ở xã hội: <b>10% trong suốt thời gian hoạt động</b>.</li>
+          <li>Xã hội hóa giáo dục, dạy nghề, y tế, văn hóa, thể thao, môi trường (theo danh mục của Thủ tướng): <b>10% trong suốt thời gian hoạt động</b>; miễn 4 năm, giảm 50% trong 9 năm tại xã khó khăn, đặc biệt khó khăn; nơi khác miễn tối đa 4 năm, giảm 50% tối đa 5 năm.</li>
+          <li>Máy móc nông nghiệp, thiết bị tưới tiêu, thức ăn chăn nuôi, thủy sản, sản phẩm tiết kiệm năng lượng, thép cao cấp; sản phẩm công nghệ số khác; cơ sở hỗ trợ doanh nghiệp nhỏ và vừa: <b>17% trong 10 năm, miễn 2 năm, giảm 50% trong 4 năm</b>.</li>
+          <li><b>Hợp tác xã, liên hiệp hợp tác xã</b> nông nghiệp, lâm nghiệp, ngư nghiệp, diêm nghiệp: <b>10%</b> đối với thu nhập ngoài địa bàn ưu đãi thuế (điểm q khoản 2 Điều 12, điểm d khoản 2 Điều 13).</li>
+          <li>Đáp ứng cùng lúc nhiều mức (ngành và địa bàn) thì doanh nghiệp được <b>chọn mức có lợi nhất</b> (khoản 1 Điều 12).</li>
+        </ul></li>
+      <li><b>Không được ưu đãi:</b> hàng hóa, dịch vụ chịu thuế tiêu thụ đặc biệt (xăng, bia, rượu, thuốc lá…) không được ưu đãi thuế TNDN (điểm c khoản 3 Điều 18 Luật Thuế TNDN); các dự án này cùng dự án khai thác khoáng sản, nhà ở thương mại không được ưu đãi đầu tư theo địa bàn (khoản 7 Điều 14 Luật Đầu tư); thu nhập từ chuyển nhượng bất động sản không được ưu đãi thuế, trừ nhà ở xã hội (điểm a khoản 3 Điều 18 Luật Thuế TNDN).</li>
+      <li><b>Ưu đãi theo quy mô</b> chỉ xét cho dự án có vốn từ 6.000 tỷ đồng (kèm điều kiện giải ngân, doanh thu hoặc lao động) hoặc dự án tại vùng nông thôn sử dụng từ 500 lao động thường xuyên (khoản 3, 5 Điều 19 NĐ 96/2026).</li>
+`;
+const TNDN_SECTOR_EN = `      <li><b>CIT incentives by sector — in any location</b> (Clause 2, Article 12, Articles 13 and 14, CIT Law No. 67/2025):
+        <ul>
+          <li>Renewable and clean energy; priority supporting industries (criteria c1, c2); software, semiconductor chips, AI data centres; composite and light building materials; key mechanical and chemical products; water plants, power plants, bridges, roads, ports: <b>10% for 15 years, 4-year exemption and 50% reduction for 9 years</b>.</li>
+          <li>Forestry; plant varieties and livestock breeds; salt; social housing: <b>10% for the whole operating period</b>.</li>
+          <li>Socialised education, vocational training, health, culture, sports and environment (on the Prime Minister’s list): <b>10% for the whole operating period</b>; 4-year exemption and 50% reduction for 9 years in disadvantaged and extremely disadvantaged communes; elsewhere exemption for up to 4 years and 50% reduction for up to 5 years.</li>
+          <li>Agricultural machinery, irrigation equipment, animal and aquatic feed, energy-saving products, high-grade steel; other digital technology products; SME support facilities: <b>17% for 10 years, 2-year exemption and 50% reduction for 4 years</b>.</li>
+          <li><b>Agricultural, forestry, fishery and salt cooperatives</b>: <b>10%</b> on income outside CIT incentive areas (Point q, Clause 2, Article 12; Point d, Clause 2, Article 13).</li>
+          <li>Where several rates apply (sector and location), the enterprise may <b>choose the most favourable one</b> (Clause 1, Article 12).</li>
+        </ul></li>
+      <li><b>No incentives:</b> goods and services subject to special consumption tax (petrol, beer, alcohol, tobacco…) receive no CIT incentive (Point c, Clause 3, Article 18, CIT Law); these projects, mineral extraction and commercial housing receive no location-based investment incentives (Clause 7, Article 14, Law on Investment); income from real estate transfers receives no tax incentive, except social housing (Point a, Clause 3, Article 18, CIT Law).</li>
+      <li><b>Scale-based incentives</b> apply only to projects with capital of VND 6,000 billion or more (with disbursement, revenue or labour conditions) or rural projects employing at least 500 regular workers (Clauses 3 and 5, Article 19, Decree No. 96/2026).</li>
+`;
+const KYQUY_VI = `      <li><b>Phải ký quỹ</b> (hoặc có bảo lãnh ngân hàng) khi dự án đề nghị Nhà nước giao đất, cho thuê đất, cho phép chuyển mục đích sử dụng đất; <b>không phải ký quỹ</b> nếu trúng đấu giá, trúng đấu thầu, hoặc đất có được do nhận chuyển nhượng quyền sử dụng đất của người khác (khoản 1 Điều 30 Luật Đầu tư). Dự án thuê lại đất trong KCN không thuộc diện này.</li>
+      <li><b>Mức ký quỹ</b> lũy tiến từng phần: 3% phần vốn đến 300 tỷ đồng; 2% phần trên 300 đến 1.000 tỷ đồng; 1% phần trên 1.000 tỷ đồng — vốn không gồm tiền sử dụng đất, tiền thuê đất. Giảm 25% (ngành ưu đãi hoặc xã khó khăn) hoặc 50% (ngành đặc biệt ưu đãi, xã đặc biệt khó khăn, hoặc ngành ưu đãi tại xã khó khăn); dự án thuộc khoản 7 Điều 14 Luật Đầu tư không được giảm (khoản 2–4 Điều 27 NĐ 96/2026). Ví dụ: vốn 500 tỷ đồng → 300 × 3% + 200 × 2% = 13 tỷ đồng; nếu thuộc ngành đặc biệt ưu đãi → 6,5 tỷ đồng.</li>
+      <li><b>Thời điểm:</b> sau quyết định chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư (hoặc quyết định chấp thuận nhà đầu tư), trước khi thực hiện bồi thường, hỗ trợ, tái định cư — hoặc trước quyết định giao đất, cho thuê đất nếu nhà đầu tư đã tạm ứng tiền bồi thường (điểm a khoản 5 Điều 27 NĐ 96/2026).</li>
+`;
+const KYQUY_EN = `      <li><b>A deposit</b> (or a bank guarantee) is required when the project asks the State to allocate or lease land or to permit a change of land use; <b>no deposit</b> is required for winners of land use right auctions or investor-selection bids, or where the land was acquired by transfer from other land users (Clause 1, Article 30, Law on Investment). Projects sub-leasing land in industrial parks are not covered.</li>
+      <li><b>Deposit rate</b>, progressive by tranche: 3% of capital up to VND 300 billion; 2% of the part above VND 300 billion up to VND 1,000 billion; 1% of the part above VND 1,000 billion — capital excludes land use levy and land rent. Reduced by 25% (incentivised sector or disadvantaged commune) or 50% (specially incentivised sector, extremely disadvantaged commune, or incentivised sector in a disadvantaged commune); projects under Clause 7, Article 14 of the Law on Investment get no reduction (Clauses 2–4, Article 27, Decree No. 96/2026). Example: capital of VND 500 billion → 300 × 3% + 200 × 2% = VND 13 billion; VND 6.5 billion for a specially incentivised sector.</li>
+      <li><b>Timing:</b> after the decision approving the investment policy and the investor (or the investor approval decision), before compensation, support and resettlement are carried out — or before the land allocation or lease decision if the investor has advanced the compensation (Point a, Clause 5, Article 27, Decree No. 96/2026).</li>
+`;
 const SCALE_NOTE = 'Ưu đãi theo quy mô chỉ xét khi dự án có vốn từ 6.000 tỷ đồng (giải ngân tối thiểu 6.000 tỷ đồng trong 03 năm và doanh thu từ 10.000 tỷ đồng/năm hoặc sử dụng từ 3.000 lao động sau 03 năm kể từ năm có doanh thu), hoặc dự án tại vùng nông thôn sử dụng từ 500 lao động thường xuyên (khoản 3, 5 Điều 19 NĐ 96/2026/NĐ-CP)';
 function scaleNote() {
   const v = Number(String(wizardState.vonDauTu || '').replace(',', '.'));
@@ -4919,6 +4952,12 @@ const RICE_LEGAL = { ref: "Khoản 4 Điều 182, Luật Đất đai 2024 (VBHN 
 const DIEU11_LEGAL = { ref: "Điều 11, Luật 143/2025/QH15", url: "docs/luat-dau-tu-2025-so-143-2025-qh15.pdf", detail: "Quyền chuyển vốn, lợi nhuận, tài sản của nhà đầu tư nước ngoài ra nước ngoài.", quote: "Sau khi thực hiện đầy đủ nghĩa vụ tài chính đối với Nhà nước Việt Nam theo quy định của pháp luật, nhà đầu tư nước ngoài được chuyển ra nước ngoài các tài sản sau đây: 1. Vốn đầu tư, các khoản thanh lý đầu tư; 2. Thu nhập từ hoạt động đầu tư kinh doanh; 3. Tiền và tài sản khác thuộc sở hữu hợp pháp của nhà đầu tư." };
 const DIEU24K1_LEGAL = { ref: "Khoản 1 Điều 24, điểm a khoản 2 Điều 25, Luật 143/2025/QH15", url: "docs/luat-dau-tu-2025-so-143-2025-qh15.pdf", detail: "Chuyển mục đích đất rừng đặc dụng từ 50 ha: Thủ tướng chấp thuận chủ trương.", quote: "1. Dự án đầu tư có yêu cầu chuyển mục đích sử dụng đất rừng đặc dụng, rừng phòng hộ đầu nguồn, rừng phòng hộ biên giới từ 50 ha trở lên; rừng phòng hộ chắn gió, chắn cát bay và rừng phòng hộ chắn sóng, lấn biển từ 500 ha trở lên; rừng sản xuất từ 1.000 ha trở lên. … 2. Trừ trường hợp quy định tại khoản 1 Điều này, Thủ tướng Chính phủ chấp thuận chủ trương đầu tư đối với các dự án đầu tư sau đây: a) Dự án đầu tư quy định tại các khoản 1, 2, 4, 6, 7 và 19 Điều 24 của Luật này;" };
 // mức ký quỹ (tỷ đồng) theo vốn đầu tư (tỷ đồng), lũy tiến từng phần
+function incSectorPanelHtml() {
+  return `<h3 class="zone-head">Ưu đãi thuế TNDN theo ngành và các trường hợp không được ưu đãi</h3>
+    <ul class="dash-list">${TNDN_SECTOR_VI}</ul>${renderLegalList(TNDN_LEGAL)}
+    <h3 class="zone-head">Ký quỹ bảo đảm thực hiện dự án</h3>
+    <ul class="dash-list">${KYQUY_VI}</ul>${renderLegalList(KYQUY_LEGAL)}`;
+}
 function kyQuyBase(v) { v = Math.max(0, v || 0); return Math.min(v, 300) * 0.03 + Math.max(0, Math.min(v, 1000) - 300) * 0.02 + Math.max(0, v - 1000) * 0.01; }
 // lv: 'db' | 'ud' | 'none'; cat: 'dbkk' | 'kk' | ''
 function kyQuyReduce(lv, cat, excluded) { if (excluded) return 0; if (lv === 'db' || cat === 'dbkk' || (lv === 'ud' && cat === 'kk')) return 50; if (lv === 'ud' || cat === 'kk') return 25; return 0; }
@@ -4929,6 +4968,7 @@ function kyQuyText(vonTy, lv, cat, excluded) {
   return HT(`Ước tính với vốn ${kyQuyFmt(vonTy)} tỷ đồng (cần trừ tiền sử dụng đất, tiền thuê đất nếu đã gộp trong tổng vốn): ${kyQuyFmt(b)} tỷ đồng${r ? `, được giảm ${r}% → khoảng ${kyQuyFmt(f)} tỷ đồng` : ''}${excluded ? ' (dự án thuộc khoản 7 Điều 14 Luật Đầu tư — không được giảm)' : ''}.`,
     `Estimate for capital of VND ${kyQuyFmt(vonTy)} billion (deduct land use levy and land rent if included in the total): VND ${kyQuyFmt(b)} billion${r ? `, reduced by ${r}% → about VND ${kyQuyFmt(f)} billion` : ''}${excluded ? ' (project under Clause 7, Article 14 of the Law on Investment — no reduction)' : ''}.`);
 }
+(() => { const el = document.getElementById('incSectorPanel'); if (el) el.innerHTML = incSectorPanelHtml(); })();
 function renderKyQuyWizard() {
   const lm = wizardState.landMethod;
   if (!lm || lm === 'khong_ap_dung') return '';
@@ -6130,18 +6170,7 @@ const HB_SECTIONS = [
   { id: "hb-uudai", part: "II", num: "2.6", title: "Ưu đãi, hỗ trợ đầu tư tại Đồng Tháp", html: () => `
     <ul>
       <li><b>Ưu đãi theo ngành và địa bàn</b> (thuế TNDN, miễn giảm tiền thuê đất, thuế nhập khẩu): tính tự động ở ${hbGo('wizard', 'Sơ đồ tra cứu nhanh')}; danh sách xã ở ${hbGo('incentive', 'tab Ưu đãi theo địa bàn')}.</li>
-      <li><b>Thuế TNDN theo ngành — áp dụng ở mọi địa bàn</b> (khoản 2 Điều 12, Điều 13, 14 Luật Thuế TNDN 67/2025):
-        <ul>
-          <li>Năng lượng tái tạo, năng lượng sạch; công nghiệp hỗ trợ ưu tiên (tiêu chí c1, c2); phần mềm, chip bán dẫn, trung tâm dữ liệu trí tuệ nhân tạo; vật liệu composit, vật liệu xây dựng nhẹ; sản phẩm cơ khí, hóa chất trọng điểm; nhà máy nước, nhà máy điện, cầu, đường, cảng: <b>10% trong 15 năm, miễn 4 năm, giảm 50% trong 9 năm</b>.</li>
-          <li>Trồng rừng; giống cây trồng, vật nuôi; muối; nhà ở xã hội: <b>10% trong suốt thời gian hoạt động</b>.</li>
-          <li>Xã hội hóa giáo dục, dạy nghề, y tế, văn hóa, thể thao, môi trường (theo danh mục của Thủ tướng): <b>10% trong suốt thời gian hoạt động</b>; miễn 4 năm, giảm 50% trong 9 năm tại xã khó khăn, đặc biệt khó khăn; nơi khác miễn tối đa 4 năm, giảm 50% tối đa 5 năm.</li>
-          <li>Máy móc nông nghiệp, thiết bị tưới tiêu, thức ăn chăn nuôi, thủy sản, sản phẩm tiết kiệm năng lượng, thép cao cấp; sản phẩm công nghệ số khác; cơ sở hỗ trợ doanh nghiệp nhỏ và vừa: <b>17% trong 10 năm, miễn 2 năm, giảm 50% trong 4 năm</b>.</li>
-          <li><b>Hợp tác xã, liên hiệp hợp tác xã</b> nông nghiệp, lâm nghiệp, ngư nghiệp, diêm nghiệp: <b>10%</b> đối với thu nhập ngoài địa bàn ưu đãi thuế (điểm q khoản 2 Điều 12, điểm d khoản 2 Điều 13).</li>
-          <li>Đáp ứng cùng lúc nhiều mức (ngành và địa bàn) thì doanh nghiệp được <b>chọn mức có lợi nhất</b> (khoản 1 Điều 12).</li>
-        </ul></li>
-      <li><b>Không được ưu đãi:</b> hàng hóa, dịch vụ chịu thuế tiêu thụ đặc biệt (xăng, bia, rượu, thuốc lá…) không được ưu đãi thuế TNDN (điểm c khoản 3 Điều 18 Luật Thuế TNDN); các dự án này cùng dự án khai thác khoáng sản, nhà ở thương mại không được ưu đãi đầu tư theo địa bàn (khoản 7 Điều 14 Luật Đầu tư); thu nhập từ chuyển nhượng bất động sản không được ưu đãi thuế, trừ nhà ở xã hội (điểm a khoản 3 Điều 18 Luật Thuế TNDN).</li>
-      <li><b>Ưu đãi theo quy mô</b> chỉ xét cho dự án có vốn từ 6.000 tỷ đồng (kèm điều kiện giải ngân, doanh thu hoặc lao động) hoặc dự án tại vùng nông thôn sử dụng từ 500 lao động thường xuyên (khoản 3, 5 Điều 19 NĐ 96/2026).</li>
-      <li><b>Dự án xã hội hóa, phi lợi nhuận:</b> miễn tiền thuê đất theo khu vực, lĩnh vực — ${hbDoc('nq-56-2026-dt', 'Nghị quyết 56/2026/NQ-HĐND')}.</li>
+${TNDN_SECTOR_VI}      <li><b>Dự án xã hội hóa, phi lợi nhuận:</b> miễn tiền thuê đất theo khu vực, lĩnh vực — ${hbDoc('nq-56-2026-dt', 'Nghị quyết 56/2026/NQ-HĐND')}.</li>
       <li><b>Nhà ở xã hội:</b> hỗ trợ 50% chi phí hạ tầng kỹ thuật (tối đa 05 tỷ đồng/dự án), 100% phí, lệ phí — ${hbDoc('dt-nha-o-xa-hoi', 'Nghị quyết 43/2026/NQ-HĐND')}.</li>
       <li><b>Giảm 30% thuế TNDN</b> phải nộp năm 2026 và 2027 cho doanh nghiệp có doanh thu năm không quá 10 tỷ đồng: ${hbDoc('nd-320-2025', 'Nghị định 398/2026/NĐ-CP')}.</li>
       <li><b>Quỹ Hỗ trợ đầu tư</b> cho dự án công nghệ cao, R&D: ${hbDoc('quy-ho-tro-dau-tu', 'Nghị định 182/2024/NĐ-CP')}.</li>
@@ -6321,9 +6350,7 @@ const HB_SECTIONS = [
     ${(!s.dat || s.dat === 'thuelai' || s.dd === 'kcn') ? hbProc('3.3', 'kcn') : ''}
     <h4>Ký quỹ bảo đảm thực hiện dự án</h4>
     <ul>
-      <li><b>Phải ký quỹ</b> (hoặc có bảo lãnh ngân hàng) khi dự án đề nghị Nhà nước giao đất, cho thuê đất, cho phép chuyển mục đích sử dụng đất; <b>không phải ký quỹ</b> nếu trúng đấu giá, trúng đấu thầu, hoặc đất có được do nhận chuyển nhượng quyền sử dụng đất của người khác (khoản 1 Điều 30 Luật Đầu tư). Dự án thuê lại đất trong KCN không thuộc diện này.</li>
-      <li><b>Mức ký quỹ</b> lũy tiến từng phần: 3% phần vốn đến 300 tỷ đồng; 2% phần trên 300 đến 1.000 tỷ đồng; 1% phần trên 1.000 tỷ đồng — vốn không gồm tiền sử dụng đất, tiền thuê đất. Giảm 25% (ngành ưu đãi hoặc xã khó khăn) hoặc 50% (ngành đặc biệt ưu đãi, xã đặc biệt khó khăn, hoặc ngành ưu đãi tại xã khó khăn); dự án thuộc khoản 7 Điều 14 Luật Đầu tư không được giảm (khoản 2–4 Điều 27 NĐ 96/2026). Ví dụ: vốn 500 tỷ đồng → 300 × 3% + 200 × 2% = 13 tỷ đồng; nếu thuộc ngành đặc biệt ưu đãi → 6,5 tỷ đồng.</li>
-      <li><b>Thời điểm:</b> sau quyết định chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư (hoặc quyết định chấp thuận nhà đầu tư), trước khi thực hiện bồi thường, hỗ trợ, tái định cư — hoặc trước quyết định giao đất, cho thuê đất nếu nhà đầu tư đã tạm ứng tiền bồi thường (điểm a khoản 5 Điều 27 NĐ 96/2026). Cách tính nhanh theo vốn của dự án: ${hbGo('wizard', 'Sơ đồ tra cứu nhanh')}.</li>
+${KYQUY_VI.replace(/<\/li>\n$/, '')} Cách tính nhanh theo vốn của dự án: ${hbGo('wizard', 'Sơ đồ tra cứu nhanh')}.</li>
     </ul>
     <h4>Dự án dùng đất chuyên trồng lúa</h4>
     <p>Phải có phương án sử dụng tầng đất mặt và nộp một khoản tiền để Nhà nước bổ sung diện tích đất chuyên trồng lúa bị mất hoặc tăng hiệu quả sử dụng đất trồng lúa (điểm a, b khoản 4 Điều 182 Luật Đất đai).</p>
@@ -6741,6 +6768,8 @@ function hsIncValueEn(v) {
   let s = String(v).replace(/<[^>]+>/g, ''), pick = false;
   const iz = / \(dự án trong KCN\/CCN:[^)]*\)/.test(s); s = s.replace(/ \(dự án trong KCN\/CCN:[^)]*\)/, '');
   s = s.replace(/ — nếu cùng lúc đáp ứng nhiều mức, doanh nghiệp được lựa chọn áp dụng mức ưu đãi có lợi nhất$/, () => { pick = true; return ''; });
+  let low = '';
+  s = s.replace(/ — vốn dự án ([\d.,]+) tỷ đồng chưa đạt ngưỡng 6\.000 tỷ đồng\.$/, (_, v) => { low = ` — the project capital of VND ${v.replace(/\./g, ',')} billion is below the VND 6,000 billion threshold.`; return '.'; });
   const yrs = t => t.replace(/toàn bộ thời gian thuê/, 'the entire lease term').replace(/(\d+) năm/, '$1 years');
   const AGRI = 'subject to Points b1 and b2, Clause 1, Article 4, Decree No. 320/2025 (agricultural or aquatic raw materials at least 30% of production costs; raw or only primarily processed inputs; products not subject to special consumption tax) and separate accounting of this income';
   const T = [
@@ -6773,7 +6802,7 @@ function hsIncValueEn(v) {
     [/^Miễn (.+?) \(thuê đất trực tiếp của Nhà nước\)/, m => `Exemption for ${yrs(m[1])} (land leased directly from the State)`],
     [/^Miễn thuế nhập khẩu hàng hóa tạo tài sản cố định/, () => 'Import duty exemption for goods forming fixed assets (machinery, equipment and materials not yet produced domestically)' + (/5 năm/.test(s) ? '; import duty exemption for raw materials, supplies and components for 5 years from the start of production (if eligible)' : '')]
   ];
-  for (const [re, f] of T) { const m = s.match(re); if (m) return f(m) + (pick ? ' — where several rates apply, the enterprise may choose the most favourable one' : '') + (iz ? ' (for projects in industrial parks or clusters, CIT follows the commune where the project is located — Clause 3, Article 18, Decree No. 320/2025 as amended by Decree No. 441/2026)' : ''); }
+  for (const [re, f] of T) { const m = s.match(re); if (m) return f(m).replace(/\.?$/, low ? '' : '$&') + low + (pick ? ' — where several rates apply, the enterprise may choose the most favourable one' : '') + (iz ? ' (for projects in industrial parks or clusters, CIT follows the commune where the project is located — Clause 3, Article 18, Decree No. 320/2025 as amended by Decree No. 441/2026)' : ''); }
   return s;
 }
 
@@ -7641,7 +7670,7 @@ function enTimeline(key) {
       rows: [
         ['Investment policy approval together with investor approval', 'Department of Finance → Chairman of the Provincial People’s Committee'],
         ['Establishment of the project enterprise (ERC)', 'Department of Finance'],
-        ['Land recovery, compensation and site clearance; land allocation or land lease', 'Commune-level People’s Committee, Department of Agriculture and Environment → Provincial People’s Committee'],
+        ['Project performance deposit (3% / 2% / 1% of investment capital, progressive — Clause 1, Article 30, Law on Investment; Article 27, Decree No. 96/2026); land recovery, compensation and site clearance; land allocation or land lease', 'Commune-level People’s Committee, Department of Agriculture and Environment → Provincial People’s Committee'],
         ['Preparation and appraisal of the environmental impact assessment (EIA) report', 'Department / Ministry of Agriculture and Environment'],
         ['Appraisal of the infrastructure feasibility study report (exempt from construction permit)', 'Department of Construction / Economic Zone Management Board'],
         ['Fire safety design appraisal — integrated into the feasibility study appraisal (Decree No. 347/2026/NĐ-CP, from 15 September 2026)', 'Integrated at the construction appraisal authority'],
@@ -7777,14 +7806,18 @@ function enIncentives() {
       <input id="enCommune" type="text" placeholder="Search for a commune or ward, e.g. Tháp Mười, Lai Vung, Hồng Ngự…" autocomplete="off" value="${enCommuneQuery.replace(/"/g, '&quot;')}" /></div></div>
     <div id="enCommuneResult">${q ? (hits.length ? hits.map(h => `<div class="en-hit"><b>${h.c}</b> — ${EN_CAT_LABEL[h.id]}</div>`).join('') : '<div class="en-hit">Not in the list of incentive areas — location-based incentives do not apply (sector-based incentives may still apply).</div>') : ''}</div>
     <table class="timeline-table en-table"><thead><tr><th>Incentive</th><th>Extremely difficult areas (and economic zones)</th><th>Difficult areas</th></tr></thead><tbody>
-      <tr><td>Corporate income tax (CIT) rate</td><td>10% for 15 years (standard rate 20%)</td><td>17% for 10 years</td></tr>
-      <tr><td>CIT exemption and reduction</td><td>Exemption for 4 years and 50% reduction for the following 9 years</td><td>Exemption for 2 years and 50% reduction for the following 4 years</td></tr>
+      <tr><td>Corporate income tax (CIT) rate</td><td>10% for 15 years (standard rate 20%)</td><td>17% for 10 years. Projects in CIT-incentivised sectors under Points a–đ, Clause 2, Article 12 of the CIT Law (high technology, priority supporting industries, renewable energy, infrastructure…) receive 10% for 15 years in any location; the enterprise may choose the most favourable rate.</td></tr>
+      <tr><td>CIT exemption and reduction</td><td>Exemption for 4 years and 50% reduction for the following 9 years</td><td>Exemption for 2 years and 50% reduction for the following 4 years (projects under Points a–đ above: exemption for 4 years and 50% reduction for the following 9 years)</td></tr>
       <tr><td>Land rent exemption (land leased directly from the State)</td><td>11 years (standard); 15 years (incentivised sectors); entire lease term (specially incentivised sectors)</td><td>7 years (standard); 11 years (incentivised sectors); 15 years (specially incentivised sectors)</td></tr>
       <tr><td>Land rent exemption — projects under the socialisation policy (education, health care, culture, sports, environment)</td><td>25 years (standard); 30 years (incentivised sectors); entire lease term (specially incentivised sectors); non-profit projects: entire lease term</td><td>20 years (standard); 25 years (incentivised sectors); 30 years (specially incentivised sectors); non-profit projects: entire lease term</td></tr>
       <tr><td>Import duty exemption — goods imported to create fixed assets</td><td>100% exemption</td><td>100% exemption</td></tr>
       <tr><td>Accelerated depreciation</td><td>Up to twice the straight-line rate</td><td>Up to twice the straight-line rate</td></tr>
     </tbody></table>
-    <div class="note">Legal bases: Articles 19–20 of Decree No. 320/2025/NĐ-CP (CIT); Article 39 of Decree No. 103/2024/NĐ-CP (land rent); Resolution No. 56/2026/NQ-HĐND of the Đồng Tháp Provincial People’s Council (socialisation and non-profit projects, effective 5 October 2026); Clause 11, Article 16 of the Law on Import and Export Duties No. 107/2016/QH13; Article 13 of Circular No. 45/2013/TT-BTC. For corporate income tax, the tax-incentive areas are communes with extremely difficult or difficult conditions, economic zones and high-tech parks (Clause 3, Article 18, Decree No. 320/2025/NĐ-CP, as amended by Decree No. 441/2026/NĐ-CP); projects in industrial parks and clusters follow the classification of the commune in which they are located, while other investment incentives treat them as difficult areas. <b>Land for commercial and service purposes and for commercial housing is not eligible for land rent exemption or reduction</b> (Point a, Clause 1, Article 157 of Land Law No. 31/2024/QH15). Land acquired by agreement from land users is not leased from the State and is therefore not eligible for land rent incentives.</div>
+    <div class="note">Legal bases: Articles 12–14 of the CIT Law No. 67/2025/QH15 and Articles 19–20 of Decree No. 320/2025/NĐ-CP (CIT); Article 39 of Decree No. 103/2024/NĐ-CP (land rent); Resolution No. 56/2026/NQ-HĐND of the Đồng Tháp Provincial People’s Council (socialisation and non-profit projects, effective 5 October 2026); Clause 11, Article 16 of the Law on Import and Export Duties No. 107/2016/QH13; Article 13 of Circular No. 45/2013/TT-BTC. For corporate income tax, the tax-incentive areas are communes with extremely difficult or difficult conditions, economic zones and high-tech parks (Clause 3, Article 18, Decree No. 320/2025/NĐ-CP, as amended by Decree No. 441/2026/NĐ-CP); projects in industrial parks and clusters follow the classification of the commune in which they are located, while other investment incentives treat them as difficult areas. <b>Land for commercial and service purposes and for commercial housing is not eligible for land rent exemption or reduction</b> (Point a, Clause 1, Article 157 of Land Law No. 31/2024/QH15). Land acquired by agreement from land users is not leased from the State and is therefore not eligible for land rent incentives.</div>
+    <h3 class="zone-head">CIT incentives by sector and cases not eligible for incentives</h3>
+    <ul class="dash-list en-list">${TNDN_SECTOR_EN}</ul>${enLegalList(enNew(TNDN_LEGAL, EN_NEW_LEGAL.tndn))}
+    <h3 class="zone-head">Project performance deposit</h3>
+    <ul class="dash-list en-list">${KYQUY_EN}</ul>${enLegalList(enNew(KYQUY_LEGAL, EN_NEW_LEGAL.kyquy))}
     <h3 class="zone-head">Other incentives and support</h3>
     <ul class="dash-list en-list">
       <li><b>Strategic technology and high-tech enterprises (Group 1):</b> CIT rate of 10% for 25 years (Decree No. 441/2026/NĐ-CP).</li>
@@ -8235,18 +8268,7 @@ const EN_HB_SECTIONS = [
   { id: 'hb-uudai', part: 'II', num: '2.6', title: 'Investment incentives and support in Đồng Tháp', html: () => `
     <ul>
       <li><b>Incentives by sector and location</b> (CIT, land rent exemption and reduction, import duty): see the ${enGo('incentives', 'Investment Incentives')} tab, including the list of communes.</li>
-      <li><b>CIT incentives by sector — in any location</b> (Clause 2, Article 12, Articles 13 and 14, CIT Law No. 67/2025):
-        <ul>
-          <li>Renewable and clean energy; priority supporting industries (criteria c1, c2); software, semiconductor chips, AI data centres; composite and light building materials; key mechanical and chemical products; water plants, power plants, bridges, roads, ports: <b>10% for 15 years, 4-year exemption and 50% reduction for 9 years</b>.</li>
-          <li>Forestry; plant varieties and livestock breeds; salt; social housing: <b>10% for the whole operating period</b>.</li>
-          <li>Socialised education, vocational training, health, culture, sports and environment (on the Prime Minister’s list): <b>10% for the whole operating period</b>; 4-year exemption and 50% reduction for 9 years in disadvantaged and extremely disadvantaged communes; elsewhere exemption for up to 4 years and 50% reduction for up to 5 years.</li>
-          <li>Agricultural machinery, irrigation equipment, animal and aquatic feed, energy-saving products, high-grade steel; other digital technology products; SME support facilities: <b>17% for 10 years, 2-year exemption and 50% reduction for 4 years</b>.</li>
-          <li><b>Agricultural, forestry, fishery and salt cooperatives</b>: <b>10%</b> on income outside CIT incentive areas (Point q, Clause 2, Article 12; Point d, Clause 2, Article 13).</li>
-          <li>Where several rates apply (sector and location), the enterprise may <b>choose the most favourable one</b> (Clause 1, Article 12).</li>
-        </ul></li>
-      <li><b>No incentives:</b> goods and services subject to special consumption tax (petrol, beer, alcohol, tobacco…) receive no CIT incentive (Point c, Clause 3, Article 18, CIT Law); these projects, mineral extraction and commercial housing receive no location-based investment incentives (Clause 7, Article 14, Law on Investment); income from real estate transfers receives no tax incentive, except social housing (Point a, Clause 3, Article 18, CIT Law).</li>
-      <li><b>Scale-based incentives</b> apply only to projects with capital of VND 6,000 billion or more (with disbursement, revenue or labour conditions) or rural projects employing at least 500 regular workers (Clauses 3 and 5, Article 19, Decree No. 96/2026).</li>
-      <li><b>Socialisation and non-profit projects:</b> land rent exemption by area and sector — ${enDoc('nq-56-2026-dt', 'Resolution No. 56/2026/NQ-HĐND')}.</li>
+${TNDN_SECTOR_EN}      <li><b>Socialisation and non-profit projects:</b> land rent exemption by area and sector — ${enDoc('nq-56-2026-dt', 'Resolution No. 56/2026/NQ-HĐND')}.</li>
       <li><b>Social housing:</b> support for 50% of technical infrastructure costs (up to VND 5 billion per project) and 100% of fees and charges — ${enDoc('dt-nha-o-xa-hoi', 'Resolution No. 43/2026/NQ-HĐND')}.</li>
       <li><b>30% reduction of CIT payable</b> for 2026 and 2027 for enterprises with annual revenue of up to VND 10 billion: Decree No. 398/2026/NĐ-CP.</li>
       <li><b>Investment Support Fund</b> for high-tech and R&D projects: ${enDoc('quy-ho-tro-dau-tu', 'Decree No. 182/2024/NĐ-CP')}.</li>
@@ -8412,10 +8434,7 @@ const EN_HB_SECTIONS = [
     ${(!s.dat || s.dat === 'thuelai' || s.dd === 'kcn') ? enHbProc('3.3', 'kcn') : ''}
     <h4>Project performance deposit</h4>
     <ul>
-      <li><b>A deposit</b> (or a bank guarantee) is required when the project asks the State to allocate or lease land or to permit a change of land use; <b>no deposit</b> is required for winners of land use right auctions or investor-selection bids, or where the land was acquired by transfer from other land users (Clause 1, Article 30, Law on Investment). Projects sub-leasing land in industrial parks are not covered.</li>
-      <li><b>Deposit rate</b>, progressive by tranche: 3% of capital up to VND 300 billion; 2% of the part above VND 300 billion up to VND 1,000 billion; 1% of the part above VND 1,000 billion — capital excludes land use levy and land rent. Reduced by 25% (incentivised sector or disadvantaged commune) or 50% (specially incentivised sector, extremely disadvantaged commune, or incentivised sector in a disadvantaged commune); projects under Clause 7, Article 14 of the Law on Investment get no reduction (Clauses 2–4, Article 27, Decree No. 96/2026). Example: capital of VND 500 billion → 300 × 3% + 200 × 2% = VND 13 billion; VND 6.5 billion for a specially incentivised sector.</li>
-      <li><b>Timing:</b> after the decision approving the investment policy and the investor (or the investor approval decision), before compensation, support and resettlement are carried out — or before the land allocation or lease decision if the investor has advanced the compensation (Point a, Clause 5, Article 27, Decree No. 96/2026).</li>
-    </ul>
+${KYQUY_EN}    </ul>
     <h4>Projects using specialised rice land</h4>
     <p>A topsoil use plan is required, and a payment must be made so the State can replace the lost specialised rice land or improve the efficiency of rice land use (Points a and b, Clause 4, Article 182, Land Law).</p>
     <h4>Legal basis</h4>${enLegalList([...enNew(KYQUY_LEGAL, EN_NEW_LEGAL.kyquy), enNew1(RICE_LEGAL, EN_NEW_LEGAL.rice)])}` },
