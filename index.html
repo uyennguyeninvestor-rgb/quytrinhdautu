@@ -1051,6 +1051,24 @@
   .ref-quote a:hover { text-decoration: underline; }
   .ref-quote a svg { width: 10px; height: 10px; stroke: currentColor; }
 
+  /* ---- Dẫn chiếu điều khoản trong trích dẫn (bấm để xem nguyên văn tại chỗ) ---- */
+  button.xref { font: inherit; font-weight: 700; color: var(--accent); background: none; border: 0; padding: 0 1px; margin: 0; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; border-radius: 3px; }
+  button.xref:hover, button.xref:focus-visible, button.xref[aria-expanded="true"] { text-decoration-style: solid; background: var(--accent-soft); }
+  .xref-off { font-weight: 700; font-style: inherit; }
+  .xref-panel { font-style: normal; margin: 4px 0 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--accent-warm); border-radius: 0 8px 8px 0; }
+  .xref-panel .xp-h { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 12.5px; margin-bottom: 6px; }
+  .xref-panel .xp-k { font-weight: 700; color: var(--accent-warm); }
+  .xref-panel .xp-doc { color: var(--text-muted); flex: 1; min-width: 160px; }
+  .xref-panel .xp-close { border: 0; background: none; cursor: pointer; color: var(--text-muted); font-size: 13px; line-height: 1; padding: 2px 4px; }
+  .xref-panel .xp-b { max-height: 380px; overflow: auto; }
+  .ref-quote .xref-panel .xp-b p { font-size: 13px; margin: 0 0 6px; }
+  .ref-quote .xref-panel p.xp-title { font-weight: 700; font-style: normal; font-family: inherit; }
+  .ref-quote .xref-panel p.xp-lead, .ref-quote .xref-panel p.xp-gap { color: var(--text-muted); }
+  .xref-panel .xp-scan img { display: block; width: 100%; max-width: 680px; height: auto; margin: 0 0 4px; background: #fff; border-radius: 4px; border: 1px solid var(--border); }
+  .ref-quote .xref-panel p.xp-note, .ref-quote .xref-panel p.xp-amend, .ref-quote .xref-panel p.xp-miss { font-family: inherit; font-style: normal; font-size: 12px; color: var(--text-muted); }
+  .ref-quote .xref-panel p.xp-amend { color: var(--accent-warm); background: var(--accent-warm-soft); padding: 6px 8px; border-radius: 6px; }
+  .xref-panel .xp-foot a { font-size: 12px; }
+
   /* ---- Bấm vào số ngày ---- */
   .days-btn { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; border: 1px dashed transparent; transition: box-shadow .15s ease, border-color .15s ease; }
   .days-btn svg { width: 11px; height: 11px; flex-shrink: 0; opacity: .8; }
@@ -3070,6 +3088,262 @@ function renderLegalList(arr) {
   }).join('')}</div>`;
 }
 
+// ===== Dẫn chiếu điều khoản trong trích dẫn: in đậm + bấm để xem nguyên văn ngay tại chỗ =====
+// Dữ liệu từng văn bản: docs/xref/<tên-file>.json (tạo từ PDF gốc trong docs/). Văn bản scan hiển thị ảnh cắt từ bản gốc.
+const XREF_INDEX = {"dong-thap-nq-56-2026-mien-tien-thue-dat": "ocr", "dong-thap-qd-1717-2026-dia-ban-uu-dai": "ocr", "dong-thap-qd-2860-2026-chuong-trinh-nha-o": "ocr", "dong-thap-qd-72-2026-phan-cap-dat-dai": "ocr", "luat-24-2026-qh16": "ocr", "luat-34-2026-qh16": "ocr", "luat-bvmt-46-2026-qh16": "ocr", "luat-bvmt-vbhn-98-2026": "text", "luat-dat-dai-2024-so-31-2024-qh15": "text", "luat-dat-dai-47-2026-qh16": "ocr", "luat-dat-dai-vbhn-133-2025": "text", "luat-dau-gia-vbhn-104-2026": "ocr", "luat-dau-thau-22-2023-qh15": "ocr", "luat-dau-thau-60-2026-qh16": "ocr", "luat-dau-tu-2025-so-143-2025-qh15": "text", "luat-dau-tu-cong-58-2024-qh15": "text", "luat-doanh-nghiep-vbhn-2025": "ocr", "luat-kdbds-29-2023-qh15": "text", "luat-kdbds-48-2026-qh16": "ocr", "luat-nha-o-27-2023-qh15": "text", "luat-nha-o-56-2026-qh16": "ocr", "luat-pccc-vbhn-2026": "ocr", "luat-thue-tndn-67-2025-qh15": "ocr", "nd-102-2024-nd-cp": "ocr", "nd-103-2024-nd-cp": "ocr", "nd-274-2026-nd-cp": "ocr", "nd-320-2025-nd-cp": "ocr", "nd-347-2026-nd-cp": "text", "nd-349-2026-nd-cp": "ocr", "nd-393-2026-nd-cp": "ocr", "nd-96-2026-nd-cp": "ocr", "nq-254-2025-qh15": "ocr"};
+// văn bản sửa đổi → [văn bản gốc, tên văn bản gốc trong nhãn trích dẫn, số điều của chính văn bản sửa đổi]
+const XREF_AMEND_BASE = { 'luat-34-2026-qh16': ['luat-dau-tu-2025-so-143-2025-qh15', /Luật Đầu tư|Law on Investment|Investment Law/, 3], 'luat-24-2026-qh16': ['luat-dau-tu-2025-so-143-2025-qh15', /Luật Đầu tư|Law on Investment|Investment Law/, 3], 'luat-bvmt-46-2026-qh16': ['luat-bvmt-vbhn-98-2026', /Luật (?:Bảo vệ môi trường|BVMT)|Environmental Protection/, 4] };
+// điều mới do luật sửa đổi bổ sung → [văn bản chứa nguyên văn, trang, căn cứ]
+const XREF_NEW_ART = { 'luat-dau-tu-2025-so-143-2025-qh15': {
+  '17a': ['luat-34-2026-qh16', 5, 'khoản 9 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027)', 'Clause 9, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027)'],
+  '17b': ['luat-34-2026-qh16', 6, 'khoản 9 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027)', 'Clause 9, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027)'],
+  '49a': ['luat-34-2026-qh16', 9, 'khoản 19 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027)', 'Clause 19, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027)'] } };
+const XREF_AMEND_MULTI = new Set(['luat-146-2025-qh15', 'luat-42-2026-qh16', 'luat-43-2024-qh15', 'luat-57-2024-qh15', 'luat-90-2025-qh15']);
+const XREF_NAMED = [
+  [/^Luật Đầu tư công/, 'luat-dau-tu-cong-58-2024-qh15', 2025],
+  [/^Luật Đầu tư(?: số 143\/2025\/QH15)?$/, 'luat-dau-tu-2025-so-143-2025-qh15', 2026],
+  [/^Luật Đất đai(?: số 31\/2024\/QH15| năm 2024)?$/, 'luat-dat-dai-vbhn-133-2025', 2024],
+  [/^Luật Đất đai số 47\/2026\/QH16$/, 'luat-dat-dai-47-2026-qh16', 2026],
+  [/^Luật Đấu thầu số 60\/2026\/QH16$/, 'luat-dau-thau-60-2026-qh16', 2026],
+  [/^Luật Đấu thầu(?: số 22\/2023\/QH15)?$/, 'luat-dau-thau-22-2023-qh15', 2023],
+  [/^Luật Doanh nghiệp/, 'luat-doanh-nghiep-vbhn-2025', 2021],
+  [/^Luật Nhà ở(?: số 27\/2023\/QH15)?$/, 'luat-nha-o-27-2023-qh15', 2024],
+  [/^Luật Kinh doanh bất động sản(?: số 29\/2023\/QH15)?$/, 'luat-kdbds-29-2023-qh15', 2024],
+  [/^Luật Bảo vệ môi trường(?: năm 2020)?$/, 'luat-bvmt-vbhn-98-2026', 2021],
+  [/^Luật Đấu giá tài sản/, 'luat-dau-gia-vbhn-104-2026', 2017],
+  [/^Luật Thuế thu nhập doanh nghiệp/, 'luat-thue-tndn-67-2025-qh15', 2025],
+  [/^Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ/, 'luat-pccc-vbhn-2026', 2025],
+];
+// Ghi chú hiệu lực cho văn bản đích (đã đối chiếu: Luật 24, 34/2026 sửa Luật Đầu tư; luật mới thay thế từ 01/7/2027)
+const XREF_DOC_NOTE = {
+  'luat-dat-dai-vbhn-133-2025': { vi: 'Luật Đất đai số 31/2024/QH15 được thay thế bởi Luật Đất đai số 47/2026/QH16 từ ngày 01/7/2027.', en: 'Land Law No. 31/2024/QH15 is replaced by Land Law No. 47/2026/QH16 from 1 July 2027.' },
+  'luat-dat-dai-2024-so-31-2024-qh15': { vi: 'Đây là bản gốc năm 2024; nội dung đã được sửa đổi, bổ sung (xem văn bản hợp nhất). Luật này được thay thế bởi Luật Đất đai số 47/2026/QH16 từ ngày 01/7/2027.', en: 'Original 2024 text, since amended (see the consolidated text); replaced by Land Law No. 47/2026/QH16 from 1 July 2027.' },
+  'luat-dau-thau-22-2023-qh15': { vi: 'Bản gốc Luật Đấu thầu số 22/2023/QH15 — đã được sửa đổi bởi các Luật số 57/2024/QH15, 90/2025/QH15… và được thay thế bởi Luật Đấu thầu số 60/2026/QH16 từ ngày 01/3/2027 (lựa chọn nhà đầu tư tiếp tục theo Luật số 22/2023/QH15 đến trước ngày 01/7/2027).', en: 'Original text of Bidding Law No. 22/2023/QH15 — since amended (Laws No. 57/2024/QH15, 90/2025/QH15…) and replaced by Bidding Law No. 60/2026/QH16 from 1 March 2027 (investor selection continues under Law No. 22/2023/QH15 until before 1 July 2027).' },
+  'luat-nha-o-27-2023-qh15': { vi: 'Được thay thế bởi Luật Nhà ở số 56/2026/QH16 từ ngày 01/7/2027.', en: 'Replaced by Housing Law No. 56/2026/QH16 from 1 July 2027.' },
+  'luat-kdbds-29-2023-qh15': { vi: 'Được thay thế bởi Luật Kinh doanh bất động sản số 48/2026/QH16 từ ngày 01/7/2027.', en: 'Replaced by Real Estate Business Law No. 48/2026/QH16 from 1 July 2027.' },
+  'luat-bvmt-vbhn-98-2026': { vi: 'Luật số 46/2026/QH16 sửa đổi, bổ sung một số điều của Luật Bảo vệ môi trường, hiệu lực từ ngày 01/3/2027.', en: 'Law No. 46/2026/QH16 amends some articles of the Law on Environmental Protection, effective 1 March 2027.' },
+  'nq-254-2025-qh15': { vi: 'Nghị quyết này hết hiệu lực từ ngày 01/7/2027.', en: 'This Resolution ceases to be effective from 1 July 2027.' },
+};
+const XREF_ART_NOTE = {
+  'luat-dau-tu-2025-so-143-2025-qh15': {
+    '3': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 1 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 1, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '5': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 2 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 2, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '8': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 4 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 4, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '12': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 5 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 5, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '14': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 6 Điều 1 Luật số 34/2026/QH16 (điểm a, điểm c hiệu lực 01/7/2027; các điểm còn lại hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 6, Article 1 of Law No. 34/2026/QH16 (points a and c effective 1 July 2027; the other points effective 31 March 2027).' },
+    '15': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 7 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 7, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '16': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 8 Điều 1 Luật số 34/2026/QH16 (hiệu lực từ ngày Luật số 34/2026/QH16 được thông qua).', en: 'This Article is amended by Clause 8, Article 1 of Law No. 34/2026/QH16 (effective from the date Law No. 34/2026/QH16 was passed).' },
+    '17': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 9 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027; đồng thời bổ sung Điều 17a, Điều 17b).', en: 'This Article is amended by Clause 9, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027; Articles 17a and 17b are also added).' },
+    '23': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 10 Điều 1 Luật số 34/2026/QH16 (điểm a hiệu lực 01/7/2027; các điểm còn lại hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 10, Article 1 of Law No. 34/2026/QH16 (point a effective 1 July 2027; the other points effective 31 March 2027).' },
+    '24': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 11 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 11, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '25': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 12 Điều 1 Luật số 34/2026/QH16 (hiệu lực 01/7/2027).', en: 'This Article is amended by Clause 12, Article 1 of Law No. 34/2026/QH16 (effective 1 July 2027).' },
+    '28': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 13 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 13, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '31': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 14 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 14, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '44': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 15 Điều 1 Luật số 34/2026/QH16 (điểm a, điểm b hiệu lực 01/3/2027; các điểm còn lại hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 15, Article 1 of Law No. 34/2026/QH16 (points a and b effective 1 March 2027; the other points effective 31 March 2027).' },
+    '45': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 16 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 16, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '46': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 17 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027).', en: 'This Article is amended by Clause 17, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027).' },
+    '49': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 18 Điều 1 Luật số 34/2026/QH16 (hiệu lực 31/3/2027; đồng thời bổ sung Điều 49a).', en: 'This Article is amended by Clause 18, Article 1 of Law No. 34/2026/QH16 (effective 31 March 2027; Article 49a is also added).' },
+    '6': { vi: 'Điều này được sửa đổi, bổ sung bởi khoản 1 Điều 1 Luật số 24/2026/QH16 (hiệu lực 01/3/2027) và khoản 3 Điều 1 Luật số 34/2026/QH16 (hiệu lực 01/7/2027).', en: 'This Article is amended by Clause 1, Article 1 of Law No. 24/2026/QH16 (effective 1 March 2027) and Clause 3, Article 1 of Law No. 34/2026/QH16 (effective 1 July 2027).' },
+    '7': { vi: 'Phụ lục IV (Danh mục ngành, nghề đầu tư kinh doanh có điều kiện) được thay thế bởi Phụ lục ban hành kèm theo Luật số 24/2026/QH16 (hiệu lực 01/3/2027) và được sửa đổi, bổ sung bởi khoản 20 Điều 1 Luật số 34/2026/QH16 (điểm a, điểm b hiệu lực 01/7/2027; điểm c hiệu lực 01/01/2028).', en: 'Annex IV (conditional business lines) is replaced by the Annex to Law No. 24/2026/QH16 (effective 1 March 2027) and amended by Clause 20, Article 1 of Law No. 34/2026/QH16 (points a and b effective 1 July 2027; point c effective 1 January 2028).' },
+  },
+};
+const XREF_LIST = (w, n) => `(?:\\s*(?:,|và|hoặc)\\s*(?:${w}\\s+)?${n})*`;
+const XREF_P_D = '(?:[Cc]ác\\s+)?[Đđ]iểm\\s+[a-zđ]\\d?' + XREF_LIST('điểm', '[a-zđ]\\d?');
+const XREF_P_K = '(?:[Cc]ác\\s+)?[Kk]hoản\\s+\\d{1,2}[a-zđ]?' + XREF_LIST('khoản', '\\d{1,2}[a-zđ]?');
+const XREF_P_A = '(?:[Cc]ác\\s+)?Điều\\s+\\d{1,3}[a-zđ]?' + XREF_LIST('Điều', '\\d{1,3}[a-zđ]?');
+const XREF_NUM = '\\d+/\\d{4}/[A-ZĐ0-9\\-]+';
+const XREF_LAWS = '(?:Đầu tư công|Đầu tư|Đất đai|Đấu thầu|Doanh nghiệp|Nhà ở|Kinh doanh bất động sản|Bảo vệ môi trường|Xây dựng|Đấu giá tài sản|Thuế thu nhập doanh nghiệp|Phòng cháy, chữa cháy và cứu nạn, cứu hộ|Phòng cháy và chữa cháy|Thuế xuất khẩu, thuế nhập khẩu|Quy hoạch đô thị và nông thôn|Quy hoạch)';
+const XREF_P_Q = '(?:Luật|Bộ luật|Nghị định|Nghị quyết|Quyết định|Thông tư)\\s+này'
+  + '|Luật\\s+' + XREF_LAWS + '(?:\\s+(?:năm\\s+\\d{4}|số\\s+' + XREF_NUM + '))?'
+  + '|Luật\\s+số\\s+' + XREF_NUM
+  + '|(?:Nghị định|Nghị quyết|Thông tư|Quyết định)\\s+(?:số\\s+)?' + XREF_NUM;
+const XREF_RE_SRC = '(?:' + XREF_P_D + '\\s+)?(?:' + XREF_P_K + '\\s+)?(?:' + XREF_P_A + '(?:\\s+(?:của\\s+|tại\\s+)?(' + XREF_P_Q + '))?|Điều\\s+này)';
+const xrefYear = d => { const m = (d || '').match(/(?<!\d)20\d\d(?!\d)/g); return m ? +m[m.length - 1] : 0; };
+function xrefByNumber(q) {
+  const m = q.match(/(\d+)\/(\d{4})\/([A-ZĐ0-9\-]+)/);
+  if (!m) return null;
+  const kind = /^Nghị định/.test(q) ? 'nd' : /^Nghị quyết/.test(q) ? 'nq' : /^Thông tư/.test(q) ? 'tt' : /^Quyết định/.test(q) ? 'qd' : 'luat';
+  return Object.keys(XREF_INDEX).find(d => kind === 'luat'
+    ? d.startsWith('luat') && new RegExp(`(^|-)${m[1]}-${m[2]}-qh`).test(d)
+    : d.startsWith(`${kind}-${m[1]}-${m[2]}`)) || null;
+}
+function xrefResolve(qual, src, ref) {
+  if (!qual || /này$/.test(qual)) {
+    if (XREF_AMEND_BASE[src]) return XREF_AMEND_BASE[src][1].test(ref || '') ? XREF_AMEND_BASE[src][0] : src; // số điều lớn hơn số điều của văn bản sửa đổi: xử lý ở xrefLinkify
+    if (XREF_AMEND_MULTI.has(src)) return null;
+    return src;
+  }
+  for (const [re, d, miny] of XREF_NAMED) if (re.test(qual)) return (xrefYear(src) >= miny || /\d+\/\d{4}/.test(qual)) ? d : null;
+  return xrefByNumber(qual);
+}
+const XREF_EN_KIND = { Law: 'Luật', Decree: 'Nghị định', Resolution: 'Nghị quyết', Decision: 'Quyết định', Circular: 'Thông tư' };
+const XREF_EN_NAMED = [
+  [/Law on Investment(?! in| for)|Investment Law/, 'luat-dau-tu-2025-so-143-2025-qh15'], [/Land Law|Law on Land/, 'luat-dat-dai-vbhn-133-2025'],
+  [/Corporate Income Tax Law|Law on Corporate Income Tax|CIT Law/, 'luat-thue-tndn-67-2025-qh15'], [/Law on Enterprises|Enterprise Law/, 'luat-doanh-nghiep-vbhn-2025'],
+  [/Law on Environmental Protection|Environmental Protection Law/, 'luat-bvmt-vbhn-98-2026'], [/Law on Property Auction|Auction Law/, 'luat-dau-gia-vbhn-104-2026'],
+  [/Law on Public Investment|Public Investment Law/, 'luat-dau-tu-cong-58-2024-qh15'], [/Fire Prevention/, 'luat-pccc-vbhn-2026'],
+];
+function xrefSrcFromRef(ref) {
+  ref = ref || '';
+  const m = ref.match(/(Luật|Nghị định|Nghị quyết|Quyết định|Thông tư)\s+(?:số\s+)?(\d+\/\d{4}(?:\/[A-ZĐ0-9\-]+)?)/);
+  if (m) { const d = xrefByNumber(m[1] + ' ' + (m[2].split('/').length === 3 ? m[2] : m[2] + '/X')); if (d) return d; }
+  const e = ref.match(/(Law|Decree|Resolution|Decision|Circular)\b[^\d]{0,60}?(\d+\/\d{4}(?:\/[A-ZĐ0-9\-]+)?)/);
+  if (e) { const d = xrefByNumber(XREF_EN_KIND[e[1]] + ' ' + (e[2].split('/').length === 3 ? e[2] : e[2] + '/X')); if (d) return d; }
+  for (const [re, d] of XREF_NAMED) if (new RegExp(re.source.replace(/^\^|\$$/g, '')).test(ref)) return d;
+  for (const [re, d] of XREF_EN_NAMED) if (re.test(ref)) return d;
+  return null;
+}
+function xrefParse(t) {
+  const d = t.match(new RegExp(XREF_P_D)), k = t.match(new RegExp(XREF_P_K)), a = t.match(new RegExp(XREF_P_A));
+  const pts = d ? (' ' + d[0].replace(/^(?:[Cc]ác\s+)?[Đđ]iểm\s+/, '') + ' ').split(/\s*(?:,|\svà\s|\shoặc\s)\s*/).map(x => x.trim().replace(/^điểm\s+/, '')).filter(Boolean) : [];
+  return { d: pts, k: k ? k[0].match(/\d{1,2}[a-zđ]?/g) : [], a: a ? a[0].match(/\d{1,3}[a-zđ]?/g) : null };
+}
+const xrefEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let xrefSeq = 0;
+// Bọc các cụm dẫn chiếu trong mọi đoạn văn của container
+function xrefLinkify(container, src, ownArt, ref) {
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('.xref,.xref-off,a,button,.xref-panel .xp-h,.xp-foot') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const txt = node.nodeValue; const re = new RegExp(XREF_RE_SRC, 'g'); let m, last = 0, html = '', hit = false;
+    while ((m = re.exec(txt))) {
+      const p = xrefParse(m[0]);
+      let arts = p.a, doc = xrefResolve(m[1], src, ref), why = '';
+      const selfRef = !arts;
+      if (!m[1] && /^\s*,?\s*(?:của|tại)?\s*(?:Luật|Bộ luật|Nghị định|Nghị quyết|Thông tư|Quyết định|Pháp lệnh)\s+(?!này)/.test(txt.slice(m.index + m[0].length))) { doc = null; }
+      if (!arts) { arts = ownArt ? [ownArt] : []; if (!ownArt) doc = null; }
+      const ab = XREF_AMEND_BASE[src];
+      if (ab && doc === src && arts.length && arts.every(n => parseInt(n, 10) > ab[2])) doc = ab[0];
+      // trích dẫn là nội dung đã sửa đổi: "Điều này" chỉ nội dung mới, không dẫn sang bản cũ
+      if (/(sửa đổi|bổ sung)[^)]*tại|(amended|added|supplemented) (by|under|in)/i.test(ref || '') && (selfRef || (arts.length === 1 && arts[0] === ownArt))) { doc = null; why = 'Chỉ điều đã được sửa đổi, bổ sung — nội dung mới là phần trích dẫn ở trên'; }
+      else if (!doc) why = (m[1] && !/này$/.test(m[1])) || !selfRef ? 'Văn bản này chưa có trên trang' : '';
+      html += xrefEsc(txt.slice(last, m.index));
+      if (doc && arts.length && XREF_INDEX[doc]) {
+        // nhiều Điều liệt kê: mỗi số Điều là một nút riêng
+        if (arts.length > 1) {
+          const am = m[0].match(new RegExp(XREF_P_A));
+          const pre = m[0].slice(0, am.index), post = m[0].slice(am.index + am[0].length);
+          html += `<strong class="xref-off">${xrefEsc(pre)}${xrefEsc(am[0]).replace(/\d{1,3}[a-zđ]?/g, n => `<button type="button" class="xref" data-doc="${doc}" data-art="${n}" data-k="" data-d="" aria-expanded="false">${n}</button>`)}${xrefEsc(post)}</strong>`;
+        } else {
+          html += `<button type="button" class="xref" data-doc="${doc}" data-art="${arts[0]}" data-k="${p.k.join(',')}" data-d="${p.d.join(',')}" aria-expanded="false">${xrefEsc(m[0])}</button>`;
+        }
+        hit = true;
+      } else {
+        html += `<strong class="xref-off"${why ? ` title="${why}"` : ''}>${xrefEsc(m[0])}</strong>`; hit = true;
+      }
+      last = m.index + m[0].length;
+    }
+    if (!hit) return;
+    html += xrefEsc(txt.slice(last));
+    const span = document.createElement('span'); span.innerHTML = html;
+    node.parentNode.replaceChild(span, node);
+  });
+}
+function xrefEnhance(panel, btn) {
+  if (!panel || panel.dataset.xref) return;
+  panel.dataset.xref = '1';
+  const a = panel.querySelector('a[href^="docs/"]');
+  const ref = btn ? btn.textContent : '';
+  const src = a ? a.getAttribute('href').replace(/^docs\/|\.pdf.*$/g, '') : xrefSrcFromRef(ref);
+  const own = (ref.match(/(?:Điều|Article)\s+(\d{1,3}[a-zđ]?)/) || [])[1] || null;
+  panel.querySelectorAll('p:not(.no-quote)').forEach(p => xrefLinkify(p, src, own, ref));
+}
+const XREF_EN_NAMES = [
+  [/^Luật Đầu tư công số/, 'Public Investment Law No.'], [/^Luật Đầu tư số/, 'Law on Investment No.'], [/^Luật Đất đai số/, 'Land Law No.'], [/^Luật Đất đai/, 'Land Law'],
+  [/^Luật Thuế thu nhập doanh nghiệp số/, 'Corporate Income Tax Law No.'], [/^Luật Đấu thầu số/, 'Bidding Law No.'], [/^Luật Doanh nghiệp/, 'Law on Enterprises'],
+  [/^Luật Bảo vệ môi trường số/, 'Law on Environmental Protection No.'], [/^Luật Bảo vệ môi trường/, 'Law on Environmental Protection'], [/^Luật Đấu giá tài sản/, 'Law on Property Auction'],
+  [/^Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ/, 'Law on Fire Prevention, Firefighting and Rescue'], [/^Luật Nhà ở số/, 'Housing Law No.'],
+  [/^Luật Kinh doanh bất động sản số/, 'Real Estate Business Law No.'], [/^Luật số/, 'Law No.'], [/^Nghị định số/, 'Decree No.'], [/^Nghị quyết số/, 'Resolution No.'], [/^Quyết định số/, 'Decision No.'],
+  [/\(VBHN số (\S+) năm (\d{4})\)/, '(consolidated text No. $1, $2)'], [/\(văn bản hợp nhất năm (\d{4})\)/, '($1 consolidated text)'], [/ tỉnh Đồng Tháp$/, ' of Đồng Tháp Province'],
+];
+const xrefDocName = (n, en) => en ? XREF_EN_NAMES.reduce((t, [re, r]) => t.replace(re, r), n) : n;
+const XREF_CACHE = {};
+const xrefLoad = doc => XREF_CACHE[doc] || (XREF_CACHE[doc] = fetch(`docs/xref/${doc}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+function xrefLabel(art, ks, ds, en) {
+  if (en) return [ds.length ? `Point${ds.length > 1 ? 's' : ''} ${ds.join(', ')}` : '', ks.length ? `Clause${ks.length > 1 ? 's' : ''} ${ks.join(', ')}` : '', `Article ${art}`].filter(Boolean).join(', ');
+  return [ds.length ? `Điểm ${ds.join(', ')}` : '', ks.length ? `khoản ${ks.join(', ')}` : '', `Điều ${art}`].filter(Boolean).join(' ').replace(/^khoản/, 'Khoản');
+}
+function xrefBody(data, art, ks, ds, en) {
+  const A = data.a[art];
+  if (!A) return { html: `<p class="xp-miss">${en ? 'This article could not be located automatically — please open the original document.' : 'Chưa định vị được điều này tự động — chị mở văn bản gốc để xem.'}</p>`, page: null };
+  const page = A.p;
+  if (data.k === 'text') {
+    const X = A.x; let rows = [];
+    const take = r => { for (let i = r[0]; i < r[1]; i++) if (!rows.includes(i)) rows.push(i); };
+    let lead = null;
+    if (ds.length && ks.length === 1 && A.d) {
+      const kr = A.k && A.k[ks[0]]; if (kr) lead = kr[0];
+      ds.forEach(d => { const r = A.d[ks[0] + '.' + d]; if (r) take(r); });
+      if (!rows.length && kr) take(kr);
+    } else if (ds.length && !ks.length && A.d) {
+      ds.forEach(d => { const r = A.d['.' + d]; if (r) take(r); });
+    } else if (ks.length && A.k) {
+      ks.forEach(k => { const r = A.k[k]; if (r) take(r); });
+    }
+    const whole = !rows.length;
+    if (whole) rows = X.map((_, i) => i);
+    rows.sort((x, y) => x - y);
+    let h = whole ? `<p class="xp-title">Điều ${art}. ${xrefEsc(A.t)}</p>` : '';
+    if (lead !== null && !rows.includes(lead)) h += `<p class="xp-lead">${xrefEsc(X[lead])}</p><p class="xp-gap">…</p>`;
+    let prev = null;
+    rows.forEach(i => { if (prev !== null && i !== prev + 1) h += '<p class="xp-gap">…</p>'; h += `<p>${xrefEsc(X[i])}</p>`; prev = i; });
+    return { html: h, page };
+  }
+  const I = A.i || {};
+  let keys = [];
+  if (ds.length && ks.length === 1) keys = ds.map(d => ks[0] + '.' + d);
+  else if (ds.length) keys = ds.map(d => '.' + d);
+  else if (ks.length) keys = ks.slice();
+  else keys = [''];
+  let imgs = [];
+  keys.forEach(k => { const f = I[k] || (k.includes('.') ? I[k.split('.')[0]] : null); if (f) f.forEach(x => { if (!imgs.includes(x)) imgs.push(x); }); });
+  if (!imgs.length && I['']) imgs = I[''];
+  if (!imgs.length) return { html: `<p class="xp-miss">${en ? `This passage is on page ${page} of the original document.` : `Nội dung này nằm ở trang ${page} của văn bản gốc.`}</p>`, page };
+  const more = (A.m || []).some(k => keys.includes(k));
+  return { html: `<div class="xp-scan">${imgs.map(f => `<img src="${f.startsWith('data:') ? f : 'docs/xref/' + f}" alt="${xrefEsc(xrefLabel(art, ks, ds, en) + ' — ' + xrefDocName(data.n, en))}" loading="lazy">`).join('')}</div>`
+    + `<p class="xp-note">${en ? 'Image cropped from the original (scanned) document.' : 'Ảnh cắt từ bản gốc (văn bản scan).'}${more ? (en ? ' The article continues in the original document.' : ' Điều này còn tiếp trong văn bản gốc.') : ''}</p>`, page };
+}
+async function xrefOpen(btn) {
+  const host = btn.closest('p, li') || btn.parentElement;
+  if (btn.dataset.id) {
+    const ex = document.querySelector(`.xref-panel[data-for="${btn.dataset.id}"]`);
+    if (ex) { ex.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
+  } else btn.dataset.id = 'xr' + (xrefSeq++);
+  const en = document.documentElement.lang === 'en';
+  const doc = btn.dataset.doc, art = btn.dataset.art, ks = btn.dataset.k ? btn.dataset.k.split(',') : [], ds = btn.dataset.d ? btn.dataset.d.split(',') : [];
+  const box = document.createElement('div');
+  box.className = 'xref-panel'; box.dataset.for = btn.dataset.id;
+  box.innerHTML = `<div class="xp-h"><span class="xp-k">${xrefLabel(art, ks, ds, en)}</span><span class="xp-doc">${en ? 'loading…' : 'đang tải…'}</span><button type="button" class="xp-close" aria-label="${en ? 'Close' : 'Đóng'}">✕</button></div><div class="xp-b"></div>`;
+  let at = host; while (at.nextElementSibling && at.nextElementSibling.classList.contains('xref-panel')) at = at.nextElementSibling;
+  at.after(box); btn.setAttribute('aria-expanded', 'true');
+  const na = XREF_NEW_ART[doc] && XREF_NEW_ART[doc][art];
+  if (na) {
+    box.querySelector('.xp-doc').textContent = '';
+    box.querySelector('.xp-b').innerHTML = `<p class="xp-amend">${en ? `Article ${art} is added by ${na[3]}.` : `Điều ${art} được bổ sung bởi ${na[2]}.`}</p><div class="xp-foot"><a href="docs/${na[0]}.pdf#page=${na[1]}" target="_blank" rel="noopener noreferrer">${en ? `Open the full text (page ${na[1]})` : `Xem nguyên văn Điều ${art} (trang ${na[1]})`} ${typeof LINK_ICON !== 'undefined' ? LINK_ICON : ''}</a></div>`;
+    return;
+  }
+  try {
+    const data = await xrefLoad(doc);
+    const r = xrefBody(data, art, ks, ds, en);
+    box.querySelector('.xp-doc').textContent = xrefDocName(data.n, en);
+    const b = box.querySelector('.xp-b');
+    b.innerHTML = (en ? '<div class="zone-type">Original Vietnamese text</div>' : '') + r.html;
+    [XREF_ART_NOTE[doc] && XREF_ART_NOTE[doc][art], XREF_DOC_NOTE[doc]].forEach(note => { if (note) b.insertAdjacentHTML('beforeend', `<p class="xp-amend">${en ? note.en : note.vi}</p>`); });
+    b.insertAdjacentHTML('beforeend', `<div class="xp-foot"><a href="${data.f}${r.page ? '#page=' + r.page : ''}" target="_blank" rel="noopener noreferrer">${en ? 'Open the original document' : 'Xem văn bản gốc'}${r.page ? (en ? ` (page ${r.page})` : ` (trang ${r.page})`) : ''} ${typeof LINK_ICON !== 'undefined' ? LINK_ICON : ''}</a></div>`);
+    if (data.k === 'text') b.querySelectorAll('p:not(.xp-amend):not(.xp-gap):not(.xp-title):not(.xp-note):not(.xp-miss)').forEach(p => xrefLinkify(p, doc, art));
+  } catch (e) {
+    box.querySelector('.xp-doc').textContent = '';
+    box.querySelector('.xp-b').innerHTML = `<p class="xp-miss">${en ? 'Could not load the referenced text. Please try again.' : 'Chưa tải được nội dung dẫn chiếu. Chị thử bấm lại nhé.'}</p>`;
+    delete XREF_CACHE[doc];
+  }
+}
+document.addEventListener('click', e => {
+  const x = e.target.closest('button.xref');
+  if (x) { e.preventDefault(); e.stopPropagation(); xrefOpen(x); return; }
+  const c = e.target.closest('.xp-close');
+  if (c) { e.stopPropagation(); const box = c.closest('.xref-panel'); const ob = document.querySelector(`.xref[data-id="${box.dataset.for}"]`); if (ob) { ob.setAttribute('aria-expanded', 'false'); ob.focus(); } box.remove(); }
+}, true);
+
 document.addEventListener('click', e => {
   const btn = e.target.closest('[data-quote-toggle]');
   if (!btn) return;
@@ -3077,6 +3351,7 @@ document.addEventListener('click', e => {
   if (!panel) return;
   const isOpen = panel.classList.toggle('open');
   btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  if (isOpen) xrefEnhance(panel, btn);
 });
 
 function codeBadge(item, q) {
