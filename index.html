@@ -1058,9 +1058,10 @@
   .xref-panel { font-style: normal; margin: 4px 0 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--accent-warm); border-radius: 0 8px 8px 0; }
   .xref-panel .xp-h { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 12.5px; margin-bottom: 6px; }
   .xref-panel .xp-k { font-weight: 700; color: var(--accent-warm); }
-  .xref-panel .xp-doc { color: var(--text-muted); flex: 1; min-width: 160px; }
-  .xref-panel .xp-close { border: 0; background: none; cursor: pointer; color: var(--text-muted); font-size: 13px; line-height: 1; padding: 2px 4px; }
+  .xref-panel .xp-doc { color: var(--text-muted); flex: 1 1 0; min-width: 0; }
+  .xref-panel .xp-close { margin-left: auto; align-self: flex-start; border: 0; background: none; cursor: pointer; color: var(--text-muted); font-size: 13px; line-height: 1; padding: 2px 4px; }
   .xref-panel .xp-b { max-height: 380px; overflow: auto; }
+@media (max-width: 640px) { .xref-panel { padding: 8px 9px; margin-left: -4px; } .xref-panel .xp-b p { font-size: 12.5px; } }
   .ref-quote .xref-panel .xp-b p { font-size: 13px; margin: 0 0 6px; }
   .ref-quote .xref-panel p.xp-title { font-weight: 700; font-style: normal; font-family: inherit; }
   .ref-quote .xref-panel p.xp-lead, .ref-quote .xref-panel p.xp-gap { color: var(--text-muted); }
