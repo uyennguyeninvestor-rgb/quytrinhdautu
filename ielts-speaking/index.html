@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>IELTS Speaking mỗi ngày</title>
-<meta name="claude:search" content="A daily IELTS Speaking coach in Vietnamese and English. The learner talks aloud with an AI partner that speaks back, gets corrections and Band 9 rewrites, takes a shortened three-part mock test, reviews phrases as flashcards and tracks a streak. Crimson and white with a large microphone button; an English conversation tutor.">
+<meta name="claude:search" content="A daily IELTS coach in Vietnamese and English with news-based listening, dictation and reading lessons. The learner talks aloud with an AI partner that speaks back, gets corrections and Band 9 rewrites, takes a shortened three-part mock test, reviews phrases as flashcards. Crimson and white; an English conversation tutor.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,400&display=swap">
 <link rel="stylesheet" href="app.css"></head><body>
-<nav id="nav" aria-label="Các mục"><a href="#hom-nay">Hôm nay</a><a href="#noi">Nói chuyện</a><a href="#so-tu">Sổ từ</a><a href="#tien-bo">Tiến bộ</a><a href="#tai-lieu">Tài liệu</a></nav>
+<nav id="nav" aria-label="Các mục"><a href="#hom-nay">Hôm nay</a><a href="#tin-tuc">Tin tức</a><a href="#noi">Nói chuyện</a><a href="#so-tu">Sổ từ</a><a href="#tien-bo">Tiến bộ</a><a href="#tai-lieu">Tài liệu</a></nav>
 
 <main>
 <section data-v="hom-nay">
@@ -13,6 +13,12 @@
  <div class="band tint"><div class="in two"><div><h2 id="sT"></h2><p id="sD"></p><p><b id="sE" lang="en"></b></p><div class="row"><button id="sL">Nghe</button><button id="sS">Nhại lại</button></div></div>
  <div><h2>Câu hỏi để khởi động</h2><ul id="hQ" lang="en"></ul><button id="hMod">Xem bài nói mẫu Part 2</button></div></div></div>
  <div class="band" id="modBox" hidden><div class="in"><h2>Bài nói mẫu theo hướng band 9</h2><p class="mut">Do Claude viết, để học cách phát triển ý. Đừng học thuộc: giám khảo nhận ra bài thuộc lòng.</p><p id="modT" lang="en" style="font-size:18px;white-space:pre-wrap"></p><div class="row" id="modB"></div></div></div>
+</section>
+
+<section data-v="tin-tuc" hidden>
+ <div id="nHome"><div class="band hero"><div class="in"><div><h1>Học tiếng Anh qua tin kinh tế, chính trị</h1><p>Mỗi bài năm bước: nghe, nghe chép, đọc sâu, mẫu câu, rồi nói lại. Khoảng 25 phút.</p></div><div class="say"><b>Soạn bài mới từ tin tuần này</b><label for="nTopic">Chủ đề</label><select id="nTopic" style="margin:6px 0 12px;background:#fff;color:#2a0a16"><option value="Vietnam's economy and economic policy">Kinh tế Việt Nam</option><option value="investment, FDI, public investment, planning and new investment or bidding laws in Vietnam">Đầu tư và chính sách</option><option value="Dong Thap province or the Mekong Delta in Vietnam">Đồng Tháp và ĐBSCL</option><option value="the world economy, trade and markets">Kinh tế thế giới</option><option value="international politics and diplomacy">Chính trị thế giới</option></select><button class="go" id="nNew">Tìm tin và soạn bài</button><p id="nMsg" aria-live="polite" style="margin:10px 0 0"></p></div></div></div>
+ <div class="band"><div class="in"><h2>Bài đã soạn</h2><p class="mut">Bảy bài có sẵn viết lại từ tin tháng 12/2026, dựa trên kết quả tìm kiếm. Mở nguồn trước khi trích số liệu vào hồ sơ công việc.</p><div id="nList"></div></div></div></div>
+ <div id="nOne" class="band" hidden><div class="in"><button id="nBack" class="small">Tất cả bài</button><h1 id="nT" lang="en" style="margin-top:16px"></h1><p id="nVi"></p><p class="mut" id="nSrc"></p><div class="row" id="nSteps" style="margin:18px 0 26px"></div><div id="nBody"></div></div></div>
 </section>
 
 <section data-v="noi" hidden>
@@ -35,9 +41,9 @@
 
 <section data-v="so-tu" hidden><div class="band"><div class="in"><h1>Sổ từ</h1><div id="rev"></div><h2>Cụm từ đã lưu</h2><div id="phL"></div><h2 style="margin-top:32px">Lỗi cần nhớ</h2><div id="fxL"></div></div></div></section>
 <section data-v="tien-bo" hidden><div class="band"><div class="in"><h1>Tiến bộ</h1><div class="nums" id="nums"></div><h2>Số từ đã nói, 14 ngày qua</h2><div class="days" id="days"></div><h2>Các buổi đã học</h2><div id="ses"></div></div></div></section>
-<section data-v="tai-lieu" hidden><div class="band"><div class="in"><h1>Tài liệu luyện Speaking</h1><p>Các đường dẫn này lấy từ kết quả tìm kiếm ngày 27/12/2026, chưa mở kiểm tra từng trang. Phần cụm từ và câu hỏi trong app được soạn riêng theo dạng bài thi, không phải đề thật.</p><div class="src" id="src"></div></div></div>
+<section data-v="tai-lieu" hidden><div class="band"><div class="in"><h1>Tài liệu luyện nghe, nói, đọc</h1><p>Phần lớn đường dẫn lấy từ kết quả tìm kiếm ngày 27/12/2026, một số là trang chủ quen thuộc của đơn vị phát hành; chưa mở kiểm tra từng trang. Phần cụm từ và câu hỏi trong app được soạn riêng theo dạng bài thi, không phải đề thật.</p><div class="src" id="src"></div></div></div>
 <div class="band tint"><div class="in"><h2>Band 9 trông như thế nào</h2><p>Tóm tắt theo tiêu chí công khai. Bản gốc ở liên kết đầu tiên phía trên.</p><ul><li><b>Trôi chảy và mạch lạc.</b> Nói liền mạch, hiếm khi lặp hay tự sửa. Nếu ngừng thì là để nghĩ ý, không phải để tìm từ.</li><li><b>Từ vựng.</b> Linh hoạt, chính xác ở mọi chủ đề, dùng thành ngữ tự nhiên.</li><li><b>Ngữ pháp.</b> Đủ loại cấu trúc, gần như không lỗi ngoài những sơ suất người bản xứ cũng mắc.</li><li><b>Phát âm.</b> Dễ nghe suốt bài, trọng âm và ngữ điệu tinh tế. Không cần giọng Anh hay Mỹ.</li></ul></div></div></section>
 </main>
 
 <dialog id="sh" aria-label="Nhại lại"><p class="mut">Nghe, rồi bấm micro và đọc lại. Từ gạch chân là từ máy chưa nghe ra.</p><p id="shT" lang="en"></p><p id="shR" aria-live="polite"></p><div class="row"><button id="shL">Nghe</button><button id="shSl">Nghe chậm</button><button class="go" id="shM">Đọc lại</button><button id="shX">Đóng</button></div></dialog>
-<script src="topics.js"></script><script src="app.js"></script></body></html>
+<script src="topics.js"></script><script src="news.js"></script><script src="app.js"></script></body></html>

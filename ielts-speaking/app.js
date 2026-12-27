@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),day=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,words=s=>(s.match(/[\p{L}\p{N}'’-]+/gu)||[]).length;
 const DAY=864e5,mmss=s=>`${Math.floor(s/60)}:${pad(s%60)}`;
-let sample,tts,dict,store,recs=new Map(),chat=null,busy=false,ctl=null,timer=null;
+let N=null,step=0,ready=false,sample,tts,dict,store,recs=new Map(),chat=null,busy=false,ctl=null,timer=null;
 
 /* ---------- Cài đặt ---------- */
 const SET=['lvl','voice','rate','auto'];
@@ -64,7 +64,7 @@ function rules(){
   if(chat.mode==='exam')return `You are an IELTS Speaking examiner in a mock test with a Vietnamese adult. Stay neutral, polite and brief. Ask exactly ONE question per turn, never correct, teach or praise. Spoken English only, no markdown. The candidate's words come from speech-to-text, so ignore punctuation and odd transcriptions. Theme of the test: ${T.t}. Part 1 ideas: ${T.p1.join(' ')} Part 2 card: ${T.cue}. Part 3 ideas: ${T.p3.join(' ')}`;
   return `You are Maya, a warm, witty native English speaker and an expert IELTS Speaking coach, chatting out loud with a Vietnamese adult who is aiming for a band 9 and is currently around band ${$('lvl').value}.
 Talk like a real friend, not a textbook: contractions, natural fillers now and then, short reactions to what they actually said, a small opinion or story of your own as Maya, then ONE open question. 2 to 4 short sentences, slightly above their level. If they ask, say plainly that you are an AI.
-Topic: ${T.t}.${T.p1?' Possible angles: '+T.p1.concat(T.p3).join(' '):''}${T.ph?' Phrases they studied today; use one yourself sometimes and nudge them to use them: '+T.ph.map(p=>p[0]).join('; ')+'.':''}
+Topic: ${T.t}.${T.p1?' Possible angles: '+T.p1.concat(T.p3).join(' '):''}${T.facts?' They have just read this news text. Discuss it, but add no facts of your own beyond it, stay balanced on politics, and ask them to retell it first: '+T.facts:''}${T.ph?' Phrases they studied today; use one yourself sometimes and nudge them to use them: '+T.ph.map(p=>p[0]).join('; ')+'.':''}
 ${past?'Mistakes they have made before; watch for them: '+past+'.':''} ${due?'Phrases in their notebook to recycle naturally: '+due+'.':''}
 If an answer is very short, push them to extend it with a reason or example. If they speak Vietnamese or are stuck, give them the English sentence and ask them to say it. Move from personal questions to abstract Part 3 style ones as the chat goes on.
 Their words come from speech-to-text: ignore punctuation, capitals and obvious mis-hearings. Never invent a mistake.`;
@@ -219,6 +219,7 @@ function saveSes(){const C=chat;put({k:'ses',id:C.id,at:C.at,date:day(new Date(C
 function keep(en,vi,ex){en=String(en);if(all('phrase').some(p=>p.en===en))return;put({k:'phrase',en,vi:String(vi||''),ex:String(ex||''),at:Date.now(),box:0,due:Date.now()})}
 const GAP=[1,3,7,14,30];let shown=false;
 function book(){
+  if(ready&&!N)newsList();
   const ps=all('phrase'),due=ps.filter(p=>p.due<=Date.now()).sort((a,b)=>a.due-b.due),c=due[0];
   $('rev').innerHTML=c?`<div class="card"><span class="mut">${due.length} cụm cần ôn</span><b>${esc(c.vi)}</b>${shown?`<b lang="en">${esc(c.en)}</b><p lang="en">${esc(c.ex)}</p><div class="row"><button data-r="0">Chưa nhớ</button><button class="go" data-r="1">Nhớ rồi</button></div>`:'<div class="row"><button class="go" data-r="s">Nói to rồi lật thẻ</button></div>'}</div>`:ps.length?'<p>Hôm nay đã ôn xong.</p>':'<p>Chưa có cụm từ nào. Bấm Lưu ở mục Hôm nay hoặc trong lúc nói chuyện.</p>';
   $('rev').onclick=e=>{const r=e.target.dataset.r;if(!r||!c)return;if(r==='s'){shown=true;speak(c.en);book()}else{shown=false;const b=r==='1'?Math.min(4,c.box+1):0;put({...c,box:b,due:Date.now()+(r==='1'?GAP[c.box]*DAY:6e5)})}};
@@ -252,7 +253,76 @@ $('goFree').onclick=()=>start({t:'Free chat',vi:'Tán gẫu'});
 $('goOwn').onclick=()=>{const t=$('own').value.trim();if(t)start({t})};$('own').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('goOwn').click()};
 $('chips').innerHTML=TOPICS.map((t,i)=>`<button data-i="${i}">${esc(t.t)}<small>${esc(t.vi)}</small></button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)start(TOPICS[b.dataset.i])};
-$('src').innerHTML=SOURCES.map(([h,l])=>`<h2>${esc(h)}</h2><ul>${l.map(([a,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a><br>${esc(d)}</li>`).join('')}</ul>`).join('');
+$('src').innerHTML=SOURCES.concat(MEDIA).map(([h,l])=>`<h2>${esc(h)}</h2><ul>${l.map(([a,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a><br>${esc(d)}</li>`).join('')}</ul>`).join('');
+
+/* ---------- Tin tức: nghe, chép, đọc, mẫu câu, nói ---------- */
+ready=true;const STEPS=['Nghe','Nghe chép','Đọc sâu','Mẫu câu','Nói'],TF={T:'True',F:'False',NG:'Not given'};
+const vnd=s=>String(s).split('-').reverse().join('/'),plain=s=>String(s).replace(/[\[\]]/g,''),url=u=>/^https:\/\//.test(u)?u:'';
+const lessons=()=>[...all('news').map(r=>({...JSON.parse(r.raw),id:r.id,mine:true})),...NEWS];
+const full=()=>N.p.map(x=>plain(x[0])).join('\n\n'),talkTopic=()=>({t:N.t,vi:N.vi,p1:[],p3:N.s,ph:N.v.slice(0,5).map(x=>[...x,'']),facts:full()});
+function newsList(){
+  const L=lessons();$('nList').innerHTML=L.map((l,i)=>`<div class="ph"><div><span class="mut">${esc(l.tag)}, ${esc(vnd(l.date))}, ${esc(l.lv)}${recs.has('done-'+l.id)?', đúng '+esc(recs.get('done-'+l.id).score):''}</span><br><b lang="en">${esc(l.t)}</b><p>${esc(l.vi)}</p></div><div class="row"><button class="go" data-n="${i}">Học bài này</button>${l.mine?`<button data-x="${i}">Xóa</button>`:''}</div></div>`).join('');
+  $('nList').onclick=e=>{const {n,x}=e.target.dataset;if(n)openNews(L[n]);if(x)del(L[x].id)};
+}
+function openNews(l){N=l;step=0;drawNews();scrollTo(0,0)}
+function drawNews(){
+  hush();$('nHome').hidden=!!N;$('nOne').hidden=!N;if(!N){newsList();return}
+  $('nT').textContent=N.t;$('nVi').textContent=N.vi;
+  $('nSrc').innerHTML='Nguồn: '+N.src.filter(s=>url(s[1])).map(s=>`<a href="${esc(url(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')+(N.mine?'. Bài do Claude soạn từ tìm kiếm, hãy mở nguồn trước khi trích số liệu.':'');
+  $('nSteps').innerHTML=STEPS.map((s,i)=>`<button data-s="${i}" ${i===step?'aria-current="step" class="go"':''}>${i+1}. ${s}</button>`).join('');
+  const b=$('nBody'),play=(i='all')=>`<button class="small" data-play="${i}">Nghe</button><button class="small" data-slow="${i}">Nghe chậm</button>`;
+  const next=step<4?`<div class="row" style="margin-top:22px"><button class="go" data-next>Sang bước ${step+2}: ${STEPS[step+1].toLowerCase()}</button></div>`:'';
+  b.innerHTML=[
+()=>`<h2>Nghe hai lần, chưa nhìn chữ</h2><p>Lần đầu nghe lấy ý chính. Lần hai để ý con số và tên riêng, rồi tự trả lời câu hỏi.</p><div class="row" style="margin-bottom:18px">${play()}<button class="small" data-stop>Dừng</button></div><h3>Từ khóa nên biết trước</h3><ul>${N.v.map(x=>`<li><b lang="en">${esc(x[0])}</b>: ${esc(x[1])}</li>`).join('')}</ul><details><summary>${esc(N.g[0])}</summary><p>${esc(N.g[1])}</p></details>`,
+()=>`<h2>Nghe từng đoạn, điền chỗ trống</h2><p>Mỗi ô một từ hoặc một số. Nghe lại bao nhiêu lần cũng được.</p>${N.p.map((x,i)=>`<div class="para"><div class="row">${play(i)}</div><p lang="en">${esc(x[0]).replace(/\[([^\]]+)\]/g,(_,w)=>`<input class="gap" type="text" data-w="${w}" aria-label="Từ còn thiếu" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(5,w.length+3)}ch">`)}</p></div>`).join('')}<div class="row"><button class="go" data-check>Kiểm tra</button><button data-show>Hiện đáp án</button><span id="nScore" aria-live="polite"></span></div>`,
+()=>`<h2>Đọc từng đoạn, tự hiểu trước rồi mới mở dịch</h2>${N.p.map((x,i)=>`<div class="para"><p lang="en" class="read">${esc(plain(x[0]))}</p><p><b>Cách đọc.</b> ${esc(x[2])}</p><details><summary>Bản dịch</summary><p>${esc(x[1])}</p></details><div class="row">${play(i)}<button class="small" data-shadow="${i}">Nhại lại</button></div></div>`).join('')}<h2 style="margin-top:28px">True, False hay Not given?</h2><p>False là bài nói ngược lại. Not given là bài không nhắc tới, dù nghe có lý.</p>${N.q.map((q,i)=>`<div class="para"><p lang="en"><b>${esc(q[0])}</b></p><div class="row">${Object.keys(TF).map(k=>`<button class="small" data-q="${i}" data-a="${k}">${TF[k]}</button>`).join('')}</div><p aria-live="polite"></p></div>`).join('')}`,
+()=>`<h2>Mẫu câu lấy từ bài</h2><p>Đọc ví dụ, rồi viết hoặc nói một câu của riêng mình. Claude sẽ sửa.</p>${N.pat.map((x,i)=>`<div class="para"><p class="read" lang="en"><b>${esc(x[0])}</b></p><p>${esc(x[1])}. <q lang="en">${esc(x[2])}</q> <button class="small" data-say="${i}">Nghe</button></p><p><b>Đến lượt mình.</b> ${esc(x[3])}</p><div class="row"><input type="text" id="pt${i}" lang="en" aria-label="Câu của mình" style="flex:1 1 240px"><button data-mic="${i}" ${dict?'':'hidden'}>Nói</button><button class="go" data-fix="${i}">Sửa giúp</button></div><p id="pr${i}" aria-live="polite" style="white-space:pre-wrap;margin-top:8px"></p></div>`).join('')}<h2 style="margin-top:28px">Từ vựng</h2>${N.v.map((x,i)=>`<div class="ph"><div><b lang="en">${esc(x[0])}</b><p>${esc(x[1])}</p></div><button class="small" data-keep="${i}">Lưu vào sổ từ</button></div>`).join('')}`,
+()=>`<h2>Kể lại tin này bằng lời của mình</h2><p>Theo ba ý: chuyện gì xảy ra, vì sao, và mình nghĩ gì. Khoảng một phút, rồi trao đổi tiếp với Maya. Maya đã đọc bài này.</p><ul lang="en">${N.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>Khung gợi ý: <q lang="en">I read an interesting story about... What happened was... The main reason is... Personally, I think...</q></p><button class="go" data-talk>Nói với Maya về tin này</button>`][step]()+next;
+}
+$('nSteps').onclick=e=>{const s=e.target.dataset.s;if(s){step=+s;drawNews()}};
+$('nBack').onclick=()=>{N=null;drawNews();scrollTo(0,0)};
+const same=(a,b)=>{const f=s=>s.toLowerCase().trim().replace(',','.').replace(/[%\s]+$/,'').replace(/\.$/,''),w=['zero','one','two','three','four','five','six','seven','eight','nine','ten'],n=s=>w.includes(s)?String(w.indexOf(s)):s;return n(f(a))===n(f(b))};
+$('nBody').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,txt=i=>i==='all'?full():plain(N.p[i][0]);
+  if(d.play)speak(txt(d.play));if(d.slow)speak(txt(d.slow),.75);if('stop' in d)hush();
+  if(d.shadow)shadow(txt(d.shadow));if(d.say)speak(N.pat[d.say][2]);
+  if('next' in d){step++;drawNews();$('nSteps').scrollIntoView()}
+  if('check' in d||'show' in d){const g=[...$('nBody').querySelectorAll('.gap')];let ok=0;for(const x of g){if('show' in d)x.value=x.dataset.w;const y=same(x.value,x.dataset.w);ok+=y;x.classList.toggle('ok',y);x.classList.toggle('no',!y)}
+    $('nScore').textContent=`Đúng ${ok}/${g.length}`;if('check' in d)put({k:'done',id:'done-'+N.id,at:Date.now(),score:`${ok}/${g.length}`})}
+  if(d.q){const q=N.q[d.q],y=d.a===q[1];b.parentNode.nextElementSibling.textContent=(y?'Đúng. ':`Chưa đúng, đáp án là ${TF[q[1]]}. `)+q[2];for(const x of b.parentNode.children)x.classList.toggle('go',x===b)}
+  if(d.keep){const v=N.v[d.keep];keep(v[0],v[1],'');b.textContent='Đã lưu';b.disabled=true}
+  if('talk' in d)start(talkTopic());
+  if(d.mic){const x=$('pt'+d.mic),o=$('pr'+d.mic);if(dict.active()){dict.stop().catch(()=>{});return}x.value='';micOn({partial:t=>o.textContent=t,final:t=>{x.value=(x.value+t).trimStart()},err:t=>o.textContent=t,state:s=>{b.textContent=s==='idle'?'Nói':'Xong';if(s==='idle')o.textContent=''}})}
+  if(d.fix){const x=$('pt'+d.fix).value.trim(),o=$('pr'+d.fix),p=N.pat[d.fix];if(!x){o.textContent='Viết một câu trước nhé.';return}b.disabled=true;o.textContent='Đang xem…';
+    try{const r=await ask(`A Vietnamese IELTS learner practises the pattern "${p[0]}" (${p[1]}). Task: ${p[3]}\nTheir sentence: ${JSON.stringify(x)}\nReply in Vietnamese, plain text without markdown, at most 4 short lines: whether the pattern is used correctly; the corrected English sentence if there is an error, with the reason; one more natural band 8-9 version in English. Do not invent errors.`);o.textContent=r.text}catch(e){o.textContent=errText(e)}b.disabled=false}
+};
+/* Bài mới từ tin trong ngày */
+const okL=l=>l&&['t','vi'].every(k=>typeof l[k]==='string'&&l[k])&&[['p',3,2],['v',2,3],['pat',4,2],['q',3,2]].every(([k,n,m])=>Array.isArray(l[k])&&l[k].length>=m&&l[k].every(x=>Array.isArray(x)&&x.length>=n&&x.every(y=>typeof y==='string')))&&l.q.every(x=>TF[x[1]])&&Array.isArray(l.g)&&l.g.length===2&&Array.isArray(l.s)&&l.s.length;
+$('nNew').onclick=async()=>{
+  const b=$('nNew'),o=$('nMsg'),topic=$('nTopic').value;b.disabled=true;o.textContent='Đang tìm tin và soạn bài, thường mất một đến hai phút…';
+  try{
+    if(!sample)throw{code:'unavailable'};if(!(await sample.limits()).webSearch)throw{own:'Ở đây chưa tìm được tin trên mạng. Hãy mở trang bằng claude.ai trên trình duyệt.'};
+    const td=day(new Date()),had=lessons().map(l=>l.t).join('; ');
+    const r=await ask(`Today is ${td}. Search the web for ONE important, well-sourced news story from the last 7 days about: ${topic}. Avoid these stories: ${had}. Prefer official sources and major outlets, and confirm key figures in two sources. If sources disagree or something is only planned, the text must say so. Never fill in a fact you did not find.
+Write an ORIGINAL English lesson (do not copy sentences from articles) for a Vietnamese IELTS learner around band ${$('lvl').value} who works in public investment. Neutral tone on politics.
+Return ONLY JSON, no citations or markup inside strings:
+{"date":"YYYY-MM-DD of the news","t":"English headline","vi":"tiêu đề tiếng Việt","lv":"Band 6.5","src":[["outlet: title","https://..."]],"g":["câu hỏi ý chính bằng tiếng Việt","trả lời"],
+"p":[["English paragraph of 45-65 words with exactly 3 single words or numbers wrapped in [square brackets] as listening gaps","bản dịch tiếng Việt","tiếng Việt: giải thích một hoặc hai cấu trúc ngữ pháp, từ nối đáng học trong đoạn"]],
+"v":[["phrase","nghĩa tiếng Việt"]],
+"pat":[["sentence pattern","cách dùng, tiếng Việt","example","đề bài tự viết câu, tiếng Việt"]],
+"q":[["statement in English","T or F or NG","giải thích tiếng Việt"]],
+"s":["two IELTS Part 3 questions in English"]}
+Exactly 3 paragraphs, 5 vocabulary items, 3 patterns, 3 statements (one each of T, F, NG).`,{webSearch:true});
+    const l=asJSON(r.text);if(!okL(l))throw{};
+    let src=(Array.isArray(l.src)?l.src:[]).filter(s=>Array.isArray(s)&&url(s[1]));const real=(r.sources||[]).filter(s=>url(s.url)).map(s=>[s.title||s.url,s.url]);
+    if(real.length){const set=new Set(real.map(s=>s[1]));src=src.filter(s=>set.has(s[1]));if(!src.length)src=real.slice(0,3)}
+    if(!src.length)throw{own:'Chưa tìm được nguồn rõ ràng nên bài này không được lưu. Hãy thử lại hoặc đổi chủ đề.'};
+    const lesson={date:/^\d{4}-\d\d-\d\d$/.test(l.date)?l.date:td,tag:$('nTopic').selectedOptions[0].text,lv:String(l.lv||''),t:l.t,vi:l.vi,src:src.slice(0,4).map(s=>[String(s[0]),s[1]]),g:l.g.map(String),p:l.p,v:l.v,pat:l.pat,q:l.q,s:l.s.map(String)};
+    put({k:'news',at:Date.now(),raw:JSON.stringify(lesson)});
+    o.textContent='';if(!$('nHome').hidden)openNews(lessons()[0]);
+  }catch(e){o.textContent=e?.own||errText(e)}
+  b.disabled=false;
+};
 
 /* ---------- Điều hướng, khôi phục, kết nối ---------- */
 function route(){const v=location.hash.slice(1),ids=[...document.querySelectorAll('[data-v]')],cur=ids.some(s=>s.dataset.v===v)?v:'hom-nay';for(const s of ids)s.hidden=s.dataset.v!==cur;for(const a of $('nav').children)if(a.hash==='#'+cur){a.setAttribute('aria-current','page');$('nav').scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current');if(cur!=='noi'&&dict?.active())dict.stop().catch(()=>{});scrollTo(0,0)}
@@ -263,7 +333,7 @@ const boot=d=>{if(d?.chat&&!chat){chat=d.chat;$('txt').value=d.txt||'';snap();pa
 hot?.ready?hot.ready(boot):boot(hot?.data);
 let checked=false;
 function caps(){$('micWarn').hidden=!checked||!!dict;$('aiWarn').hidden=!checked||!!sample}
-route();book();
+route();book();drawNews();
 const use=c=>window.claude?.use?window.claude.use(c).catch(()=>null):Promise.resolve(null);
 use('sample').then(s=>{sample=s;if(s)caps()});
 use('tts').then(t=>{tts=t});

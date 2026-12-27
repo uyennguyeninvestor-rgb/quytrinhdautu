@@ -56,3 +56,5 @@ dialog{border:0;border-radius:24px;padding:24px;width:min(560px,92vw);background
 li{margin-bottom:8px}.src li{margin-bottom:14px}.src a{font-weight:600}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
 .warn{background:var(--sun);color:#2a0a16;padding:10px 16px;border-radius:12px}
 @media(max-width:720px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.m,.note{max-width:95%}.ph{grid-template-columns:minmax(0,1fr)}.mic{width:62px;height:62px}}
+.para{border-top:1px solid var(--line);padding:18px 0}.read{font-size:19px;line-height:1.6}
+input.gap{display:inline-block;min-height:36px;padding:2px 8px;border-radius:8px;margin:2px;background:var(--pink)}.gap.ok{border:2px solid light-dark(#0b7a48,#6fe0a6)}.gap.no{border:2px dashed var(--link)}#nBody .para p:has(.gap){font-size:18px;line-height:2.3}
