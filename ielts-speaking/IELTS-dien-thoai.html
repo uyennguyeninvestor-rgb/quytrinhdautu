@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>IELTS Speaking mỗi ngày</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<meta name="theme-color" content="#b3123f"><style>:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d13);--ink:light-dark(#2a0a16,#fdeef1);--mut:light-dark(#6d4a56,#d0aab5);--red:light-dark(#b3123f,#a30f38);--pink:light-dark(#ffe1e7,#3d1722);--line:light-dark(#efc9d2,#5a2836);--link:light-dark(#a00f37,#ff9db2);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{scroll-padding-top:76px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px)}.in{max-width:1080px;margin:auto}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--red);padding:8px max(4vw,16px);position:sticky;top:0;z-index:5}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:22px;min-height:44px;font-weight:600;font-size:15px}
+nav a[aria-current]{background:#fff;color:#8d0c30}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0 0 14px}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}
+a{color:var(--link)}.mut{color:var(--mut);font-size:14px}
+button,select,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:22px;padding:8px 16px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--sun);color:#2a0a16;border-color:var(--sun)}
+.small{font-size:14px;padding:6px 12px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #2a0a16}
+select,textarea,input[type=text]{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hero{background:var(--red);color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero .go{font-size:18px;padding:12px 26px}
+.say{background:#fff;color:#2a0a16;border-radius:32px;padding:28px;position:relative;margin-bottom:26px}
+.say::after{content:"";position:absolute;left:44px;bottom:-26px;border:14px solid transparent;border-top-color:#fff;border-left-color:#fff}
+.say b{display:block;font-size:clamp(21px,2.6vw,28px);line-height:1.25;margin-bottom:12px}.say ul{margin:0;padding-left:20px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.ph b{font-size:19px}.ph p{margin:2px 0}.ph q{font-style:italic}
+.tint{background:var(--pink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}.set label{font-size:14px;font-weight:600}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.chips button{border-radius:14px;text-align:left;font-weight:600;line-height:1.3;padding:12px 14px}.chips small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+#log{display:flex;flex-direction:column;gap:14px;padding-bottom:20px}
+.m{max-width:86%;border-radius:22px;padding:12px 18px}.m p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai{background:var(--pink);align-self:flex-start;border-bottom-left-radius:4px;font-size:18px}
+.me{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.ai .row{margin-top:8px}.ai button{background:transparent}.vi{font-size:15px;margin-top:8px!important;color:var(--mut)}
+.note{align-self:flex-end;max-width:86%;border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:15px}.note p{margin:0 0 8px}
+s{color:var(--mut)}
+.dock{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(4vw,16px) 16px}
+.dock .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.mic{width:76px;height:76px;border-radius:50%;background:var(--red);color:#fff;border:0;padding:0;display:grid;place-items:center}
+.mic svg{width:34px;height:34px}.mic.on{background:var(--sun);color:#2a0a16;animation:p 1.4s infinite}
+@keyframes p{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--sun) 35%,transparent)}}
+@media(prefers-reduced-motion:reduce){.mic.on{animation:none;box-shadow:0 0 0 8px color-mix(in srgb,var(--sun) 40%,transparent)}}
+#txt{resize:vertical;min-height:56px;max-height:180px}#live{grid-column:1/-1;margin:0;min-height:22px}
+.cue{background:var(--sun);color:#2a0a16;border-radius:18px;padding:20px 24px;margin-bottom:14px}.cue ul{margin:6px 0;padding-left:20px}
+.clock{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.nums{display:flex;flex-wrap:wrap;gap:12px 48px;margin-bottom:24px}.nums b{display:block;font-size:48px;line-height:1.05;font-weight:800}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:130px;margin-bottom:24px}.days div{display:flex;flex-direction:column;justify-content:end;height:100%;text-align:center;font-size:13px}.days i{background:var(--red);border-radius:5px 5px 0 0;display:block;min-height:2px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;margin:8px 0}.bar span{background:var(--pink);height:14px;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.card{background:var(--pink);border-radius:24px;padding:28px;text-align:center;margin-bottom:24px}.card b{font-size:26px;display:block;margin:6px 0 12px}.card .row{justify-content:center}.card p{margin-inline:auto}
+dialog{border:0;border-radius:24px;padding:24px;width:min(560px,92vw);background:var(--bg);color:var(--ink);max-height:88vh;overflow:auto}dialog::backdrop{background:#2a0a16b0}
+#shT{font-size:24px;line-height:1.35;font-weight:600}#shT .y{color:light-dark(#0b7a48,#6fe0a6)}#shT .n{text-decoration:underline wavy var(--link)}
+li{margin-bottom:8px}.src li{margin-bottom:14px}.src a{font-weight:600}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+.warn{background:var(--sun);color:#2a0a16;padding:10px 16px;border-radius:12px}
+@media(max-width:720px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}.m,.note{max-width:95%}.ph{grid-template-columns:minmax(0,1fr)}.mic{width:62px;height:62px}}
+.para{border-top:1px solid var(--line);padding:18px 0}.read{font-size:19px;line-height:1.6}
+input.gap{display:inline-block;min-height:36px;padding:2px 8px;border-radius:8px;margin:2px;background:var(--pink)}.gap.ok{border:2px solid light-dark(#0b7a48,#6fe0a6)}.gap.no{border:2px dashed var(--link)}#nBody .para p:has(.gap){font-size:18px;line-height:2.3}
+</style></head><body>
+<nav id="nav" aria-label="Các mục"><a href="#hom-nay">Hôm nay</a><a href="#tin-tuc">Tin tức</a><a href="#noi">Nói chuyện</a><a href="#so-tu">Sổ từ</a><a href="#tai-lieu">Tài liệu</a></nav>
+
+<main>
+<section data-v="hom-nay">
+ <div class="band hero"><div class="in"><div><p id="hDay"></p><h1 id="hT"></h1><p id="hVi"></p><div class="row"><button class="go" id="goTalk">Nói chuyện với Claude</button><button id="goExam" style="background:transparent;color:#fff">Thi thử chủ đề này</button></div></div><div class="say" id="hCue"></div></div></div>
+ <div class="band"><div class="in"><h2>Học trước năm cụm từ</h2><p class="mut">Nghe, nhại lại, rồi cố dùng ít nhất hai cụm khi nói chuyện.</p><div id="hPh"></div></div></div>
+ <div class="band tint"><div class="in two"><div><h2 id="sT"></h2><p id="sD"></p><p><b id="sE" lang="en"></b></p><div class="row"><button id="sL">Nghe</button><button id="sS">Nhại lại</button></div></div>
+ <div><h2>Câu hỏi để khởi động</h2><ul id="hQ" lang="en"></ul><button id="hMod">Xem bài nói mẫu Part 2</button></div></div></div>
+ <div class="band" id="modBox" hidden><div class="in"><h2>Bài nói mẫu theo hướng band 9</h2><p class="mut">Do Claude viết, để học cách phát triển ý. Đừng học thuộc: giám khảo nhận ra bài thuộc lòng.</p><p id="modT" lang="en" style="font-size:18px;white-space:pre-wrap"></p><div class="row" id="modB"></div></div></div>
+</section>
+
+<section data-v="tin-tuc" hidden>
+ <div id="nHome"><div class="band hero"><div class="in"><div><h1>Học tiếng Anh qua tin kinh tế, chính trị</h1><p>Mỗi bài năm bước: nghe, nghe chép, đọc sâu, mẫu câu, rồi nói lại. Khoảng 25 phút.</p></div><div class="say"><b>Muốn bài từ tin mới?</b><p>Bản lưu trên máy không tự tìm tin. Mở bản trên claude.ai rồi vào mục Tin tức.</p><p><a href="https://claude.ai/artifact/KfgimwLBqD47HohcPSBSLr" style="color:#a00f37">Mở bản trên claude.ai</a></p><div hidden><label for="nTopic">Chủ đề</label><select id="nTopic" style="margin:6px 0 12px;background:#fff;color:#2a0a16"><option value="Vietnam's economy and economic policy">Kinh tế Việt Nam</option><option value="investment, FDI, public investment, planning and new investment or bidding laws in Vietnam">Đầu tư và chính sách</option><option value="Dong Thap province or the Mekong Delta in Vietnam">Đồng Tháp và ĐBSCL</option><option value="the world economy, trade and markets">Kinh tế thế giới</option><option value="international politics and diplomacy">Chính trị thế giới</option></select><button class="go" id="nNew">Tìm tin và soạn bài</button><p id="nMsg"></p></div></div></div></div>
+ <div class="band"><div class="in"><h2>Bài đã soạn</h2><p class="mut">Bảy bài có sẵn viết lại từ tin tháng 12/2026, dựa trên kết quả tìm kiếm. Mở nguồn trước khi trích số liệu vào hồ sơ công việc.</p><div id="nList"></div></div></div></div>
+ <div id="nOne" class="band" hidden><div class="in"><button id="nBack" class="small">Tất cả bài</button><h1 id="nT" lang="en" style="margin-top:16px"></h1><p id="nVi"></p><p class="mut" id="nSrc"></p><div class="row" id="nSteps" style="margin:18px 0 26px"></div><div id="nBody"></div></div></div>
+</section>
+
+<section data-v="noi" hidden>
+ <div class="band" id="setup"><div class="in"><h1>Hôm nay mình nói gì?</h1><p>Chọn chủ đề, app sẽ soạn sẵn lời nhắc để mở trong app Claude. Ở đó bật chế độ thoại để nói chuyện bằng giọng.</p>
+  <div class="set"><label>Trình độ hiện tại<select id="lvl"><option value="5">Khoảng band 5</option><option value="6">Khoảng band 6</option><option value="7">Khoảng band 7</option><option value="8">Band 8 trở lên</option></select></label>
+  <label hidden>Giọng đọc<select id="voice"><option value="">Mặc định</option><option value="buttery">Buttery</option><option value="airy">Airy</option><option value="glassy">Glassy</option><option value="rounded">Rounded</option></select></label>
+  <label>Tốc độ nói<select id="rate"><option value="0.8">Chậm</option><option value="0.9">Hơi chậm</option><option value="1">Tự nhiên</option><option value="1.15">Nhanh</option></select></label>
+  <label hidden>Khi mình ngừng nói<select id="auto"><option value="1">Tự gửi sau 4 giây</option><option value="0">Chờ bấm micro</option></select></label></div>
+  <p class="warn" id="micWarn" hidden>Ở đây chưa bật được micro của app. Hãy mở trang bằng Chrome hoặc Edge trên máy tính, hoặc chạm ô nhập rồi dùng micro trên bàn phím điện thoại (chọn tiếng Anh).</p>
+  <p class="warn" id="aiWarn" hidden>Chưa kết nối được Claude nên chưa trò chuyện được. Hãy mở trang này trên claude.ai khi đã đăng nhập.</p>
+  <div class="row" style="margin-bottom:26px"><button class="go" id="goFree">Tán gẫu tự do</button><button id="goExam2">Thi thử ba phần, khoảng 10 phút</button></div>
+  <h2>Hoặc chọn chủ đề</h2><div class="chips" id="chips"></div>
+  <div class="row" style="margin-top:14px;flex-wrap:nowrap"><input type="text" id="own" aria-label="Chủ đề riêng" placeholder="Chủ đề riêng, tiếng Việt cũng được"><button id="goOwn">Nói</button></div></div></div>
+ <div id="chat" hidden>
+  <div class="band" style="padding-bottom:12px"><div class="in"><div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 id="cT" style="margin:0"></h2><div class="row"><button class="small" id="help">Gợi ý</button><button class="small" id="end">Kết thúc và nhận xét</button><button class="small" id="quit">Thoát</button></div></div>
+  <div id="p2" hidden></div><div id="log" aria-live="polite"></div><div id="rep"></div></div></div>
+  <div class="dock" id="dock"><div class="in"><button class="mic" id="mic" aria-label="Bấm để nói"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button><textarea id="txt" aria-label="Câu trả lời" lang="en" placeholder="Bấm micro và nói, hoặc gõ ở đây"></textarea><button class="go" id="send">Gửi</button><p id="live" class="mut" aria-live="polite"></p></div></div>
+ </div>
+</section>
+
+<section data-v="so-tu" hidden><div class="band"><div class="in"><h1>Sổ từ</h1><div id="rev"></div><h2>Cụm từ đã lưu</h2><div id="phL"></div><h2 style="margin-top:32px">Lỗi cần nhớ</h2><div id="fxL"></div></div></div></section>
+<section data-v="tien-bo" hidden><div class="band"><div class="in"><h1>Tiến bộ</h1><div class="nums" id="nums"></div><h2>Số từ đã nói, 14 ngày qua</h2><div class="days" id="days"></div><h2>Các buổi đã học</h2><div id="ses"></div></div></div></section>
+<section data-v="tai-lieu" hidden><div class="band"><div class="in"><h1>Tài liệu luyện nghe, nói, đọc</h1><p>Phần lớn đường dẫn lấy từ kết quả tìm kiếm ngày 27/12/2026, một số là trang chủ quen thuộc của đơn vị phát hành; chưa mở kiểm tra từng trang. Phần cụm từ và câu hỏi trong app được soạn riêng theo dạng bài thi, không phải đề thật.</p><div class="src" id="src"></div></div></div>
+<div class="band tint"><div class="in"><h2>Band 9 trông như thế nào</h2><p>Tóm tắt theo tiêu chí công khai. Bản gốc ở liên kết đầu tiên phía trên.</p><ul><li><b>Trôi chảy và mạch lạc.</b> Nói liền mạch, hiếm khi lặp hay tự sửa. Nếu ngừng thì là để nghĩ ý, không phải để tìm từ.</li><li><b>Từ vựng.</b> Linh hoạt, chính xác ở mọi chủ đề, dùng thành ngữ tự nhiên.</li><li><b>Ngữ pháp.</b> Đủ loại cấu trúc, gần như không lỗi ngoài những sơ suất người bản xứ cũng mắc.</li><li><b>Phát âm.</b> Dễ nghe suốt bài, trọng âm và ngữ điệu tinh tế. Không cần giọng Anh hay Mỹ.</li></ul></div></div></section>
+</main>
+
+<dialog id="sh" aria-label="Nhại lại"><p class="mut">Nghe, rồi bấm micro và đọc lại. Từ gạch chân là từ máy chưa nghe ra.</p><p id="shT" lang="en"></p><p id="shR" aria-live="polite"></p><div class="row"><button id="shL">Nghe</button><button id="shSl">Nghe chậm</button><button class="go" id="shM">Đọc lại</button><button id="shX">Đóng</button></div></dialog>
+<dialog id="ho" aria-label="Mở trong Claude"><h2>Tiếp tục trong app Claude</h2><ol><li>Bấm Chép lời nhắc.</li><li>Mở Claude. Nếu ô chat còn trống thì dán vào, rồi gửi.</li><li>Muốn nói bằng giọng, bấm nút chế độ thoại trong Claude.</li></ol><textarea id="hoT" readonly rows="5" aria-label="Lời nhắc"></textarea><p id="hoM" aria-live="polite" style="margin-top:8px"></p><div class="row"><button class="go" id="hoC">Chép lời nhắc</button><a id="hoG" target="_blank" rel="noopener">Mở Claude</a><button id="hoX">Đóng</button></div></dialog>
+<script>window.OFFLINE=true</script><script>// Chủ đề tự soạn theo dạng bài IELTS Speaking (không phải đề thi thật).
+// ph: [cụm từ, nghĩa, câu ví dụ]
+const TOPICS=[
+{t:"A place that has changed",vi:"Một nơi đã thay đổi",p1:["Where is your hometown?","What do you like most about living there?","Has your area changed much recently?"],cue:"Describe a place you know that has changed a lot",b:["where it is","what it used to be like","how it has changed","and explain how you feel about the change"],p3:["Why do some towns develop faster than others?","Should old buildings be protected even if this slows development?","How can ordinary people influence the way their town grows?"],ph:[["be barely recognisable","thay đổi đến mức gần như không nhận ra","The riverside is barely recognisable these days."],["back in the day","hồi xưa, ngày trước","Back in the day, there was nothing here but rice fields."],["spring up","mọc lên nhanh chóng","New cafés have sprung up all along the main road."],["a mixed blessing","vừa có mặt lợi vừa có mặt hại","The new highway has been a mixed blessing for locals."],["lose its charm","mất đi nét duyên vốn có","I hope the old market never loses its charm."]]},
+{t:"Someone who inspires you",vi:"Người truyền cảm hứng",p1:["Do you spend much time with your family?","Who are you closest to?","Do you prefer being with friends or relatives?"],cue:"Describe a person who has inspired you",b:["who this person is","how you know them","what they have done","and explain why they inspire you"],p3:["Are celebrities good role models?","What qualities make someone a good leader?","Do young people today look up to different kinds of people than their parents did?"],ph:[["look up to someone","ngưỡng mộ, kính trọng ai","I've always looked up to my aunt."],["lead by example","làm gương bằng hành động","She doesn't lecture people; she leads by example."],["go out of your way to","cất công, cố gắng hết mình để","He goes out of his way to help new colleagues."],["take something in your stride","bình thản đón nhận khó khăn","Whatever happens, she takes it in her stride."],["rub off on someone","ảnh hưởng, lây sang ai","Her optimism has definitely rubbed off on me."]]},
+{t:"Work and career",vi:"Công việc và sự nghiệp",p1:["What do you do for work?","What is the most interesting part of your job?","Would you like to change jobs in the future?"],cue:"Describe a project at work that you are proud of",b:["what the project was","who you worked with","what difficulties you faced","and explain why you are proud of it"],p3:["What makes people stay in the same job for years?","Is job security more important than a high salary?","How might technology change office work?"],ph:[["see something through","theo đuổi việc gì đến cùng","It took two years, but we saw it through."],["be snowed under","bận ngập đầu","I'm completely snowed under at the end of the year."],["get the ball rolling","khởi động, bắt đầu công việc","One phone call was enough to get the ball rolling."],["a steep learning curve","giai đoạn phải học rất nhiều, rất nhanh","My first month was a steep learning curve."],["strike a balance between","cân bằng giữa","I try to strike a balance between work and family."]]},
+{t:"Attracting investment",vi:"Thu hút đầu tư cho địa phương",p1:["Is your province a good place to do business?","What is your region famous for producing?","Do many visitors come to your area?"],cue:"Describe a business or industry that is important in your area",b:["what it is","how long it has been there","who benefits from it","and explain why it matters to the area"],p3:["What do foreign investors look for in a new location?","How can governments balance growth with environmental protection?","Should every region try to attract large companies?"],ph:[["be ideally placed to","có vị trí lý tưởng để","The province is ideally placed to serve the whole delta."],["cut red tape","cắt giảm thủ tục rườm rà","The city has worked hard to cut red tape."],["a skilled workforce","lực lượng lao động có tay nghề","Investors ask about a skilled workforce first."],["create a ripple effect","tạo hiệu ứng lan tỏa","One large factory can create a ripple effect."],["in the long run","về lâu dài","In the long run, good roads pay for themselves."]]},
+{t:"Food and cooking",vi:"Ẩm thực và nấu ăn",p1:["What kind of food do you enjoy?","Do you often cook at home?","Is there any food you dislike?"],cue:"Describe a meal you will never forget",b:["what you ate","where you had it","who you were with","and explain why it was memorable"],p3:["Why is food important in celebrations?","Are people losing traditional cooking skills?","Should schools teach children how to cook?"],ph:[["have a sweet tooth","thích đồ ngọt","I have a terrible sweet tooth."],["whip something up","nấu nhanh món gì","I can whip up a soup in ten minutes."],["be an acquired taste","món phải quen mới thấy ngon","Fermented fish is an acquired taste."],["hit the spot","ngon đúng ý, đã thèm","A cold coconut really hits the spot."],["mouth-watering","ngon đến chảy nước miếng","The smell from the kitchen was mouth-watering."]]},
+{t:"Travel and journeys",vi:"Du lịch và những chuyến đi",p1:["Do you enjoy travelling?","How do you usually get around?","Do you prefer the sea or the mountains?"],cue:"Describe a journey that did not go as planned",b:["where you were going","who you were with","what went wrong","and explain how you felt about it afterwards"],p3:["Why do people travel more than in the past?","Can tourism damage local culture?","Will virtual travel ever replace real trips?"],ph:[["off the beaten track","nơi ít người biết đến","We stayed in a village off the beaten track."],["get away from it all","trốn khỏi bộn bề","I go to the coast to get away from it all."],["play it by ear","tùy cơ ứng biến","We had no plan, so we played it by ear."],["live out of a suitcase","đi liên tục, sống với cái vali","After a week of living out of a suitcase, I missed home."],["be well worth the trip","rất đáng công đi","The view was well worth the trip."]]},
+{t:"Technology in daily life",vi:"Công nghệ trong đời sống",p1:["How often do you use your phone?","What apps do you use most?","Did you use computers as a child?"],cue:"Describe a piece of technology you could not live without",b:["what it is","when you got it","how you use it","and explain why it is so important to you"],p3:["Does technology make people less sociable?","How should children be taught to use the internet?","Will artificial intelligence improve public services?"],ph:[["be glued to","dán mắt vào","My nephew is glued to his tablet."],["come in handy","tỏ ra hữu ích","The map app comes in handy when I travel."],["keep up with","theo kịp","It's hard to keep up with new apps."],["take something for granted","coi điều gì là hiển nhiên","We take fast internet for granted."],["a double-edged sword","con dao hai lưỡi","Social media is a double-edged sword."]]},
+{t:"Learning something new",vi:"Học một điều mới",p1:["Did you enjoy school?","What was your favourite subject?","Are you learning anything at the moment?"],cue:"Describe a skill you learned as an adult",b:["what the skill is","why you decided to learn it","how you learned it","and explain how it has helped you"],p3:["Is it harder to learn as you get older?","Should education focus on practical skills?","Can online courses replace classrooms?"],ph:[["get the hang of","bắt đầu quen, làm được","It took me weeks to get the hang of driving."],["pick something up","học được một cách tự nhiên","I picked up some Japanese from films."],["practice makes perfect","có công mài sắt có ngày nên kim","My accent isn't great yet, but practice makes perfect."],["out of your comfort zone","ra khỏi vùng an toàn","Public speaking pushes me out of my comfort zone."],["be rusty","mai một vì lâu không dùng","My French is a bit rusty now."]]},
+{t:"Health and habits",vi:"Sức khỏe và thói quen",p1:["Do you do any exercise?","How many hours do you usually sleep?","What do you do to relax?"],cue:"Describe a healthy habit you would like to develop",b:["what the habit is","how you learned about it","what makes it difficult","and explain how it would change your life"],p3:["Why do people find it hard to stay healthy?","Who is responsible for public health: people or the government?","Is modern life more stressful than life in the past?"],ph:[["cut down on","cắt giảm","I'm trying to cut down on sugar."],["get into the habit of","tập thành thói quen","I've got into the habit of walking after dinner."],["recharge your batteries","nạp lại năng lượng","A weekend at home recharges my batteries."],["be easier said than done","nói thì dễ hơn làm","Going to bed early is easier said than done."],["stick to something","kiên trì theo đuổi","I never manage to stick to a diet."]]},
+{t:"Nature and environment",vi:"Thiên nhiên và môi trường",p1:["Do you like spending time outdoors?","What is the weather like where you live?","Are there any parks near your home?"],cue:"Describe a natural place you enjoy visiting",b:["where it is","what you can see there","how often you go","and explain why you enjoy it"],p3:["Why should wetlands and forests be protected?","Do individuals really make a difference to the environment?","How will climate change affect farming?"],ph:[["a breath of fresh air","luồng gió mới, điều dễ chịu","After the city, the delta is a breath of fresh air."],["as far as the eye can see","trải dài hút tầm mắt","There were lotus flowers as far as the eye could see."],["be home to","là nơi sinh sống của","The park is home to hundreds of birds."],["do your bit","góp phần của mình","I do my bit by bringing my own bags."],["take its toll on","gây tổn hại dần dần","Drought has taken its toll on the harvest."]]},
+{t:"Books, films and stories",vi:"Sách, phim và những câu chuyện",p1:["Do you read much?","What kind of films do you like?","Did your parents tell you stories?"],cue:"Describe a film or book that made you think",b:["what it was","when you saw or read it","what it was about","and explain why it made you think"],p3:["Why do people enjoy sad stories?","Do books still matter in the digital age?","Should films be historically accurate?"],ph:[["be hooked","bị cuốn hút, mê luôn","I was hooked from the first page."],["strike a chord with","chạm đến cảm xúc của","The story struck a chord with me."],["a page-turner","cuốn sách không dứt ra được","It's a real page-turner."],["live up to the hype","xứng với lời khen","The film didn't live up to the hype."],["read between the lines","hiểu ý ngầm","You have to read between the lines."]]},
+{t:"A difficult decision",vi:"Một quyết định khó khăn",p1:["Are you good at making decisions?","Do you ask other people for advice?","Do you plan things carefully?"],cue:"Describe a difficult decision you had to make",b:["what the decision was","what your options were","who helped you","and explain whether you made the right choice"],p3:["Why do some people avoid making decisions?","Should leaders decide alone or as a group?","Do we have too many choices nowadays?"],ph:[["be torn between","giằng xé giữa hai lựa chọn","I was torn between staying and leaving."],["weigh up the pros and cons","cân nhắc lợi hại","I spent a week weighing up the pros and cons."],["sleep on it","để qua đêm rồi quyết","Don't answer now; sleep on it."],["go with your gut","làm theo trực giác","In the end, I went with my gut."],["with hindsight","giờ nhìn lại thì","With hindsight, it was the right choice."]]},
+{t:"Celebrations and traditions",vi:"Lễ hội và truyền thống",p1:["What is your favourite holiday?","How do you usually celebrate your birthday?","Do you like giving gifts?"],cue:"Describe a traditional celebration in your country",b:["when it takes place","what people do","who you spend it with","and explain what it means to you"],p3:["Are traditional festivals becoming too commercial?","Why is it important to keep traditions alive?","How do festivals bring communities together?"],ph:[["pass something down","truyền lại cho đời sau","The recipe has been passed down for generations."],["be steeped in tradition","thấm đẫm truyền thống","The village is steeped in tradition."],["get into the spirit of","hòa vào không khí","Even my father gets into the spirit of Tet."],["the whole nine yards","đầy đủ mọi thứ","We cooked, decorated, the whole nine yards."],["look forward to","mong chờ","I look forward to it all year."]]},
+{t:"Money and shopping",vi:"Tiền bạc và mua sắm",p1:["Do you enjoy shopping?","Do you prefer shops or buying online?","Are you good at saving money?"],cue:"Describe something you bought that was a waste of money",b:["what it was","where you bought it","why you wanted it","and explain why it was a waste of money"],p3:["Why do people buy things they don't need?","Should children learn about money at school?","How does advertising change what we want?"],ph:[["cost an arm and a leg","đắt cắt cổ","The bag cost an arm and a leg."],["be good value for money","đáng đồng tiền","The set lunch is good value for money."],["splash out on","vung tiền mua","I splashed out on a new laptop."],["impulse buy","món mua bốc đồng","It was an impulse buy, and I regret it."],["make ends meet","đủ sống, xoay xở chi tiêu","Some families struggle to make ends meet."]]}
+];
+const SOUNDS=[
+["Giữ âm cuối","Người Việt hay nuốt âm cuối. Đọc rõ phụ âm cuối của từng từ.","I liked the last part of the test."],
+["Âm th","Đặt đầu lưỡi giữa hai răng. think thì thổi hơi, this thì rung cổ họng.","I think this is the third thing they said."],
+["Nối âm","Phụ âm cuối nối sang nguyên âm đầu của từ sau: an‿hour‿and‿a half.","I picked it up in about an hour and a half."],
+["Trọng âm câu","Nhấn từ mang nghĩa, lướt nhanh a, the, to, of.","I'm GOing to the MARket to BUY some FLOWers."],
+["Đuôi -ed","/t/ sau âm vô thanh, /d/ sau âm hữu thanh, /ɪd/ chỉ sau t và d.","She worked late, called me, and wanted to talk."],
+["Đuôi -s","/s/ sau âm vô thanh, /z/ sau âm hữu thanh, /ɪz/ sau s, z, sh, ch.","My boss makes plans, writes emails and changes dates."],
+["Ngữ điệu","Lên giọng khi liệt kê, xuống giọng ở ý cuối cùng.","I like reading, cooking, swimming, and doing nothing at all."]
+];
+const SOURCES=[
+["Chuẩn chấm điểm chính thức",[
+["Band descriptors Speaking","https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf","ielts.org. Bảng mô tả tiêu chí từ band 0 đến 9. Đọc hàng band 8 và 9 trước."],
+["Nhận xét của giám khảo, thí sinh Khush (band 8)","https://www.ielts.org/en-us/how-to-use-ielts-results/four-skills/speaking/sample-khush-part-3-comments","ielts.org. Giám khảo giải thích vì sao bài Part 3 này đạt band 8."],
+["Nhận xét của giám khảo, thí sinh Alexandra (band 7)","https://www.ielts.org/en-us/how-to-use-ielts-results/four-skills/speaking/sample-alexandra-part-3-comments","ielts.org. So với bài band 8 để thấy khoảng cách."]]],
+["Luyện đề và video mẫu",[
+["Đề Speaking miễn phí của British Council","https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/speaking","Đơn vị đồng sở hữu kỳ thi. Có đề mẫu đủ ba phần."],
+["Mẹo từ giám khảo và video band 9 của IDP","https://ielts.idp.com/prepare/article-examiner-approved-tips-for-the-ielts-speaking-test","Video thí sinh Anuradha nói về Famous people, được chấm band 9."],
+["Cách làm tốt Part 3, IDP","https://ielts.idp.com/prepare/article-ielts-speaking-test-part-3","Kèm một video Part 3 band 9."],
+["Sách IELTS Focus: Speaking (PDF), IDP","https://info.ielts.idp.com/rs/561-EIU-022/images/IELTS%20Focus%20-%20Speaking%20-%20Student%20-%20Updated.pdf","Bài tập đi cùng video thí sinh ở nhiều band."]]],
+["Bài học và bài mẫu của giáo viên",[
+["IELTS Liz: trang chính Speaking","https://ieltsliz.com/ielts-speaking-free-lessons-essential-tips/","Miễn phí. Mẹo và bài mẫu cho cả ba phần."],
+["IELTS Liz: đề đầy đủ có audio","https://ieltsliz.com/full-speaking-test-with-model-answers-and-audio/","Nghe bài mẫu rồi nhại lại."],
+["IELTS Liz: chủ đề 2026","https://ieltsliz.com/ielts-speaking-topics-2026/","Câu hỏi xếp theo chủ đề."],
+["IELTS Advantage: How to get band 9","https://www.ieltsadvantage.com/?p=358","Phân tích điều giám khảo tìm ở band cao."]]],
+["Chủ đề đang được báo cáo",[
+["Bandladder: dự đoán tháng 1/2027","https://bandladder.com/ielts-speaking-predictions","Tổng hợp từ người đi thi, không phải danh sách chính thức."],
+["Speaking IELTS: chủ đề 2026","https://www.speakingielts.com/ielts-speaking-topics","Chủ đề ba phần kèm câu trả lời mẫu."]]]
+];
+</script><script>// Bài nghe đọc tự viết lại từ tin đã công bố, không chép nguyên văn báo.
+// p: [đoạn tiếng Anh, [từ] là chỗ trống khi nghe chép; bản dịch; cách đọc]
+// q: [nhận định, T/F/NG, giải thích]   pat: [mẫu câu, cách dùng, ví dụ, đề bài tự viết]
+const NEWS=[
+{id:'n-dt-1226',date:'2026-12-24',tag:'Đồng Tháp',lv:'Band 6',t:"A new expressway and more industrial land for Dong Thap",vi:"Đồng Tháp: thêm cao tốc và đất công nghiệp",
+src:[["Báo Đồng Tháp: Dinh Ba–Cao Lanh Expressway","https://baodongthap.vn/en/dong-thap-studying-investment-in-the-dinh-ba-border-gate-cao-lanh-expressway-a248643.html"],["Báo Đồng Tháp: industrial clusters","https://baodongthap.vn/en/dong-thap-develops-industrial-clusters-to-attract-investment-a248288.html"]],
+g:["Dự án cao tốc đang ở giai đoạn nào?","Mới nghiên cứu tiền khả thi, chưa được phê duyệt."],
+p:[["Officials in Dong Thap are studying a new expressway that would [link] the Dinh Ba border gate with Cao Lanh. The proposed road would have [four] lanes, emergency stopping lanes on both sides and a design speed of [100] kilometres an hour.","Lãnh đạo Đồng Tháp đang nghiên cứu một tuyến cao tốc mới nối cửa khẩu Dinh Bà với Cao Lãnh. Tuyến đường đề xuất có bốn làn xe, làn dừng khẩn cấp hai bên và tốc độ thiết kế 100 km/h.","would link, would have: dùng would vì đường chưa có thật, mới là đề xuất. Thấy would trong tin dự án, hãy nghĩ ngay là chưa quyết định."],
+["The plan is still at the [pre-feasibility] stage. The province wants to complete its investment policy proposal so that it can seek [approval] and funding from the central government for the 2026 to 2030 period.","Kế hoạch vẫn ở giai đoạn tiền khả thi. Tỉnh muốn hoàn thiện đề xuất chủ trương đầu tư để xin phê duyệt và vốn từ trung ương cho giai đoạn 2026–2030.","so that + it can: chỉ mục đích. Cặp từ cần nhớ cho công việc: investment policy proposal là đề xuất chủ trương đầu tư."],
+["Meanwhile, the province is expanding its industrial land. It has [22] established industrial clusters covering 821 hectares. Seventeen of them are operating, with an [occupancy] rate of just over 71 per cent. Investors have also been approved to build the infrastructure of two more clusters, Gia Thuan 3 and Long Binh, each covering about [70] hectares.","Trong khi đó, tỉnh đang mở rộng đất công nghiệp. Tỉnh có 22 cụm công nghiệp đã thành lập, rộng 821 ha. 17 cụm đang hoạt động, tỷ lệ lấp đầy hơn 71%. Chủ đầu tư hạ tầng của hai cụm nữa là Gia Thuận 3 và Long Bình, mỗi cụm khoảng 70 ha, cũng đã được chấp thuận.","Meanwhile báo hiệu chuyển sang ý song song. covering 821 hectares là mệnh đề rút gọn của which cover."]],
+v:[["pre-feasibility study","nghiên cứu tiền khả thi"],["occupancy rate","tỷ lệ lấp đầy"],["industrial cluster","cụm công nghiệp"],["seek approval","xin phê duyệt"],["border gate","cửa khẩu"]],
+pat:[["be still at the ... stage","Nói dự án đang ở bước nào","The project is still at the planning stage.","Nói một dự án ở chỗ mình đang ở giai đoạn nào."],["would + động từ","Mô tả điều mới là đề xuất","The road would cut travel time to the border.","Nêu một lợi ích mà cao tốc mới có thể mang lại."],["with an occupancy rate of","Thêm số liệu vào cuối câu","The park is busy, with an occupancy rate of 93 per cent.","Giới thiệu một khu công nghiệp kèm một số liệu."]],
+q:[["The expressway has already received central government funding.","F","Tỉnh mới đang chuẩn bị đề xuất để xin vốn trung ương."],["More than twenty industrial clusters have been established.","T","Bài nêu 22 cụm đã thành lập."],["The expressway will charge drivers a toll.","NG","Bài không nói gì về thu phí."]],
+s:["How do better roads change a province like yours?","Should a province build roads first or attract investors first?"]},
+
+{id:'n-gdp-1226',date:'2026-12-09',tag:'Kinh tế Việt Nam',lv:'Band 6.5',t:"Vietnam heads for its fastest growth in thirty years",vi:"Việt Nam hướng tới mức tăng trưởng nhanh nhất 30 năm",
+src:[["World Bank, thông cáo 9/12/2026","https://www.worldbank.org/en/news/press-release/2026/12/09/viet-nam-set-for-fastest-growth-in-three-decades-wb"],["VietnamNet: dự báo của WB và ADB","https://vietnamnet.vn/en/world-bank-adb-forecast-vietnam-s-gdp-growth-at-9-9-2-a-30-year-high-2583594.html"]],
+g:["World Bank lạc quan hoàn toàn hay có cảnh báo?","Dự báo cao nhưng có cảnh báo về vốn và hiệu quả đầu tư."],
+p:[["Vietnam's economy is projected to [grow] by 9.2 per cent in 2026, according to the World Bank. That would be its fastest pace in three [decades]. As recently as October, the bank was forecasting only [7.4] per cent.","Theo Ngân hàng Thế giới, kinh tế Việt Nam được dự báo tăng 9,2% năm 2026. Đó sẽ là tốc độ nhanh nhất trong ba thập kỷ. Mới tháng 10, ngân hàng này chỉ dự báo 7,4%.","is projected to: bị động khách quan của tin kinh tế. As recently as October nhấn mạnh sự thay đổi nhanh."],
+["The Asian Development Bank has also become more [optimistic]. It raised its forecast to 9 per cent, the [highest] in Southeast Asia. Even so, both figures fall short of the government's target of [10] per cent.","Ngân hàng Phát triển Châu Á cũng lạc quan hơn. Họ nâng dự báo lên 9%, cao nhất Đông Nam Á. Dù vậy, cả hai con số đều thấp hơn mục tiêu 10% của Chính phủ.","Even so là từ nối nhượng bộ, trang trọng hơn but. fall short of nghĩa là không đạt tới."],
+["The World Bank expects growth to [ease] to 8.6 per cent in 2027 as supply and financing constraints become more serious. Its advice is to focus less on the [volume] of investment and credit, and more on how [productively] the money is used.","Ngân hàng Thế giới dự kiến tăng trưởng giảm nhẹ còn 8,6% năm 2027 khi hạn chế về nguồn cung và vốn rõ hơn. Lời khuyên là bớt chú trọng lượng đầu tư và tín dụng, chú trọng hơn việc đồng tiền được dùng hiệu quả ra sao.","focus less on A, and more on B: cấu trúc đối xứng, rất hay cho Part 3. ease ở đây là giảm nhẹ, không phải dễ dàng."]],
+v:[["be projected to","được dự báo sẽ"],["fall short of","không đạt tới"],["ease to","giảm nhẹ xuống"],["financing constraints","hạn chế về vốn"],["productively","một cách hiệu quả"]],
+pat:[["be projected to + động từ","Nêu dự báo khách quan","Exports are projected to rise again next year.","Nêu một dự báo cho tỉnh của mình năm 2027."],["Even so, ...","Nhượng bộ rồi nêu ý ngược","Growth is strong. Even so, wages are rising slowly.","Khen một điều, rồi thêm một hạn chế."],["focus less on A and more on B","Đề xuất thay đổi ưu tiên","Schools should focus less on exams and more on communication.","Khuyên chính quyền nên đổi ưu tiên gì."]],
+q:[["The World Bank raised its forecast after October.","T","Từ 7,4% hồi tháng 10 lên 9,2%."],["The ADB's figure is higher than the government's target.","F","9% thấp hơn mục tiêu 10%."],["The World Bank expects unemployment to rise in 2027.","NG","Bài không nhắc đến thất nghiệp."]],
+s:["Do ordinary people always feel the benefits of economic growth?","Is very fast growth risky for a country?"]},
+
+{id:'n-fdi-1226',date:'2026-12-03',tag:'Đầu tư',lv:'Band 6.5',t:"Foreign investment jumps, but promises are not cash",vi:"Vốn ngoại tăng vọt, nhưng cam kết chưa phải tiền thật",
+src:[["Cục Thống kê: báo cáo 11 tháng 2026","https://www.nso.gov.vn/en/data-and-statistics/2026/12/report-socio-economic-performance-in-november-and-11-months-of-2026/"],["VnEconomy: $58.11 billion","https://en.vneconomy.vn/vietnams-registered-fdi-reaches-5811-billion-in-11-months.htm"]],
+g:["Hai loại số liệu nào được so sánh?","Vốn đăng ký và vốn thực hiện (giải ngân)."],
+p:[["Vietnam [attracted] 58.11 billion US dollars in registered foreign investment in the first eleven months of 2026. That was [72.5] per cent more than in the same [period] a year earlier.","Việt Nam thu hút 58,11 tỷ USD vốn đầu tư nước ngoài đăng ký trong 11 tháng đầu năm 2026, tăng 72,5% so với cùng kỳ năm trước.","the same period a year earlier là cùng kỳ năm trước, cụm bắt buộc phải thuộc khi báo cáo số liệu."],
+["Registered capital, however, only shows what investors [intend] to spend. Disbursed capital, the money actually put to work, was about [26.8] billion dollars. It rose more slowly, by 13.6 per cent, but was still the highest eleven-month figure in [five] years.","Tuy nhiên, vốn đăng ký chỉ cho thấy điều nhà đầu tư dự định chi. Vốn thực hiện, tức tiền thật sự đưa vào hoạt động, khoảng 26,8 tỷ USD. Con số này tăng chậm hơn, 13,6%, nhưng vẫn là mức 11 tháng cao nhất trong năm năm.","however đứng giữa hai dấu phẩy để đổi hướng. Cụm giữa hai dấu phẩy, the money actually put to work, là phần giải thích từ đứng trước."],
+["Factories remain the main [destination]. Manufacturing and processing received almost 83 per cent of the money disbursed, while real estate came a [distant] second with just over [7] per cent.","Nhà máy vẫn là điểm đến chính. Công nghiệp chế biến, chế tạo nhận gần 83% vốn thực hiện, còn bất động sản đứng thứ hai với khoảng cách xa, hơn 7%.","while dùng để đối chiếu hai số liệu trong một câu. a distant second nghĩa là đứng thứ hai nhưng kém rất xa."]],
+v:[["registered capital","vốn đăng ký"],["disbursed capital","vốn thực hiện, giải ngân"],["the same period a year earlier","cùng kỳ năm trước"],["put to work","đưa vào sử dụng"],["a distant second","đứng thứ hai, kém xa"]],
+pat:[["X% more than in the same period a year earlier","So sánh với cùng kỳ","We welcomed 20 per cent more visitors than in the same period a year earlier.","So sánh một con số ở cơ quan với năm trước."],["A ..., while B ...","Đối chiếu hai vế","Factories create jobs, while farms protect traditions.","Đối chiếu hai ngành ở tỉnh mình."],["be still the highest ... in ... years","Nhấn mạnh kỷ lục","It was still the highest figure in five years.","Nói về một kỷ lục mà chị biết."]],
+q:[["Disbursed capital grew faster than registered capital.","F","13,6% so với 72,5%."],["Most disbursed money went to manufacturing and processing.","T","Gần 83%."],["Real estate investment fell compared with 2025.","NG","Bài chỉ nêu tỷ trọng, không so với 2025."]],
+s:["What makes foreign companies choose one place over another?","Should a country refuse some kinds of foreign investment?"]},
+
+{id:'n-usvn-1226',date:'2026-12-14',tag:'Chính trị và thương mại',lv:'Band 7',t:"The United States and Vietnam conclude trade talks",vi:"Mỹ và Việt Nam kết thúc đàm phán thương mại",
+src:[["Vietnam Briefing: Joint Statement","https://www.vietnam-briefing.com/news/vietnam-us-reciprocal-trade-agreement-joint-statement.html"],["The Diplomat: bên lề G20","https://thediplomat.com/2026/12/us-vietnam-conclude-trade-agreement-on-sidelines-of-g20-summit/"]],
+g:["Điều gì còn chưa chắc chắn?","Mức thuế cuối cùng của Mỹ, và thỏa thuận đã ký chính thức hay chưa."],
+p:[["On the [sidelines] of the G20 summit in Florida on December 14, the United States and Vietnam announced that they had [concluded] negotiations on a reciprocal trade [agreement].","Bên lề thượng đỉnh G20 tại Florida ngày 14/12, Mỹ và Việt Nam thông báo đã kết thúc đàm phán hiệp định thương mại đối ứng.","had concluded: quá khứ hoàn thành, vì đàm phán xong trước lúc thông báo. on the sidelines of là bên lề."],
+["Under the deal, Vietnam would [remove] tariffs on substantially all American industrial and farm exports. What Vietnam will face in return is less [clear], because the final US tariff rate has yet to be [settled].","Theo thỏa thuận, Việt Nam sẽ bỏ thuế với gần như toàn bộ hàng công nghiệp và nông sản Mỹ. Phía Việt Nam chịu mức nào thì chưa rõ, vì thuế suất cuối cùng của Mỹ chưa được chốt.","What Vietnam will face in return là cả một mệnh đề làm chủ ngữ. has yet to be settled nghĩa là vẫn chưa, dù không có chữ not."],
+["News reports also [differ] on what was actually signed. Some describe it as the agreement itself. Others say it was only a joint [statement], and that the formal signing is still to come. For exporters, that [distinction] matters.","Các bản tin cũng khác nhau về việc thực sự đã ký gì. Một số nói đó là chính hiệp định. Số khác nói chỉ là tuyên bố chung, còn lễ ký chính thức vẫn ở phía trước. Với doanh nghiệp xuất khẩu, khác biệt này quan trọng.","Some ... Others ... là khung thuật lại hai luồng ý kiến, dùng ngay được cho Part 3."]],
+v:[["on the sidelines of","bên lề"],["conclude negotiations","kết thúc đàm phán"],["have yet to","vẫn chưa"],["joint statement","tuyên bố chung"],["in return","đổi lại"]],
+pat:[["have yet to be + V3","Nói điều chưa xong, trang trọng","A date has yet to be confirmed.","Nêu một việc ở cơ quan chưa được quyết định."],["Some say ... Others argue ...","Trình bày hai phía","Some say tariffs protect jobs. Others argue they raise prices.","Nêu hai ý kiến về thuế nhập khẩu."],["What ... is ...","Đưa cả mệnh đề làm chủ ngữ","What investors want is certainty.","Bắt đầu câu bằng What people in my province need is..."]],
+q:[["The announcement was made during the G20 summit.","T","Bên lề G20 ngày 14/12."],["The final US tariff rate on Vietnamese goods has been agreed.","F","has yet to be settled: vẫn chưa chốt."],["Vietnamese farmers support the agreement.","NG","Bài không nêu ý kiến nông dân."]],
+s:["Do trade agreements help small businesses or mainly large ones?","Should countries protect their own industries?"]},
+
+{id:'n-fed-1226',date:'2026-12-09',tag:'Kinh tế thế giới',lv:'Band 7',t:"America's central bank raises rates again",vi:"Ngân hàng trung ương Mỹ lại tăng lãi suất",
+src:[["Federal Reserve, 9/12/2026","https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"],["Al Jazeera","https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year"]],
+g:["Quyết định có được đồng thuận không?","Có, 12 phiếu thuận, 0 phiếu chống."],
+p:[["The US Federal Reserve raised interest rates by a [quarter] of a percentage point on December 9. Its main rate now stands between 4 and [4.25] per cent. It was the second [increase] of the year, following one in September.","Ngày 9/12, Cục Dự trữ Liên bang Mỹ tăng lãi suất 0,25 điểm phần trăm. Lãi suất chính hiện ở mức 4 đến 4,25%. Đây là lần tăng thứ hai trong năm, sau lần hồi tháng 9.","by chỉ mức thay đổi, stands between chỉ mức hiện tại. Nhầm by với to là lỗi hay gặp nhất khi nói số liệu."],
+["All twelve voting members [backed] the move. They did so [despite] pressure from President Donald Trump, who had called for rates to be [cut].","Cả 12 thành viên bỏ phiếu đều ủng hộ. Họ làm vậy bất chấp sức ép của Tổng thống Donald Trump, người từng kêu gọi giảm lãi suất.","despite + danh từ, không có of. who had called for thêm thông tin về người vừa nhắc."],
+["Why should people in Vietnam [care]? When American rates rise, the dollar often gets [stronger]. That can make imported goods and dollar loans more expensive, although it may also help [exporters] who are paid in dollars.","Vì sao người Việt Nam nên quan tâm? Khi lãi suất Mỹ tăng, đồng đô la thường mạnh lên. Điều đó có thể khiến hàng nhập khẩu và khoản vay bằng đô la đắt hơn, dù cũng có thể có lợi cho nhà xuất khẩu nhận tiền đô la.","often, can, may: ba cách nói giảm mức chắc chắn. Band cao thể hiện ở chỗ không khẳng định quá đà."]],
+v:[["raise rates by","tăng lãi suất thêm"],["stand at","đang ở mức"],["back a move","ủng hộ một quyết định"],["call for","kêu gọi"],["dollar loan","khoản vay bằng đô la"]],
+pat:[["rise by A to B","Mức tăng và mức mới","Prices rose by 5 per cent to 20,000 dong.","Tả một mức giá đã tăng, dùng cả by và to."],["despite + danh từ","Trái với điều mong đợi","We finished on time despite the heavy rain.","Kể một việc chị hoàn thành dù khó khăn."],["When X rises, Y often ...","Nêu nguyên nhân, kết quả một cách thận trọng","When fuel costs rise, food often becomes more expensive.","Giải thích một quan hệ kinh tế đơn giản."]],
+q:[["The Federal Reserve raised rates twice in 2026.","T","Lần thứ hai trong năm, sau tháng 9."],["Some voting members opposed the decision.","F","Cả 12 thành viên ủng hộ."],["Vietnam's central bank will raise its rates too.","NG","Bài không nói về Ngân hàng Nhà nước."]],
+s:["Should central banks be independent from politicians?","How do rising prices affect family life?"]},
+
+{id:'n-uscn-1226',date:'2026-12-24',tag:'Chính trị thế giới',lv:'Band 7.5',t:"Washington and Beijing buy more time",vi:"Washington và Bắc Kinh mua thêm thời gian",
+src:[["Al Jazeera, 24/12/2026","https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says"],["CNBC, 23/12/2026","https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html"]],
+g:["Vì sao thỏa thuận vẫn mong manh?","Vì tranh cãi về hạn chế xuất khẩu chip AI."],
+p:[["The United States and China have agreed to [extend] their trade truce by six months, until July 10, [2027]. The arrangement had been due to [expire] in early January.","Mỹ và Trung Quốc đồng ý gia hạn đình chiến thương mại thêm sáu tháng, đến 10/7/2027. Thỏa thuận vốn sẽ hết hạn vào đầu tháng 1.","had been due to: đáng lẽ sẽ, theo lịch cũ. truce là từ quân sự, dùng ẩn dụ cho thương mại."],
+["The truce keeps American tariffs on Chinese goods relatively [low] and eases some limits on exports, including [rare] earths, which are essential for electronics. US officials said the extension would avoid unnecessary [disruption] to the economy.","Thỏa thuận giữ thuế Mỹ với hàng Trung Quốc tương đối thấp và nới một số hạn chế xuất khẩu, gồm cả đất hiếm, vốn thiết yếu cho đồ điện tử. Quan chức Mỹ nói việc gia hạn sẽ tránh gián đoạn không cần thiết cho nền kinh tế.","said ... would: lùi thì khi tường thuật. including và which giúp nhồi thông tin mà câu vẫn rõ."],
+["The calm may not [last]. Congress has passed a bill to tighten controls on advanced AI chips, and President Trump has said he will sign it. Beijing has [threatened] to respond. In other words, the truce has bought time rather than [solved] the problem.","Sự yên ắng có thể không kéo dài. Quốc hội Mỹ đã thông qua dự luật siết chip AI tiên tiến, và Tổng thống Trump nói sẽ ký. Bắc Kinh dọa đáp trả. Nói cách khác, đình chiến chỉ mua thêm thời gian chứ không giải quyết vấn đề.","In other words báo hiệu câu kết luận. A rather than B: chọn A chứ không phải B, đọc nhấn vào A."]],
+v:[["trade truce","đình chiến thương mại"],["be due to expire","sắp hết hạn theo lịch"],["rare earths","đất hiếm"],["tighten controls on","siết kiểm soát"],["buy time","mua thêm thời gian"]],
+pat:[["A rather than B","Phủ định khéo một ý","The plan delays the problem rather than solving it.","Nhận xét một giải pháp chỉ tạm thời."],["be due to + động từ","Việc theo lịch","The new office is due to open in March.","Nói một sự kiện sắp diễn ra ở tỉnh."],["In other words, ...","Diễn giải lại cho rõ","In other words, nobody wants to move first.","Nêu một ý phức tạp rồi diễn giải lại."]],
+q:[["The truce will now last until mid-2027.","T","Đến 10/7/2027."],["The two sides have solved their disagreement over AI chips.","F","Mỹ định siết thêm, Trung Quốc dọa đáp trả."],["Vietnamese electronics firms asked for the extension.","NG","Bài không nhắc doanh nghiệp Việt Nam."]],
+s:["How do conflicts between large countries affect smaller ones?","Is it better to delay a conflict or face it directly?"]},
+
+{id:'n-mekong-1226',date:'2026-12-19',tag:'Đồng bằng sông Cửu Long',lv:'Band 7',t:"The Mekong Delta braces for a salty dry season",vi:"Đồng bằng sông Cửu Long chuẩn bị cho mùa khô mặn",
+src:[["Tuổi Trẻ News: severe El Nino","https://news.tuoitre.vn/severe-el-nino-threatens-to-push-vietnams-mekong-delta-salinity-intrusion-beyond-historic-2019-20-level-103261118145353617.htm"],["SGGP: drought, saltwater risks","https://en.sggp.org.vn/mekong-delta-faces-rising-drought-saltwater-intrusion-risks-post131397.html"]],
+g:["Thời điểm nào nước xuống thấp nhất?","Dự kiến từ tháng 2 đến tháng 4/2027."],
+p:[["The Mekong Delta could face one of its worst dry seasons in recent [memory]. Forecasters warn that saltwater may [travel] about 64 to 78 kilometres inland along the main river [mouths].","Đồng bằng sông Cửu Long có thể gặp một trong những mùa khô tệ nhất nhiều năm qua. Cơ quan dự báo cảnh báo nước mặn có thể vào sâu 64 đến 78 km dọc các cửa sông chính.","one of its worst + danh từ số nhiều. could và may vì đây là dự báo, chưa phải số đo thực tế."],
+["Two things are to [blame]. A strong El Niño is bringing hotter, drier weather, and flows from upstream could be 20 to 35 per cent [below] average. Water levels are expected to be lowest between [February] and April.","Có hai nguyên nhân. El Niño mạnh mang thời tiết nóng và khô hơn, còn dòng chảy từ thượng nguồn có thể thấp hơn trung bình 20 đến 35%. Mực nước dự kiến thấp nhất từ tháng 2 đến tháng 4.","be to blame: là nguyên nhân của điều xấu. Câu đầu báo có hai ý, câu sau liệt kê đúng hai ý. Hãy bắt chước khung này khi nói."],
+["Around 85,800 hectares of winter-spring rice could be [affected], along with large areas of rice-shrimp farms and fruit [orchards]. Farmers who plan ahead, for example by storing fresh water, stand a better [chance] of protecting their harvest.","Khoảng 85.800 ha lúa đông xuân có thể bị ảnh hưởng, cùng diện tích lớn lúa tôm và vườn cây ăn trái. Nông dân chuẩn bị trước, ví dụ trữ nước ngọt, có cơ hội bảo vệ mùa màng cao hơn.","along with nối thêm danh từ mà không cần câu mới. stand a better chance of + V-ing là cụm rất tự nhiên."]],
+v:[["saltwater intrusion","xâm nhập mặn"],["inland","sâu trong đất liền"],["upstream","thượng nguồn"],["be to blame","là nguyên nhân (xấu)"],["stand a better chance of","có cơ hội cao hơn"]],
+pat:[["one of the + so sánh nhất + danh từ số nhiều","Nhấn mạnh mà không tuyệt đối","It was one of the hottest summers in years.","Tả một trải nghiệm đáng nhớ nhất của chị."],["Two things are to blame. ...","Mở đầu phần nguyên nhân","Two things are to blame: poor planning and bad luck.","Giải thích một vấn đề có hai nguyên nhân."],["stand a better chance of + V-ing","Nói về cơ hội","You stand a better chance of passing if you practise daily.","Khuyên một nông dân hoặc một nhà đầu tư."]],
+q:[["Lower river flows are part of the problem.","T","Dòng chảy thượng nguồn thấp hơn trung bình 20 đến 35%."],["Water levels are expected to be lowest in December.","F","Từ tháng 2 đến tháng 4."],["The government will pay farmers for lost crops.","NG","Bài không nói về hỗ trợ."]],
+s:["How has the weather changed in your area?","Should farmers in the delta switch to different crops?"]}
+];
+const MEDIA=[
+["Nghe tiếng Anh tin tức và kinh tế",[
+["BBC Learning English","https://www.bbc.co.uk/learningenglish","6 Minute English và Learning English from the News. Bài ngắn, có lời thoại. Hợp band 5 đến 7."],
+["VOA Learning English","https://learningenglish.voanews.com","Đọc chậm, từ vựng đơn giản, có bản chữ. Nên kiểm tra ngày đăng của bài."],
+["Leonardo English: tập về kinh tế","https://www.leonardoenglish.com/podcast-tags/economics","Podcast trình độ trung cấp trở lên."],
+["NPR Planet Money","https://www.npr.org/podcasts/510289/planet-money","Kể chuyện kinh tế ở tốc độ bản xứ. Dành cho band 7 trở lên."]]],
+["Đọc tin tiếng Anh về Việt Nam và Đồng Tháp",[
+["Báo Đồng Tháp, bản tiếng Anh","https://baodongthap.vn/en/","Tin của tỉnh. Dễ đọc vì đã biết bối cảnh."],
+["Vietnam Briefing","https://www.vietnam-briefing.com/news/","Phân tích chính sách và đầu tư, nhiều thuật ngữ dùng được cho công việc."],
+["The Investor","https://theinvestor.vn","Tin đầu tư, FDI và doanh nghiệp."],
+["VietnamPlus tiếng Anh","https://en.vietnamplus.vn","Thông tấn xã Việt Nam."]]],
+["Đề Listening và Reading chính thức",[
+["Đề luyện miễn phí của British Council","https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests","Đủ bốn kỹ năng."],
+["IELTS Ready","https://takeielts.britishcouncil.org/prepare/ielts-ready","Gói miễn phí có đề thi thử nghe và đọc."],
+["Bài làm quen thi máy của IDP","https://ielts.idp.com/about/ielts-familiarisation-tests","Listening, Academic Reading, Writing."]]]
+];
+</script><script>{
+const OFF=!!window.OFFLINE;
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),day=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,words=s=>(s.match(/[\p{L}\p{N}'’-]+/gu)||[]).length;
+const DAY=864e5,mmss=s=>`${Math.floor(s/60)}:${pad(s%60)}`;
+let N=null,step=0,ready=false,sample,tts,dict,store,recs=new Map(),chat=null,busy=false,ctl=null,timer=null;
+
+/* ---------- Cài đặt ---------- */
+const SET=['lvl','voice','rate','auto'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('ielts-set')||'{}')}catch{}
+const def={lvl:'6',voice:'',rate:'1',auto:'1'};
+for(const k of SET){$(k).value=saved[k]??def[k];$(k).onchange=()=>{try{localStorage.setItem('ielts-set',JSON.stringify(Object.fromEntries(SET.map(x=>[x,$(x).value]))))}catch{}}}
+
+/* ---------- Giọng đọc: Claude, không có thì dùng giọng của trình duyệt ---------- */
+function speak(text,rate){
+  text=text.slice(0,1900);const r=rate||+$('rate').value;
+  if(tts){const o={rate:r,language:'en'};if($('voice').value)o.voice=$('voice').value;return tts.speak(text,o).catch(e=>{if(e?.code==='not_granted'){tts=null;return speak(text,rate)}if(e?.code==='rate_limited')live('Giọng đọc đang bận, thử lại sau ít phút.')})}
+  if(!window.speechSynthesis)return Promise.resolve();
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=r;
+  const v=speechSynthesis.getVoices().find(v=>/^en[-_]GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  speechSynthesis.speak(u);return Promise.resolve();
+}
+function hush(){try{tts?.stop()}catch{}window.speechSynthesis?.cancel()}
+
+/* ---------- Micro ---------- */
+let sink=null,hearing=false,startAt=0,quiet=0;
+const live=t=>{$('live').textContent=t};
+function micOn(s){
+  hush();sink=s;
+  dict.start({language:'en'}).catch(e=>{
+    if(e?.code==='stopped')return;
+    const m={not_granted:'Micro đang bị tắt cho trang này. Hãy bật lại trong mục quyền của trang, hoặc gõ câu trả lời.',dismissed:'Chưa được phép dùng micro. Bấm lại để cho phép.',rate_limited:'Micro đang bận, chờ một chút rồi bấm lại.',unavailable:'Micro của app không dùng được ở đây. Hãy gõ câu trả lời.'}[e?.code]||'Micro gặp lỗi. Bấm lại để thử.';
+    s.err?.(m);if(e?.code==='unavailable'){dict=null;caps()}});
+}
+function wireMic(){
+  dict.onPartial(({text})=>{clearTimeout(quiet);sink?.partial?.(text);if(!text)sink?.pause?.()});
+  dict.onFinal(({text})=>{sink?.final?.(text)});
+  dict.onState(({state,reason})=>{
+    hearing=state==='listening';if(hearing)startAt=Date.now();
+    if(state==='idle'){clearTimeout(quiet);if(startAt){sink?.secs?.((Date.now()-startAt)/1000);startAt=0}}
+    sink?.state?.(state,reason)});
+}
+const talk={
+  partial:t=>live(t),
+  final:t=>{const x=$('txt');x.value=x.value?x.value+t:t.trimStart();x.scrollTop=1e6;talk.pause()},
+  pause(){clearTimeout(quiet);if($('auto').value==='1'&&chat?.phase!=='p2talk'&&$('txt').value.trim())quiet=setTimeout(()=>{if(hearing)submit()},4000)},
+  secs:s=>{if(chat)chat.secs+=s},
+  state:s=>{$('mic').classList.toggle('on',s==='listening');$('mic').setAttribute('aria-label',s==='idle'?'Bấm để nói':'Bấm để gửi');live({starting:'Đang mở micro…',listening:'Đang nghe. Bấm micro lần nữa để gửi.',finishing:'Đang ghi nốt…',idle:''}[s]||'')},
+  err:live
+};
+$('mic').onclick=()=>{
+  if(!dict){live('Micro của app chưa dùng được ở đây. Chạm ô nhập và dùng micro trên bàn phím, hoặc gõ.');$('txt').focus();return}
+  if(dict.active())return submit();
+  if(busy){live('Chờ câu trả lời một chút nhé.');return}
+  micOn(talk);
+};
+
+/* ---------- Hỏi Claude ---------- */
+const errText=e=>e?.code==='not_granted'?'Trang chưa được phép hỏi Claude. Hãy cho phép khi được hỏi.':e?.code==='rate_limited'?'Đã chạm giới hạn sử dụng. Chờ ít phút rồi thử lại.':'Chưa nhận được trả lời. Hãy thử lại.';
+const asJSON=s=>{const a=s.indexOf('{'),b=s.lastIndexOf('}');return JSON.parse(s.slice(a,b+1))};
+async function ask(input,o={}){if(!sample){caps();throw{code:'unavailable'}}return sample(input,{cache:false,...o})}
+
+function rules(){
+  const T=chat.topic,past=all('fix').slice(0,8).map(f=>`"${f.wrong}" -> "${f.right}"`).join('; '),due=all('phrase').slice(0,8).map(p=>p.en).join('; ');
+  if(chat.mode==='exam')return `You are an IELTS Speaking examiner in a mock test with a Vietnamese adult. Stay neutral, polite and brief. Ask exactly ONE question per turn, never correct, teach or praise. Spoken English only, no markdown. The candidate's words come from speech-to-text, so ignore punctuation and odd transcriptions. Theme of the test: ${T.t}. Part 1 ideas: ${T.p1.join(' ')} Part 2 card: ${T.cue}. Part 3 ideas: ${T.p3.join(' ')}`;
+  return `You are Maya, a warm, witty native English speaker and an expert IELTS Speaking coach, chatting out loud with a Vietnamese adult who is aiming for a band 9 and is currently around band ${$('lvl').value}.
+Talk like a real friend, not a textbook: contractions, natural fillers now and then, short reactions to what they actually said, a small opinion or story of your own as Maya, then ONE open question. 2 to 4 short sentences, slightly above their level. If they ask, say plainly that you are an AI.
+Topic: ${T.t}.${T.p1?' Possible angles: '+T.p1.concat(T.p3).join(' '):''}${T.facts?' They have just read this news text. Discuss it, but add no facts of your own beyond it, stay balanced on politics, and ask them to retell it first: '+T.facts:''}${T.ph?' Phrases they studied today; use one yourself sometimes and nudge them to use them: '+T.ph.map(p=>p[0]).join('; ')+'.':''}
+${past?'Mistakes they have made before; watch for them: '+past+'.':''} ${due?'Phrases in their notebook to recycle naturally: '+due+'.':''}
+If an answer is very short, push them to extend it with a reason or example. If they speak Vietnamese or are stuck, give them the English sentence and ask them to say it. Move from personal questions to abstract Part 3 style ones as the chat goes on.
+Their words come from speech-to-text: ignore punctuation, capitals and obvious mis-hearings. Never invent a mistake.`;
+}
+const FMT=`\n\n(Format reminder: first ONLY the words you say aloud, plain English, no markdown. Then a line with ===. Then JSON: {"fixes":[{"wrong":"their words","right":"correction","why":"lý do ngắn bằng tiếng Việt"}],"upgrade":"their last answer rewritten as a band 9 speaker would say it, same ideas, similar length, spoken style","phrase":{"en":"one useful expression from the upgrade","vi":"nghĩa tiếng Việt"}}. At most 2 fixes, real errors only, [] if none.)`;
+const pc=l=>chat.log.filter(m=>m.who==='me'&&m.phase===l).length;
+function cueFor(){
+  if(chat.mode!=='exam')return FMT;
+  if(chat.phase==='p1')return `\n\n(Part 1, question ${pc('p1')+1} of 5. Ask the next short question; react to the answer only by choosing what to ask. Say only the question.)`;
+  return `\n\n(Part 3, question ${pc('p3')+1} of 4. Ask one abstract discussion question linked to the topic or to the last answer. Say only the question.)`;
+}
+async function reply(first){
+  if(busy)return;busy=true;const C=chat;ctl=new AbortController();
+  const hist=C.log.map(m=>({role:m.who==='ai'?'assistant':'user',content:m.text}));let h=hist.slice(-24);
+  while(h.length&&h[0].role!=='assistant')h.shift();
+  if(!h.length&&hist.length)h=hist.slice(-1);
+  const msgs=[{role:'user',content:rules()+'\n\n'+(C.mode==='exam'?'Begin the test.':'Greet them in one line and start the conversation.')},...h];
+  const out=[];for(const m of msgs){const l=out.at(-1);if(l&&l.role===m.role)l.content+='\n\n'+m.content;else out.push({...m})}
+  if(out.at(-1).role==='assistant')out.push({role:'user',content:'(Please continue.)'});
+  out.at(-1).content+=first&&C.mode!=='exam'?'\n\n(Say only your spoken words. No JSON this time.)':cueFor();
+  const m={who:'ai',text:'',phase:C.phase},el=bubble(m);el.querySelector('p').textContent='…';let spoken=false;
+  try{
+    const cut=t=>t.split(/\n\s*={3,}/)[0].trim();
+    const r=await ask(out,{signal:ctl.signal,onText:({text})=>{if(C!==chat)return;el.querySelector('p').textContent=cut(text)||'…';down();
+      if(!spoken&&/\n\s*={3,}/.test(text)){spoken=true;speak(cut(text))}}});
+    if(C!==chat)return;
+    m.text=cut(r.text);if(!m.text)throw{};el.querySelector('p').textContent=m.text;C.log.push(m);
+    if(!spoken)speak(m.text);
+    const tail=r.text.split(/\n\s*={3,}/)[1];
+    if(tail&&C.mode!=='exam'){try{const n=asJSON(tail),me=C.log.findLast(x=>x.who==='me');if(me){me.note={fixes:(Array.isArray(n.fixes)?n.fixes:[]).filter(f=>f?.wrong&&f?.right).slice(0,2),upgrade:typeof n.upgrade==='string'?n.upgrade:'',phrase:n.phrase?.en?n.phrase:null};
+      note(me.note,el);for(const f of me.note.fixes)put({k:'fix',wrong:String(f.wrong),right:String(f.right),why:String(f.why||''),at:Date.now()})}}catch{}}
+    snap();
+  }catch(e){if(C===chat){el.remove();retry(errText(e),()=>reply(first))}}
+  finally{if(C===chat)busy=false;down()}
+}
+function retry(t,fn){const d=document.createElement('div');d.className='note';d.innerHTML=`<p>${esc(t)}</p><button class="small">Thử lại</button>`;d.querySelector('button').onclick=()=>{d.remove();fn()};$('log').append(d);down()}
+const down=()=>{if(!$('chat').hidden)scrollTo({top:document.documentElement.scrollHeight})};
+function bubble(m){
+  const d=document.createElement('div');d.className='m '+m.who;d.lang='en';d.innerHTML='<p></p>';d.firstChild.textContent=m.text;
+  if(m.who==='ai'){d.insertAdjacentHTML('beforeend','<div class="row"><button class="small">Nghe lại</button><button class="small">Dịch</button></div>');
+    const [a,b]=d.querySelectorAll('button');a.onclick=()=>speak(d.firstChild.textContent);
+    b.onclick=async()=>{b.disabled=true;try{const r=await ask(`Translate into natural Vietnamese. Output only the translation:\n${m.text}`,{cache:true});const p=document.createElement('p');p.className='vi';p.lang='vi';p.textContent=r.text;d.append(p);b.remove()}catch(e){b.disabled=false;live(errText(e))}}}
+  $('log').append(d);return d;
+}
+function note(n,before){
+  if(!n||!(n.fixes.length||n.upgrade))return;
+  const d=document.createElement('div');d.className='note';
+  d.innerHTML=n.fixes.map(f=>`<p><s lang="en">${esc(f.wrong)}</s> → <b lang="en">${esc(f.right)}</b><br><span class="mut">${esc(f.why)}</span></p>`).join('')+(n.upgrade?`<details><summary>Nói như band 9</summary><p lang="en" style="margin-top:8px">${esc(n.upgrade)}</p><div class="row"><button class="small u1">Nghe</button><button class="small u2">Nhại lại</button></div></details>`:'')+(n.phrase?`<p style="margin-top:8px"><b lang="en">${esc(n.phrase.en)}</b>: ${esc(n.phrase.vi)} <button class="small u3">Lưu</button></p>`:'');
+  d.querySelector('.u1')?.addEventListener('click',()=>speak(n.upgrade));d.querySelector('.u2')?.addEventListener('click',()=>shadow(n.upgrade));
+  const s=d.querySelector('.u3');s?.addEventListener('click',()=>{keep(n.phrase.en,n.phrase.vi,'');s.textContent='Đã lưu';s.disabled=true});
+  before?$('log').insertBefore(d,before):$('log').append(d);
+}
+let sending=false;
+async function submit(){
+  if(!chat||busy||sending)return;sending=true;clearTimeout(quiet);
+  try{if(dict?.active())await dict.stop()}catch{}
+  sending=false;
+  const x=$('txt'),t=x.value.trim();if(!t){live('Chưa nghe được gì. Bấm micro và nói lại nhé.');return}
+  x.value='';const m={who:'me',text:t,phase:chat.phase};chat.log.push(m);chat.words+=words(t);bubble(m);down();saveSes();snap();
+  if(chat.mode==='exam'){
+    if(chat.phase==='p1'&&pc('p1')>=5)return prep();
+    if(chat.phase==='p2talk'){clearInterval(timer);$('p2').hidden=true;chat.phase='p3';snap();return reply()}
+    if(chat.phase==='p3'&&pc('p3')>=4)return report();
+  }
+  reply();
+}
+$('send').onclick=submit;
+$('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}};
+$('help').onclick=async()=>{
+  const q=chat?.log.findLast(m=>m.who==='ai');if(!q)return;$('help').disabled=true;live('Đang tìm ý…');
+  try{const r=await ask(`An IELTS learner (band ${$('lvl').value}) is stuck on this question: "${q.text}". In Vietnamese, give 3 short idea bullets starting with "- ", then one English sentence starter. Plain text, under 70 words.`);
+    const d=document.createElement('div');d.className='note';d.innerHTML='<p style="white-space:pre-wrap"></p>';d.firstChild.textContent=r.text;$('log').append(d);live('');down()}catch(e){live(errText(e))}
+  $('help').disabled=false;
+};
+
+/* ---------- Buổi nói ---------- */
+/* Bản lưu trên điện thoại không gọi được Claude: chép lời nhắc rồi mở app Claude */
+function handoff(p){$('hoT').value=p;$('hoG').href='https://claude.ai/new?q='+encodeURIComponent(p);$('hoM').textContent='';$('ho').showModal()}
+if(OFF){$('hoC').onclick=async()=>{const t=$('hoT');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{}}$('hoM').textContent=ok?'Đã chép. Mở Claude, dán vào rồi gửi.':'Chưa chép được. Chạm giữ ô trên để chép.'};$('hoX').onclick=()=>$('ho').close()}
+function start(topic,mode='talk'){
+  if(OFF){
+    if(mode==='talk'&&!topic.p1)topic={...topic,p1:[],p3:[]};
+    chat={mode,topic};const base=rules();chat=null;const end=' When I say "finish", stop and give feedback in Vietnamese: estimated IELTS bands for fluency, vocabulary and grammar, my main mistakes with corrections, and one answer rewritten at band 9. Say clearly that the bands are only estimates. Do not guess about pronunciation if you only see text.';
+    return handoff(base+(mode==='exam'?`\n\nRun the test with me one question at a time. Part 1: 5 short questions. Part 2: show this card, give me one minute to prepare, then let me talk for up to two minutes: "${topic.cue}. You should say: ${topic.b.join('; ')}". Part 3: 4 discussion questions. After Part 3, give the feedback without waiting.`:'\n\nWe are talking by voice, so keep each turn short. After each answer, correct at most one real mistake in a few words, then carry on.')+end+' Start now.');
+  }
+  ctl?.abort();clearInterval(timer);busy=false;
+  chat={id:'s'+Date.now(),at:Date.now(),mode,topic,phase:mode==='exam'?'p1':'talk',log:[],words:0,secs:0};
+  location.hash='noi';paint();reply(true);
+}
+function paint(){
+  $('setup').hidden=!!chat;$('chat').hidden=!chat;$('log').textContent='';$('rep').textContent='';$('p2').hidden=true;$('log').hidden=false;$('dock').hidden=false;live('');if(!chat)return;
+  $('cT').textContent=(chat.mode==='exam'?'Thi thử: ':'')+chat.topic.t;$('help').hidden=chat.mode==='exam';$('end').hidden=chat.done;
+  for(const m of chat.log){bubble(m);if(m.note)note(m.note)}
+  if(chat.phase==='prep')prep(true);if(chat.phase==='p2talk')long();
+  if(chat.done)showRep(chat.report);
+}
+function prep(){
+  chat.phase='prep';snap();$('dock').hidden=true;const T=chat.topic,b=$('p2');b.hidden=false;let s=60;
+  b.innerHTML=cue(T)+`<div class="row" style="margin-bottom:12px"><span class="clock">1:00</span><button class="go">Nói luôn</button></div><textarea id="notes" aria-label="Ghi chú" placeholder="Ghi nhanh từ khóa, không viết cả câu"></textarea>`;
+  $('log').hidden=true;scrollTo(0,0);speak("Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. You have one minute to prepare.");
+  clearInterval(timer);timer=setInterval(()=>{b.querySelector('.clock').textContent=mmss(Math.max(0,--s));if(s<=0)long()},1000);
+  b.querySelector('.go').onclick=()=>long(true);
+}
+const cue=T=>`<div class="cue" lang="en"><h3>${esc(T.cue)}</h3>You should say:<ul>${T.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+function long(click){
+  clearInterval(timer);hush();const n=$('notes')?.value||'';chat.phase='p2talk';snap();const b=$('p2');b.hidden=false;$('dock').hidden=false;$('log').hidden=false;
+  b.innerHTML=cue(chat.topic)+(n?`<p style="white-space:pre-wrap">${esc(n)}</p>`:'')+`<p><span class="clock">2:00</span></p>`;scrollTo(0,0);
+  let s=120;live('Bấm micro rồi nói liền 1 đến 2 phút. Xong thì bấm lần nữa.');
+  timer=setInterval(()=>{if(dict&&!hearing&&s===120)return;b.querySelector('.clock').textContent=mmss(Math.max(0,--s));if(s<=0){clearInterval(timer);if($('txt').value.trim()||hearing)submit()}},1000);
+  if(click===true&&dict)micOn(talk);
+}
+$('end').onclick=()=>{if(!chat.log.some(m=>m.who==='me')){live('Hãy trả lời ít nhất một câu rồi kết thúc.');return}report()};
+$('quit').onclick=()=>{ctl?.abort();clearInterval(timer);hush();if(dict?.active())dict.stop().catch(()=>{});chat=null;busy=false;$('txt').value='';$('log').hidden=false;snap();paint()};
+async function report(){
+  if(sending)return;ctl?.abort();clearInterval(timer);hush();try{if(dict?.active())await dict.stop()}catch{}
+  const C=chat;if(!C)return;busy=true;$('dock').hidden=true;$('p2').hidden=true;$('log').hidden=false;$('end').hidden=true;$('rep').innerHTML='<p>Đang chấm bài…</p>';down();
+  const tr=C.log.map(m=>(m.who==='ai'?'Examiner: ':'Learner: ')+m.text).join('\n');
+  try{
+    const r=await ask(`You are a strict, experienced IELTS Speaking examiner. Assess ONLY the Learner in this transcript using the public band descriptors. It came from speech-to-text or typing, so ignore punctuation and do NOT judge pronunciation. Do not flatter; a short transcript limits the evidence, so say so. Use half bands.\n\n${tr}\n\nReturn only JSON, notes in Vietnamese addressed to "chị", quotes in English:\n{"fluency":{"band":6,"note":""},"lexical":{"band":6,"note":""},"grammar":{"band":6,"note":""},"good":["",""],"fix":[{"wrong":"exact words","right":"","why":""}],"next":["one concrete exercise","another"],"model":"her weakest answer rewritten at band 9, 60-110 words"}\nUp to 5 items in fix.`);
+    const v=asJSON(r.text);if(!(+v.fluency?.band&&+v.lexical?.band&&+v.grammar?.band))throw{};if(C!==chat)return;
+    C.report=v;C.done=true;saveSes();snap();for(const f of (v.fix||[]).slice(0,5))if(f?.wrong&&f?.right&&![...recs.values()].some(x=>x.k==='fix'&&x.wrong===f.wrong))put({k:'fix',wrong:String(f.wrong),right:String(f.right),why:String(f.why||''),at:Date.now()});
+    showRep(v);
+  }catch(e){if(C===chat){$('rep').innerHTML=`<p>${esc(errText(e))}</p><button id="again">Chấm lại</button>`;$('again').onclick=report}}
+  finally{if(C===chat)busy=false}
+}
+const CR=[['fluency','Trôi chảy, mạch lạc'],['lexical','Từ vựng'],['grammar','Ngữ pháp']],arr=x=>Array.isArray(x)?x:[];
+const avg=v=>Math.round(CR.reduce((a,[k])=>a+ +v[k].band,0)/3*2)/2;
+function repHTML(v,w,s){
+  const wpm=s>20?Math.round(w/s*60):0;
+  return `<div class="nums"><div><b>${avg(v)}</b>ước tính, chưa tính phát âm</div>${wpm?`<div><b>${wpm}</b>từ mỗi phút khi bật micro</div>`:''}</div>`+CR.map(([k,l])=>`<div class="bar"><b>${l}</b><span><i style="width:${Math.min(9,+v[k].band)/9*100}%"></i></span><b>${esc(v[k].band)}</b></div><p class="mut">${esc(v[k].note)}</p>`).join('')+
+  `<h3>Điểm tốt</h3><ul>${arr(v.good).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Sửa trước tiên</h3><ul>${arr(v.fix).map(f=>`<li><s lang="en">${esc(f?.wrong)}</s> → <b lang="en">${esc(f?.right)}</b><br><span class="mut">${esc(f?.why)}</span></li>`).join('')}</ul><h3>Bài tập tiếp theo</h3><ul>${arr(v.next).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${v.model?`<h3>Câu trả lời viết lại theo hướng band 9</h3><p lang="en">${esc(v.model)}</p>`:''}<p class="mut">Claude ước tính từ bản chữ, không thay cho giám khảo. App không chấm được phát âm; mục Nhại lại chỉ cho biết máy có nghe ra từng từ hay không.</p>`;
+}
+function showRep(v){
+  $('dock').hidden=true;$('end').hidden=true;$('rep').innerHTML='<h2 style="margin-top:12px">Nhận xét buổi học</h2>'+repHTML(v,chat.words,chat.secs)+'<div class="row"><button class="go">Buổi mới</button>'+(v.model?'<button>Nhại câu mẫu</button>':'')+'</div>';
+  const b=$('rep').querySelectorAll('button');b[0].onclick=$('quit').onclick;if(b[1])b[1].onclick=()=>shadow(String(v.model));$('rep').scrollIntoView();
+}
+
+/* ---------- Nhại lại ---------- */
+let shText='',shHeard='';
+const norm=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+function match(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);const ok=Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){ok[i++]=true;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return ok}
+function shadow(t){hush();if(dict?.active())dict.stop().catch(()=>{});shText=t;$('shT').textContent=t;$('shR').textContent='';$('shM').hidden=!dict;if(!dict)$('shR').textContent='Ở đây chưa dùng được micro, hãy nghe rồi đọc to theo.';$('sh').showModal();speak(t)}
+const shSink={partial:t=>{$('shR').textContent=t},final:t=>{shHeard+=t},err:t=>{$('shR').textContent=t},state(s){$('shM').textContent=s==='idle'?'Đọc lại':s==='listening'?'Xong':'Chờ…';if(s==='listening')$('shR').textContent='Đang nghe…';if(s==='idle'){if(shHeard.trim())grade();else $('shR').textContent='Chưa nghe được gì. Bấm Đọc lại và nói to hơn một chút.'}}};
+function grade(){
+  const toks=shText.split(/(\s+)/),flat=[];toks.forEach((t,i)=>norm(t).forEach(w=>flat.push([w,i])));const ok=match(flat.map(x=>x[0]),norm(shHeard)),bad=new Set(flat.filter((_,i)=>!ok[i]).map(x=>x[1])),good=new Set(flat.map(x=>x[1]));
+  $('shT').innerHTML=toks.map((t,i)=>good.has(i)?`<span class="${bad.has(i)?'n':'y'}">${esc(t)}</span>`:esc(t)).join('');
+  const p=Math.round(ok.filter(Boolean).length/Math.max(1,ok.length)*100);$('shR').textContent=`Máy nghe ra ${p}% số từ. `+(p>=95?'Rất rõ. Thử nhanh hơn, giữ ngữ điệu.':p>=75?'Khá rõ. Đọc lại, chú ý những từ gạch chân.':'Nghe bản chậm rồi thử lại từng đoạn ngắn.');shHeard='';
+}
+$('shL').onclick=()=>speak(shText);$('shSl').onclick=()=>speak(shText,.7);
+$('shM').onclick=()=>{if(dict.active())dict.stop().catch(()=>{});else{shHeard='';micOn(shSink)}};
+$('shX').onclick=()=>$('sh').close();$('sh').onclose=()=>{hush();shHeard='';if(dict?.active())dict.stop().catch(()=>{})};
+
+/* ---------- Dữ liệu riêng của người học ---------- */
+let q=Promise.resolve(),n=0;
+const all=k=>[...recs.values()].filter(r=>r.k===k).sort((a,b)=>b.at-a.at);
+const disk=()=>{if(OFF)try{localStorage.setItem('ielts-recs',JSON.stringify([...recs.values()]))}catch{}};
+function put(r){r={...r,id:r.id||r.k+Date.now()+'-'+n++};recs.set(r.id,r);disk();book();if(store){const {id,...x}=r;const body=JSON.parse(JSON.stringify(x));q=q.then(()=>store.db.doc(store.path+'/'+id).set(body)).catch(()=>saveBad())}}
+function del(id){recs.delete(id);disk();book();if(store)q=q.then(()=>store.db.doc(store.path+'/'+id).delete()).catch(()=>saveBad())}
+const saveBad=()=>live('Chưa lưu được dữ liệu buổi này.');
+function saveSes(){const C=chat;put({k:'ses',id:C.id,at:C.at,date:day(new Date(C.at)),mode:C.mode,topic:C.topic.t,words:C.words,secs:Math.round(C.secs),report:C.report||null})}
+function keep(en,vi,ex){en=String(en);if(all('phrase').some(p=>p.en===en))return;put({k:'phrase',en,vi:String(vi||''),ex:String(ex||''),at:Date.now(),box:0,due:Date.now()})}
+const GAP=[1,3,7,14,30];let shown=false;
+function book(){
+  if(ready&&!N)newsList();
+  const ps=all('phrase'),due=ps.filter(p=>p.due<=Date.now()).sort((a,b)=>a.due-b.due),c=due[0];
+  $('rev').innerHTML=c?`<div class="card"><span class="mut">${due.length} cụm cần ôn</span><b>${esc(c.vi)}</b>${shown?`<b lang="en">${esc(c.en)}</b><p lang="en">${esc(c.ex)}</p><div class="row"><button data-r="0">Chưa nhớ</button><button class="go" data-r="1">Nhớ rồi</button></div>`:'<div class="row"><button class="go" data-r="s">Nói to rồi lật thẻ</button></div>'}</div>`:ps.length?'<p>Hôm nay đã ôn xong.</p>':'<p>Chưa có cụm từ nào. Bấm Lưu ở mục Hôm nay hoặc trong lúc nói chuyện.</p>';
+  $('rev').onclick=e=>{const r=e.target.dataset.r;if(!r||!c)return;if(r==='s'){shown=true;speak(c.en);book()}else{shown=false;const b=r==='1'?Math.min(4,c.box+1):0;put({...c,box:b,due:Date.now()+(r==='1'?GAP[c.box]*DAY:6e5)})}};
+  $('phL').innerHTML=ps.map(p=>`<div class="ph"><div><b lang="en">${esc(p.en)}</b><p>${esc(p.vi)}</p></div><div class="row"><button class="small" data-a="l" data-i="${esc(p.id)}">Nghe</button><button class="small" data-a="s" data-i="${esc(p.id)}">Nhại lại</button><button class="small" data-a="d" data-i="${esc(p.id)}">Xóa</button></div></div>`).join('')||'<p class="mut">Trống.</p>';
+  $('fxL').innerHTML=all('fix').map(f=>`<div class="ph"><div><s lang="en">${esc(f.wrong)}</s> → <b lang="en">${esc(f.right)}</b><p class="mut">${esc(f.why)}</p></div><button class="small" data-a="d" data-i="${esc(f.id)}">Đã sửa được</button></div>`).join('')||'<p class="mut">Lỗi được sửa khi nói chuyện sẽ tự vào đây.</p>';
+  for(const i of ['phL','fxL'])$(i).onclick=e=>{const {a,i:id}=e.target.dataset,r=recs.get(id);if(!r)return;if(a==='d')del(id);else{const t=r.ex||r.en;a==='l'?speak(t):shadow(t)}};
+  const ss=all('ses'),dates=new Set(ss.map(s=>s.date));let k=0,d=new Date();if(!dates.has(day(d)))d.setDate(d.getDate()-1);while(dates.has(day(d))){k++;d.setDate(d.getDate()-1)}
+  $('nums').innerHTML=[[k,'ngày liên tiếp'],[ss.length,'buổi đã nói'],[ss.reduce((a,s)=>a+s.words,0).toLocaleString('vi-VN'),'từ đã nói'],[ps.length,'cụm từ đã lưu']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+  const L=Array.from({length:14},(_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return[d.getDate(),ss.filter(s=>s.date===day(d)).reduce((a,s)=>a+s.words,0)]}),mx=Math.max(1,...L.map(x=>x[1]));
+  $('days').innerHTML=L.map(([a,w])=>`<div title="${w} từ"><i style="height:${w/mx*85}%"></i>${a}</div>`).join('');
+  $('ses').innerHTML=ss.map(s=>{const ok=s.report&&CR.every(([k])=>s.report[k]);return`<details><summary>${esc(s.date.split('-').reverse().join('/'))}: ${esc(s.topic)}${s.mode==='exam'?' (thi thử)':''}${ok?', ước tính '+avg(s.report):''}</summary>${ok?repHTML(s.report,s.words,s.secs):`<p>${esc(s.words)} từ. Buổi này chưa bấm nhận xét.</p>`}</details>`}).join('')||'<p class="mut">Chưa có buổi nào.</p>';
+}
+
+/* ---------- Hôm nay ---------- */
+const now=new Date(),dn=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/DAY),T0=TOPICS[dn%TOPICS.length],S0=SOUNDS[dn%SOUNDS.length];
+$('hDay').textContent='Chủ đề '+now.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'});$('hT').textContent=T0.t;$('hVi').textContent=T0.vi;
+$('hCue').innerHTML=`<div lang="en"><b>${esc(T0.cue)}</b>You should say:<ul>${T0.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+$('hPh').innerHTML=T0.ph.map((p,i)=>`<div class="ph"><div><b lang="en">${esc(p[0])}</b><p>${esc(p[1])}</p><p lang="en"><q>${esc(p[2])}</q></p></div><div class="row"><button class="small" data-a="l" data-i="${i}">Nghe</button><button class="small" data-a="s" data-i="${i}">Nhại lại</button><button class="small" data-a="k" data-i="${i}">Lưu</button></div></div>`).join('');
+$('hPh').onclick=e=>{const {a,i}=e.target.dataset;if(!a)return;const p=T0.ph[i];if(a==='l')speak(p[0]+'. '+p[2]);if(a==='s')shadow(p[2]);if(a==='k'){keep(...p);e.target.textContent='Đã lưu';e.target.disabled=true}};
+$('sT').textContent='Phát âm: '+S0[0].toLowerCase();$('sD').textContent=S0[1];$('sE').textContent=S0[2];const sPlain=S0[2].replace(/[A-Z]{2,}/g,w=>w.toLowerCase());$('sL').onclick=()=>speak(sPlain);$('sS').onclick=()=>shadow(sPlain);
+$('hQ').innerHTML=T0.p1.concat(T0.p3).map(x=>`<li>${esc(x)}</li>`).join('');
+const modP=`Write a natural spoken IELTS Part 2 answer at band 9 level, 200-230 words, by a Vietnamese adult living in the Mekong Delta. Card: ${T0.cue}; ${T0.b.join('; ')}. Spoken style: contractions, asides, varied sentences, a clear story. Use 3 of: ${T0.ph.map(p=>p[0]).join('; ')}. Output only the answer in short paragraphs.`;
+$('hMod').onclick=async()=>{
+  if(OFF)return handoff(modP);
+  $('modBox').hidden=false;$('modBox').scrollIntoView();$('modT').textContent='Đang viết…';$('hMod').disabled=true;$('modB').textContent='';
+  try{const r=await ask(modP,{cache:true,onText:({text})=>{$('modT').textContent=text}});
+    $('modT').textContent=r.text;$('modB').innerHTML='<button>Nghe</button><button>Dừng</button>';const b=$('modB').children;b[0].onclick=()=>speak(r.text);b[1].onclick=hush}
+  catch(e){$('modT').textContent=sample?errText(e):'Chưa kết nối được Claude. Hãy mở trang này trên claude.ai khi đã đăng nhập.'}
+  $('hMod').disabled=false};
+$('goTalk').onclick=()=>start(T0);$('goExam').onclick=()=>start(T0,'exam');
+$('goExam2').onclick=()=>start(TOPICS[Math.floor(Math.random()*TOPICS.length)],'exam');
+$('goFree').onclick=()=>start({t:'Free chat',vi:'Tán gẫu'});
+$('goOwn').onclick=()=>{const t=$('own').value.trim();if(t)start({t})};$('own').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('goOwn').click()};
+$('chips').innerHTML=TOPICS.map((t,i)=>`<button data-i="${i}">${esc(t.t)}<small>${esc(t.vi)}</small></button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)start(TOPICS[b.dataset.i])};
+$('src').innerHTML=SOURCES.concat(MEDIA).map(([h,l])=>`<h2>${esc(h)}</h2><ul>${l.map(([a,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a><br>${esc(d)}</li>`).join('')}</ul>`).join('');
+
+/* ---------- Tin tức: nghe, chép, đọc, mẫu câu, nói ---------- */
+ready=true;const STEPS=['Nghe','Nghe chép','Đọc sâu','Mẫu câu','Nói'],TF={T:'True',F:'False',NG:'Not given'};
+const vnd=s=>String(s).split('-').reverse().join('/'),plain=s=>String(s).replace(/[\[\]]/g,''),url=u=>/^https:\/\//.test(u)?u:'';
+const lessons=()=>[...all('news').map(r=>({...JSON.parse(r.raw),id:r.id,mine:true})),...NEWS];
+const full=()=>N.p.map(x=>plain(x[0])).join('\n\n'),talkTopic=()=>({t:N.t,vi:N.vi,p1:[],p3:N.s,ph:N.v.slice(0,5).map(x=>[...x,'']),facts:full()});
+function newsList(){
+  const L=lessons();$('nList').innerHTML=L.map((l,i)=>`<div class="ph"><div><span class="mut">${esc(l.tag)}, ${esc(vnd(l.date))}, ${esc(l.lv)}${recs.has('done-'+l.id)?', đúng '+esc(recs.get('done-'+l.id).score):''}</span><br><b lang="en">${esc(l.t)}</b><p>${esc(l.vi)}</p></div><div class="row"><button class="go" data-n="${i}">Học bài này</button>${l.mine?`<button data-x="${i}">Xóa</button>`:''}</div></div>`).join('');
+  $('nList').onclick=e=>{const {n,x}=e.target.dataset;if(n)openNews(L[n]);if(x)del(L[x].id)};
+}
+function openNews(l){N=l;step=0;drawNews();scrollTo(0,0)}
+function drawNews(){
+  hush();$('nHome').hidden=!!N;$('nOne').hidden=!N;if(!N){newsList();return}
+  $('nT').textContent=N.t;$('nVi').textContent=N.vi;
+  $('nSrc').innerHTML='Nguồn: '+N.src.filter(s=>url(s[1])).map(s=>`<a href="${esc(url(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')+(N.mine?'. Bài do Claude soạn từ tìm kiếm, hãy mở nguồn trước khi trích số liệu.':'');
+  $('nSteps').innerHTML=STEPS.map((s,i)=>`<button data-s="${i}" ${i===step?'aria-current="step" class="go"':''}>${i+1}. ${s}</button>`).join('');
+  const b=$('nBody'),play=(i='all')=>`<button class="small" data-play="${i}">Nghe</button><button class="small" data-slow="${i}">Nghe chậm</button>`;
+  const next=step<4?`<div class="row" style="margin-top:22px"><button class="go" data-next>Sang bước ${step+2}: ${STEPS[step+1].toLowerCase()}</button></div>`:'';
+  b.innerHTML=[
+()=>`<h2>Nghe hai lần, chưa nhìn chữ</h2><p>Lần đầu nghe lấy ý chính. Lần hai để ý con số và tên riêng, rồi tự trả lời câu hỏi.</p><div class="row" style="margin-bottom:18px">${play()}<button class="small" data-stop>Dừng</button></div><h3>Từ khóa nên biết trước</h3><ul>${N.v.map(x=>`<li><b lang="en">${esc(x[0])}</b>: ${esc(x[1])}</li>`).join('')}</ul><details><summary>${esc(N.g[0])}</summary><p>${esc(N.g[1])}</p></details>`,
+()=>`<h2>Nghe từng đoạn, điền chỗ trống</h2><p>Mỗi ô một từ hoặc một số. Nghe lại bao nhiêu lần cũng được.</p>${N.p.map((x,i)=>`<div class="para"><div class="row">${play(i)}</div><p lang="en">${esc(x[0]).replace(/\[([^\]]+)\]/g,(_,w)=>`<input class="gap" type="text" data-w="${w}" aria-label="Từ còn thiếu" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(5,w.length+3)}ch">`)}</p></div>`).join('')}<div class="row"><button class="go" data-check>Kiểm tra</button><button data-show>Hiện đáp án</button><span id="nScore" aria-live="polite"></span></div>`,
+()=>`<h2>Đọc từng đoạn, tự hiểu trước rồi mới mở dịch</h2>${N.p.map((x,i)=>`<div class="para"><p lang="en" class="read">${esc(plain(x[0]))}</p><p><b>Cách đọc.</b> ${esc(x[2])}</p><details><summary>Bản dịch</summary><p>${esc(x[1])}</p></details><div class="row">${play(i)}<button class="small" data-shadow="${i}">Nhại lại</button></div></div>`).join('')}<h2 style="margin-top:28px">True, False hay Not given?</h2><p>False là bài nói ngược lại. Not given là bài không nhắc tới, dù nghe có lý.</p>${N.q.map((q,i)=>`<div class="para"><p lang="en"><b>${esc(q[0])}</b></p><div class="row">${Object.keys(TF).map(k=>`<button class="small" data-q="${i}" data-a="${k}">${TF[k]}</button>`).join('')}</div><p aria-live="polite"></p></div>`).join('')}`,
+()=>`<h2>Mẫu câu lấy từ bài</h2><p>Đọc ví dụ, rồi viết hoặc nói một câu của riêng mình. Claude sẽ sửa.</p>${N.pat.map((x,i)=>`<div class="para"><p class="read" lang="en"><b>${esc(x[0])}</b></p><p>${esc(x[1])}. <q lang="en">${esc(x[2])}</q> <button class="small" data-say="${i}">Nghe</button></p><p><b>Đến lượt mình.</b> ${esc(x[3])}</p><div class="row"><input type="text" id="pt${i}" lang="en" aria-label="Câu của mình" style="flex:1 1 240px"><button data-mic="${i}" ${dict?'':'hidden'}>Nói</button><button class="go" data-fix="${i}">Sửa giúp</button></div><p id="pr${i}" aria-live="polite" style="white-space:pre-wrap;margin-top:8px"></p></div>`).join('')}<h2 style="margin-top:28px">Từ vựng</h2>${N.v.map((x,i)=>`<div class="ph"><div><b lang="en">${esc(x[0])}</b><p>${esc(x[1])}</p></div><button class="small" data-keep="${i}">Lưu vào sổ từ</button></div>`).join('')}`,
+()=>`<h2>Kể lại tin này bằng lời của mình</h2><p>Theo ba ý: chuyện gì xảy ra, vì sao, và mình nghĩ gì. Khoảng một phút, rồi trao đổi tiếp với Maya. Maya đã đọc bài này.</p><ul lang="en">${N.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>Khung gợi ý: <q lang="en">I read an interesting story about... What happened was... The main reason is... Personally, I think...</q></p><button class="go" data-talk>Nói với Maya về tin này</button>`][step]()+next;
+}
+$('nSteps').onclick=e=>{const s=e.target.dataset.s;if(s){step=+s;drawNews()}};
+$('nBack').onclick=()=>{N=null;drawNews();scrollTo(0,0)};
+const same=(a,b)=>{const f=s=>s.toLowerCase().trim().replace(',','.').replace(/[%\s]+$/,'').replace(/\.$/,''),w=['zero','one','two','three','four','five','six','seven','eight','nine','ten'],n=s=>w.includes(s)?String(w.indexOf(s)):s;return n(f(a))===n(f(b))};
+$('nBody').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,txt=i=>i==='all'?full():plain(N.p[i][0]);
+  if(d.play)speak(txt(d.play));if(d.slow)speak(txt(d.slow),.75);if('stop' in d)hush();
+  if(d.shadow)shadow(txt(d.shadow));if(d.say)speak(N.pat[d.say][2]);
+  if('next' in d){step++;drawNews();$('nSteps').scrollIntoView()}
+  if('check' in d||'show' in d){const g=[...$('nBody').querySelectorAll('.gap')];let ok=0;for(const x of g){if('show' in d)x.value=x.dataset.w;const y=same(x.value,x.dataset.w);ok+=y;x.classList.toggle('ok',y);x.classList.toggle('no',!y)}
+    $('nScore').textContent=`Đúng ${ok}/${g.length}`;if('check' in d)put({k:'done',id:'done-'+N.id,at:Date.now(),score:`${ok}/${g.length}`})}
+  if(d.q){const q=N.q[d.q],y=d.a===q[1];b.parentNode.nextElementSibling.textContent=(y?'Đúng. ':`Chưa đúng, đáp án là ${TF[q[1]]}. `)+q[2];for(const x of b.parentNode.children)x.classList.toggle('go',x===b)}
+  if(d.keep){const v=N.v[d.keep];keep(v[0],v[1],'');b.textContent='Đã lưu';b.disabled=true}
+  if('talk' in d)start(talkTopic());
+  if(d.mic){const x=$('pt'+d.mic),o=$('pr'+d.mic);if(dict.active()){dict.stop().catch(()=>{});return}x.value='';micOn({partial:t=>o.textContent=t,final:t=>{x.value=(x.value+t).trimStart()},err:t=>o.textContent=t,state:s=>{b.textContent=s==='idle'?'Nói':'Xong';if(s==='idle')o.textContent=''}})}
+  if(d.fix){const x=$('pt'+d.fix).value.trim(),o=$('pr'+d.fix),p=N.pat[d.fix];if(!x){o.textContent='Viết một câu trước nhé.';return}const fp=`A Vietnamese IELTS learner practises the pattern "${p[0]}" (${p[1]}). Task: ${p[3]}\nTheir sentence: ${JSON.stringify(x)}\nReply in Vietnamese, plain text without markdown, at most 4 short lines: whether the pattern is used correctly; the corrected English sentence if there is an error, with the reason; one more natural band 8-9 version in English. Do not invent errors.`;if(OFF)return handoff(fp);b.disabled=true;o.textContent='Đang xem…';
+    try{const r=await ask(fp);o.textContent=r.text}catch(e){o.textContent=errText(e)}b.disabled=false}
+};
+/* Bài mới từ tin trong ngày */
+const okL=l=>l&&['t','vi'].every(k=>typeof l[k]==='string'&&l[k])&&[['p',3,2],['v',2,3],['pat',4,2],['q',3,2]].every(([k,n,m])=>Array.isArray(l[k])&&l[k].length>=m&&l[k].every(x=>Array.isArray(x)&&x.length>=n&&x.every(y=>typeof y==='string')))&&l.q.every(x=>TF[x[1]])&&Array.isArray(l.g)&&l.g.length===2&&Array.isArray(l.s)&&l.s.length;
+$('nNew').onclick=async()=>{
+  const b=$('nNew'),o=$('nMsg'),topic=$('nTopic').value;b.disabled=true;o.textContent='Đang tìm tin và soạn bài, thường mất một đến hai phút…';
+  try{
+    if(!sample)throw{code:'unavailable'};if(!(await sample.limits()).webSearch)throw{own:'Ở đây chưa tìm được tin trên mạng. Hãy mở trang bằng claude.ai trên trình duyệt.'};
+    const td=day(new Date()),had=lessons().map(l=>l.t).join('; ');
+    const r=await ask(`Today is ${td}. Search the web for ONE important, well-sourced news story from the last 7 days about: ${topic}. Avoid these stories: ${had}. Prefer official sources and major outlets, and confirm key figures in two sources. If sources disagree or something is only planned, the text must say so. Never fill in a fact you did not find.
+Write an ORIGINAL English lesson (do not copy sentences from articles) for a Vietnamese IELTS learner around band ${$('lvl').value} who works in public investment. Neutral tone on politics.
+Return ONLY JSON, no citations or markup inside strings:
+{"date":"YYYY-MM-DD of the news","t":"English headline","vi":"tiêu đề tiếng Việt","lv":"Band 6.5","src":[["outlet: title","https://..."]],"g":["câu hỏi ý chính bằng tiếng Việt","trả lời"],
+"p":[["English paragraph of 45-65 words with exactly 3 single words or numbers wrapped in [square brackets] as listening gaps","bản dịch tiếng Việt","tiếng Việt: giải thích một hoặc hai cấu trúc ngữ pháp, từ nối đáng học trong đoạn"]],
+"v":[["phrase","nghĩa tiếng Việt"]],
+"pat":[["sentence pattern","cách dùng, tiếng Việt","example","đề bài tự viết câu, tiếng Việt"]],
+"q":[["statement in English","T or F or NG","giải thích tiếng Việt"]],
+"s":["two IELTS Part 3 questions in English"]}
+Exactly 3 paragraphs, 5 vocabulary items, 3 patterns, 3 statements (one each of T, F, NG).`,{webSearch:true});
+    const l=asJSON(r.text);if(!okL(l))throw{};
+    let src=(Array.isArray(l.src)?l.src:[]).filter(s=>Array.isArray(s)&&url(s[1]));const real=(r.sources||[]).filter(s=>url(s.url)).map(s=>[s.title||s.url,s.url]);
+    if(real.length){const set=new Set(real.map(s=>s[1]));src=src.filter(s=>set.has(s[1]));if(!src.length)src=real.slice(0,3)}
+    if(!src.length)throw{own:'Chưa tìm được nguồn rõ ràng nên bài này không được lưu. Hãy thử lại hoặc đổi chủ đề.'};
+    const lesson={date:/^\d{4}-\d\d-\d\d$/.test(l.date)?l.date:td,tag:$('nTopic').selectedOptions[0].text,lv:String(l.lv||''),t:l.t,vi:l.vi,src:src.slice(0,4).map(s=>[String(s[0]),s[1]]),g:l.g.map(String),p:l.p,v:l.v,pat:l.pat,q:l.q,s:l.s.map(String)};
+    put({k:'news',at:Date.now(),raw:JSON.stringify(lesson)});
+    o.textContent='';if(!$('nHome').hidden)openNews(lessons()[0]);
+  }catch(e){o.textContent=e?.own||errText(e)}
+  b.disabled=false;
+};
+
+/* ---------- Điều hướng, khôi phục, kết nối ---------- */
+function route(){const v=location.hash.slice(1),ids=[...document.querySelectorAll('[data-v]')],cur=ids.some(s=>s.dataset.v===v)?v:'hom-nay';for(const s of ids)s.hidden=s.dataset.v!==cur;for(const a of $('nav').children)if(a.hash==='#'+cur){a.setAttribute('aria-current','page');$('nav').scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current');if(cur!=='noi'&&dict?.active())dict.stop().catch(()=>{});scrollTo(0,0)}
+addEventListener('hashchange',route);
+let state=null;function snap(){state=chat&&JSON.parse(JSON.stringify(chat))}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({chat:state,txt:$('txt').value}));
+const boot=d=>{if(d?.chat&&!chat){chat=d.chat;$('txt').value=d.txt||'';snap();paint()}};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+let checked=false;
+function caps(){if(OFF)return;$('micWarn').hidden=!checked||!!dict;$('aiWarn').hidden=!checked||!!sample}
+if(OFF){
+  try{for(const x of JSON.parse(localStorage.getItem('ielts-recs')||'[]'))recs.set(x.id,x)}catch{}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){ // micro của trình duyệt, cùng cách gọi với micro của Claude
+    let on=false,rec,P=()=>{},F=()=>{},S=()=>{},done=[],up=false,bad=false;
+    const run=()=>{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.onstart=()=>{if(!up){up=true;S({state:'listening'})}};
+      rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)F({text:' '+x[0].transcript.trim()});else t+=x[0].transcript}P({text:t})};
+      rec.onerror=e=>{if(!['no-speech','aborted'].includes(e.error)){on=false;bad=true}};
+      rec.onend=()=>{if(on)return setTimeout(()=>on?run():fin(),150);fin()};rec.start()};
+    const fin=()=>{const b=bad;up=bad=false;S({state:'idle',reason:b?'upstream_error':'stopped'});done.splice(0).forEach(f=>f());if(b)sink?.err?.('Trình duyệt chưa cho dùng micro ở file này. Hãy mở bằng Chrome và cho phép micro, hoặc đọc to theo.')};
+    dict={active:()=>on||up,start:async()=>{if(on)return;on=true;S({state:'starting'});try{run()}catch{on=false;bad=true;fin()}},stop:()=>new Promise(f=>{if(!on&&!up)return f();done.push(f);on=false;try{rec.stop()}catch{}setTimeout(()=>{if(done.includes(f))fin()},2500)}),onPartial:f=>P=f,onFinal:f=>F=f,onState:f=>S=f};wireMic()}
+}
+route();book();drawNews();
+const use=c=>window.claude?.use?window.claude.use(c).catch(()=>null):Promise.resolve(null);
+use('sample').then(s=>{sample=s;if(s)caps()});
+use('tts').then(t=>{tts=t});
+use('dictation').then(d=>{if(OFF)return;dict=d;if(d)wireMic();caps()});
+setTimeout(()=>{checked=true;caps()},8000);
+Promise.all([use('db'),use('user')]).then(async([db,user])=>{
+  const id=db&&user&&await user.id();if(!id)return;store={db,path:'data/users/'+id};
+  const early=[...recs.values()];
+  db.collection(store.path).onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,{...d.data(),id:d.id});recs=m;for(const r of early)if(!m.has(r.id))put(r);early.length=0;book()},()=>{});
+}).catch(()=>{});
+}
+</script></body></html>

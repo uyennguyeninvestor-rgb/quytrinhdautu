@@ -1,4 +1,5 @@
 {
+const OFF=!!window.OFFLINE;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),day=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,words=s=>(s.match(/[\p{L}\p{N}'’-]+/gu)||[]).length;
 const DAY=864e5,mmss=s=>`${Math.floor(s/60)}:${pad(s%60)}`;
@@ -141,7 +142,15 @@ $('help').onclick=async()=>{
 };
 
 /* ---------- Buổi nói ---------- */
+/* Bản lưu trên điện thoại không gọi được Claude: chép lời nhắc rồi mở app Claude */
+function handoff(p){$('hoT').value=p;$('hoG').href='https://claude.ai/new?q='+encodeURIComponent(p);$('hoM').textContent='';$('ho').showModal()}
+if(OFF){$('hoC').onclick=async()=>{const t=$('hoT');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{}}$('hoM').textContent=ok?'Đã chép. Mở Claude, dán vào rồi gửi.':'Chưa chép được. Chạm giữ ô trên để chép.'};$('hoX').onclick=()=>$('ho').close()}
 function start(topic,mode='talk'){
+  if(OFF){
+    if(mode==='talk'&&!topic.p1)topic={...topic,p1:[],p3:[]};
+    chat={mode,topic};const base=rules();chat=null;const end=' When I say "finish", stop and give feedback in Vietnamese: estimated IELTS bands for fluency, vocabulary and grammar, my main mistakes with corrections, and one answer rewritten at band 9. Say clearly that the bands are only estimates. Do not guess about pronunciation if you only see text.';
+    return handoff(base+(mode==='exam'?`\n\nRun the test with me one question at a time. Part 1: 5 short questions. Part 2: show this card, give me one minute to prepare, then let me talk for up to two minutes: "${topic.cue}. You should say: ${topic.b.join('; ')}". Part 3: 4 discussion questions. After Part 3, give the feedback without waiting.`:'\n\nWe are talking by voice, so keep each turn short. After each answer, correct at most one real mistake in a few words, then carry on.')+end+' Start now.');
+  }
   ctl?.abort();clearInterval(timer);busy=false;
   chat={id:'s'+Date.now(),at:Date.now(),mode,topic,phase:mode==='exam'?'p1':'talk',log:[],words:0,secs:0};
   location.hash='noi';paint();reply(true);
@@ -199,7 +208,7 @@ let shText='',shHeard='';
 const norm=s=>s.toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
 function match(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);const ok=Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){ok[i++]=true;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return ok}
 function shadow(t){hush();if(dict?.active())dict.stop().catch(()=>{});shText=t;$('shT').textContent=t;$('shR').textContent='';$('shM').hidden=!dict;if(!dict)$('shR').textContent='Ở đây chưa dùng được micro, hãy nghe rồi đọc to theo.';$('sh').showModal();speak(t)}
-const shSink={partial:t=>{$('shR').textContent=t},final:t=>{shHeard+=t},err:t=>{$('shR').textContent=t},state(s){$('shM').textContent=s==='idle'?'Đọc lại':s==='listening'?'Xong':'Chờ…';if(s==='listening')$('shR').textContent='Đang nghe…';if(s==='idle'&&shHeard.trim())grade()}};
+const shSink={partial:t=>{$('shR').textContent=t},final:t=>{shHeard+=t},err:t=>{$('shR').textContent=t},state(s){$('shM').textContent=s==='idle'?'Đọc lại':s==='listening'?'Xong':'Chờ…';if(s==='listening')$('shR').textContent='Đang nghe…';if(s==='idle'){if(shHeard.trim())grade();else $('shR').textContent='Chưa nghe được gì. Bấm Đọc lại và nói to hơn một chút.'}}};
 function grade(){
   const toks=shText.split(/(\s+)/),flat=[];toks.forEach((t,i)=>norm(t).forEach(w=>flat.push([w,i])));const ok=match(flat.map(x=>x[0]),norm(shHeard)),bad=new Set(flat.filter((_,i)=>!ok[i]).map(x=>x[1])),good=new Set(flat.map(x=>x[1]));
   $('shT').innerHTML=toks.map((t,i)=>good.has(i)?`<span class="${bad.has(i)?'n':'y'}">${esc(t)}</span>`:esc(t)).join('');
@@ -212,8 +221,9 @@ $('shX').onclick=()=>$('sh').close();$('sh').onclose=()=>{hush();shHeard='';if(d
 /* ---------- Dữ liệu riêng của người học ---------- */
 let q=Promise.resolve(),n=0;
 const all=k=>[...recs.values()].filter(r=>r.k===k).sort((a,b)=>b.at-a.at);
-function put(r){r={...r,id:r.id||r.k+Date.now()+'-'+n++};recs.set(r.id,r);book();if(store){const {id,...x}=r;const body=JSON.parse(JSON.stringify(x));q=q.then(()=>store.db.doc(store.path+'/'+id).set(body)).catch(()=>saveBad())}}
-function del(id){recs.delete(id);book();if(store)q=q.then(()=>store.db.doc(store.path+'/'+id).delete()).catch(()=>saveBad())}
+const disk=()=>{if(OFF)try{localStorage.setItem('ielts-recs',JSON.stringify([...recs.values()]))}catch{}};
+function put(r){r={...r,id:r.id||r.k+Date.now()+'-'+n++};recs.set(r.id,r);disk();book();if(store){const {id,...x}=r;const body=JSON.parse(JSON.stringify(x));q=q.then(()=>store.db.doc(store.path+'/'+id).set(body)).catch(()=>saveBad())}}
+function del(id){recs.delete(id);disk();book();if(store)q=q.then(()=>store.db.doc(store.path+'/'+id).delete()).catch(()=>saveBad())}
 const saveBad=()=>live('Chưa lưu được dữ liệu buổi này.');
 function saveSes(){const C=chat;put({k:'ses',id:C.id,at:C.at,date:day(new Date(C.at)),mode:C.mode,topic:C.topic.t,words:C.words,secs:Math.round(C.secs),report:C.report||null})}
 function keep(en,vi,ex){en=String(en);if(all('phrase').some(p=>p.en===en))return;put({k:'phrase',en,vi:String(vi||''),ex:String(ex||''),at:Date.now(),box:0,due:Date.now()})}
@@ -241,9 +251,11 @@ $('hPh').innerHTML=T0.ph.map((p,i)=>`<div class="ph"><div><b lang="en">${esc(p[0
 $('hPh').onclick=e=>{const {a,i}=e.target.dataset;if(!a)return;const p=T0.ph[i];if(a==='l')speak(p[0]+'. '+p[2]);if(a==='s')shadow(p[2]);if(a==='k'){keep(...p);e.target.textContent='Đã lưu';e.target.disabled=true}};
 $('sT').textContent='Phát âm: '+S0[0].toLowerCase();$('sD').textContent=S0[1];$('sE').textContent=S0[2];const sPlain=S0[2].replace(/[A-Z]{2,}/g,w=>w.toLowerCase());$('sL').onclick=()=>speak(sPlain);$('sS').onclick=()=>shadow(sPlain);
 $('hQ').innerHTML=T0.p1.concat(T0.p3).map(x=>`<li>${esc(x)}</li>`).join('');
+const modP=`Write a natural spoken IELTS Part 2 answer at band 9 level, 200-230 words, by a Vietnamese adult living in the Mekong Delta. Card: ${T0.cue}; ${T0.b.join('; ')}. Spoken style: contractions, asides, varied sentences, a clear story. Use 3 of: ${T0.ph.map(p=>p[0]).join('; ')}. Output only the answer in short paragraphs.`;
 $('hMod').onclick=async()=>{
+  if(OFF)return handoff(modP);
   $('modBox').hidden=false;$('modBox').scrollIntoView();$('modT').textContent='Đang viết…';$('hMod').disabled=true;$('modB').textContent='';
-  try{const r=await ask(`Write a natural spoken IELTS Part 2 answer at band 9 level, 200-230 words, by a Vietnamese adult living in the Mekong Delta. Card: ${T0.cue}; ${T0.b.join('; ')}. Spoken style: contractions, asides, varied sentences, a clear story. Use 3 of: ${T0.ph.map(p=>p[0]).join('; ')}. Output only the answer in short paragraphs.`,{cache:true,onText:({text})=>{$('modT').textContent=text}});
+  try{const r=await ask(modP,{cache:true,onText:({text})=>{$('modT').textContent=text}});
     $('modT').textContent=r.text;$('modB').innerHTML='<button>Nghe</button><button>Dừng</button>';const b=$('modB').children;b[0].onclick=()=>speak(r.text);b[1].onclick=hush}
   catch(e){$('modT').textContent=sample?errText(e):'Chưa kết nối được Claude. Hãy mở trang này trên claude.ai khi đã đăng nhập.'}
   $('hMod').disabled=false};
@@ -293,8 +305,8 @@ $('nBody').onclick=async e=>{
   if(d.keep){const v=N.v[d.keep];keep(v[0],v[1],'');b.textContent='Đã lưu';b.disabled=true}
   if('talk' in d)start(talkTopic());
   if(d.mic){const x=$('pt'+d.mic),o=$('pr'+d.mic);if(dict.active()){dict.stop().catch(()=>{});return}x.value='';micOn({partial:t=>o.textContent=t,final:t=>{x.value=(x.value+t).trimStart()},err:t=>o.textContent=t,state:s=>{b.textContent=s==='idle'?'Nói':'Xong';if(s==='idle')o.textContent=''}})}
-  if(d.fix){const x=$('pt'+d.fix).value.trim(),o=$('pr'+d.fix),p=N.pat[d.fix];if(!x){o.textContent='Viết một câu trước nhé.';return}b.disabled=true;o.textContent='Đang xem…';
-    try{const r=await ask(`A Vietnamese IELTS learner practises the pattern "${p[0]}" (${p[1]}). Task: ${p[3]}\nTheir sentence: ${JSON.stringify(x)}\nReply in Vietnamese, plain text without markdown, at most 4 short lines: whether the pattern is used correctly; the corrected English sentence if there is an error, with the reason; one more natural band 8-9 version in English. Do not invent errors.`);o.textContent=r.text}catch(e){o.textContent=errText(e)}b.disabled=false}
+  if(d.fix){const x=$('pt'+d.fix).value.trim(),o=$('pr'+d.fix),p=N.pat[d.fix];if(!x){o.textContent='Viết một câu trước nhé.';return}const fp=`A Vietnamese IELTS learner practises the pattern "${p[0]}" (${p[1]}). Task: ${p[3]}\nTheir sentence: ${JSON.stringify(x)}\nReply in Vietnamese, plain text without markdown, at most 4 short lines: whether the pattern is used correctly; the corrected English sentence if there is an error, with the reason; one more natural band 8-9 version in English. Do not invent errors.`;if(OFF)return handoff(fp);b.disabled=true;o.textContent='Đang xem…';
+    try{const r=await ask(fp);o.textContent=r.text}catch(e){o.textContent=errText(e)}b.disabled=false}
 };
 /* Bài mới từ tin trong ngày */
 const okL=l=>l&&['t','vi'].every(k=>typeof l[k]==='string'&&l[k])&&[['p',3,2],['v',2,3],['pat',4,2],['q',3,2]].every(([k,n,m])=>Array.isArray(l[k])&&l[k].length>=m&&l[k].every(x=>Array.isArray(x)&&x.length>=n&&x.every(y=>typeof y==='string')))&&l.q.every(x=>TF[x[1]])&&Array.isArray(l.g)&&l.g.length===2&&Array.isArray(l.s)&&l.s.length;
@@ -332,12 +344,24 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({chat:state,txt:$('txt').value
 const boot=d=>{if(d?.chat&&!chat){chat=d.chat;$('txt').value=d.txt||'';snap();paint()}};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 let checked=false;
-function caps(){$('micWarn').hidden=!checked||!!dict;$('aiWarn').hidden=!checked||!!sample}
+function caps(){if(OFF)return;$('micWarn').hidden=!checked||!!dict;$('aiWarn').hidden=!checked||!!sample}
+if(OFF){
+  try{for(const x of JSON.parse(localStorage.getItem('ielts-recs')||'[]'))recs.set(x.id,x)}catch{}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){ // micro của trình duyệt, cùng cách gọi với micro của Claude
+    let on=false,rec,P=()=>{},F=()=>{},S=()=>{},done=[],up=false,bad=false;
+    const run=()=>{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.onstart=()=>{if(!up){up=true;S({state:'listening'})}};
+      rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)F({text:' '+x[0].transcript.trim()});else t+=x[0].transcript}P({text:t})};
+      rec.onerror=e=>{if(!['no-speech','aborted'].includes(e.error)){on=false;bad=true}};
+      rec.onend=()=>{if(on)return setTimeout(()=>on?run():fin(),150);fin()};rec.start()};
+    const fin=()=>{const b=bad;up=bad=false;S({state:'idle',reason:b?'upstream_error':'stopped'});done.splice(0).forEach(f=>f());if(b)sink?.err?.('Trình duyệt chưa cho dùng micro ở file này. Hãy mở bằng Chrome và cho phép micro, hoặc đọc to theo.')};
+    dict={active:()=>on||up,start:async()=>{if(on)return;on=true;S({state:'starting'});try{run()}catch{on=false;bad=true;fin()}},stop:()=>new Promise(f=>{if(!on&&!up)return f();done.push(f);on=false;try{rec.stop()}catch{}setTimeout(()=>{if(done.includes(f))fin()},2500)}),onPartial:f=>P=f,onFinal:f=>F=f,onState:f=>S=f};wireMic()}
+}
 route();book();drawNews();
 const use=c=>window.claude?.use?window.claude.use(c).catch(()=>null):Promise.resolve(null);
 use('sample').then(s=>{sample=s;if(s)caps()});
 use('tts').then(t=>{tts=t});
-use('dictation').then(d=>{dict=d;if(d)wireMic();caps()});
+use('dictation').then(d=>{if(OFF)return;dict=d;if(d)wireMic();caps()});
 setTimeout(()=>{checked=true;caps()},8000);
 Promise.all([use('db'),use('user')]).then(async([db,user])=>{
   const id=db&&user&&await user.id();if(!id)return;store={db,path:'data/users/'+id};
