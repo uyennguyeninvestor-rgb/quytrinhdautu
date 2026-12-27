@@ -883,6 +883,9 @@
   .hs-out:hover { border-color: var(--accent); }
   .hs-status { font-size: 13px; color: var(--text-muted); min-height: 1em; }
   .hs-goiy { margin: 4px 0 12px; }
+  .hbar-tips { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .hs-ud ul { margin: 6px 0; padding-left: 18px; }
+  .hs-card.hs-miss { gap: 4px; }
   #hosoView mark { background: #FFF1A8; color: inherit; padding: 0 3px; border-radius: 3px; }
   .timeline-step-link { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; background: none; border: 0; padding: 0; font: inherit; text-align: left; }
   @media (max-width: 600px) {
@@ -1388,7 +1391,7 @@
 
   <footer>
     <div><b style="color:var(--text)">Lưu ý:</b> Nội dung tóm tắt phục vụ tra cứu nhanh, kết quả chỉ để tham khảo và không thay thế văn bản trả lời của cơ quan nhà nước có thẩm quyền; dựa trên Luật Đầu tư số 143/2025/QH15 (hiệu lực 01/3/2026), Nghị định 96/2026/NĐ-CP và các văn bản liên quan. Bấm vào mã điều luật để xem trích dẫn ngay trên trang; toàn văn văn bản là bản PDF lưu kèm trang web (bản chính thức tải từ vanban.chinhphu.vn, Công báo hoặc bản do Sở cung cấp). Trước khi áp dụng vào hồ sơ, quyết định hoặc tư vấn nhà đầu tư, vẫn cần đối chiếu văn bản gốc vì các nghị định, thông tư hướng dẫn chi tiết có thể tiếp tục được sửa đổi.</div>
-    <div>Cập nhật lần cuối: 25/12/2026</div>
+    <div>Cập nhật lần cuối: 27/12/2026</div>
   </footer>
 </div>
 
@@ -4317,7 +4320,7 @@ const TIMELINE_SAMPLES = {
     title: "Lộ trình mẫu NGOÀI KCN — tổng thời gian dự kiến",
     sub: "Tình huống: nhà đầu tư trong nước làm nhà máy chế biến (dự án nhóm B, công trình cấp II) trên đất tự nhận chuyển nhượng của người dân, đúng mục đích đất sản xuất — <b>không thuộc diện chấp thuận chủ trương</b>.",
     rows: [
-      { g: 3, s: 2, task: "UBND tỉnh chấp thuận việc thỏa thuận nhận quyền sử dụng đất (03 + 15 + 05 ngày)", agency: "Sở Nông nghiệp và Môi trường → UBND tỉnh", days: 23, dk: "land_agree" },
+      { g: 3, s: 2, task: "Chấp thuận việc thỏa thuận nhận quyền sử dụng đất (03 + 15 + 05 ngày)", agency: "Sở Nông nghiệp và Môi trường → UBND tỉnh (Chủ tịch UBND cấp xã nếu sau đó giao đất không thu tiền hoặc thuê đất trả tiền hằng năm — QĐ 72/2026/QĐ-UBND)", days: 23, dk: "land_agree" },
       { g: 3, s: 2, task: "Công chứng hợp đồng, đăng ký biến động đất đai (không tính thời gian nộp nghĩa vụ tài chính)", agency: "Văn phòng Đăng ký đất đai", days: 8, dk: "land_reg" },
       { g: 4, s: 4, task: "Đăng ký môi trường (nộp trước khi thi công, không có bước thẩm định)", agency: "UBND cấp xã hoặc UBND tỉnh", days: 0, parallel: true },
       { g: 5, s: 1, task: "Quy hoạch tổng mặt bằng — chỉ khi khu đất chưa có quy hoạch chi tiết", agency: "UBND cấp xã/phường", days: 15, optional: true, dk: "qh_tmb" },
@@ -4910,7 +4913,7 @@ const LAND_METHOD_LEGAL = {
     { ref: "Nghị định 274/2026/NĐ-CP", url: "docs/nd-274-2026-nd-cp.pdf", detail: "Hướng dẫn chi tiết lựa chọn nhà đầu tư — từ 21/8/2026 các NĐ 23/2024, 115/2024 (trừ Điều 69), 225/2025 hết hiệu lực." }
   ],
   dat_dan_dung_muc_dich: [
-    { ref: "Điểm c khoản 3 Điều 127, Luật Đất đai 2024", url: "docs/luat-dat-dai-2024-so-31-2024-qh15.pdf", detail: "Không phải chấp thuận chủ trương đầu tư vì lý do đất đai, nhưng phải có văn bản chấp thuận của UBND tỉnh về việc thỏa thuận nhận quyền sử dụng đất (15 ngày làm việc), sau đó đăng ký biến động (15 ngày) — xem bước 3.2 tab Quy trình.", quote: "3. Điều kiện sử dụng đất để thực hiện dự án phát triển kinh tế - xã hội thông qua thỏa thuận về nhận quyền sử dụng đất quy định tại khoản 1 Điều này bao gồm: a) Phù hợp với quy hoạch sử dụng đất cấp huyện đã được phê duyệt và công bố; b) Chủ đầu tư phải đáp ứng các điều kiện quy định tại Điều 122 của Luật này; ... c) Có văn bản chấp thuận của Ủy ban nhân dân cấp tỉnh về việc thỏa thuận về nhận quyền sử dụng đất để thực hiện dự án." }
+    { ref: "Điểm c khoản 3 Điều 127, Luật Đất đai 2024", url: "docs/luat-dat-dai-2024-so-31-2024-qh15.pdf", detail: "Không phải chấp thuận chủ trương đầu tư vì lý do đất đai, nhưng phải có văn bản chấp thuận việc thỏa thuận nhận quyền sử dụng đất (tối đa 23 ngày: 03 + 15 + 05 ngày theo Mục I Phần VII Phụ lục I NĐ 151/2025/NĐ-CP), sau đó đăng ký biến động (không quá 08 ngày làm việc) — xem bước 3.2 tab Quy trình. Ở Đồng Tháp, Chủ tịch UBND cấp xã chấp thuận nếu sau đó được giao đất không thu tiền sử dụng đất hoặc thuê đất trả tiền hằng năm (điểm c khoản 19 Điều 3 QĐ 72/2026/QĐ-UBND); các trường hợp khác do UBND tỉnh chấp thuận.", quote: "3. Điều kiện sử dụng đất để thực hiện dự án phát triển kinh tế - xã hội thông qua thỏa thuận về nhận quyền sử dụng đất quy định tại khoản 1 Điều này bao gồm: a) Phù hợp với quy hoạch sử dụng đất cấp huyện đã được phê duyệt và công bố; b) Chủ đầu tư phải đáp ứng các điều kiện quy định tại Điều 122 của Luật này; ... c) Có văn bản chấp thuận của Ủy ban nhân dân cấp tỉnh về việc thỏa thuận về nhận quyền sử dụng đất để thực hiện dự án." }
   ],
   thue_lai_kcn: [
     { ref: "Thuê lại đất trong KCN, CCN", detail: "Ký hợp đồng thuê lại đất có hạ tầng với doanh nghiệp đầu tư kinh doanh hạ tầng KCN/CCN — không làm thủ tục giao đất, cho thuê đất với Nhà nước, không thuộc khoản 8 Điều 24." }
@@ -5125,7 +5128,9 @@ function computeRoadmap() {
   if (fdi) add('2.4', 'Giấy chứng nhận đăng ký đầu tư (IRC) — bắt buộc', wizardState.inKCN ? 'Ban Quản lý Khu kinh tế tỉnh' : 'Sở Tài chính', auth.tier !== 'none' ? 5 : 10, 'must');
   else add('2.4', 'Giấy chứng nhận đăng ký đầu tư (IRC) — không bắt buộc, làm nếu có nhu cầu (song song)', 'Sở Tài chính', 10, 'parallel');
   const lm = wizardState.landMethod;
-  if (lm === 'dat_dan_dung_muc_dich') { add('3.2', 'UBND tỉnh chấp thuận thỏa thuận nhận quyền sử dụng đất (03 + 15 + 05 ngày)', 'Sở Nông nghiệp và Môi trường → UBND tỉnh', 23, 'must'); add('3.2', 'Công chứng hợp đồng, đăng ký biến động đất đai (không tính thời gian nộp nghĩa vụ tài chính)', 'Văn phòng Đăng ký đất đai', 8, 'must'); }
+  const LAND_AGREE_AGENCY = 'Sở Nông nghiệp và Môi trường → UBND tỉnh (Chủ tịch UBND cấp xã nếu sau đó giao đất không thu tiền hoặc thuê đất trả tiền hằng năm — điểm c khoản 19 Điều 3 QĐ 72/2026/QĐ-UBND)';
+  if (lm === 'chuyen_muc_dich') items.unshift({ code: '3.2', task: 'Chấp thuận việc thỏa thuận nhận quyền sử dụng đất (03 + 15 + 05 ngày) — làm trước, văn bản chấp thuận nộp kèm hồ sơ chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư (khoản 3 Điều 32 NĐ 96/2026/NĐ-CP)', agency: LAND_AGREE_AGENCY, days: 23, kind: 'must' });
+  if (lm === 'dat_dan_dung_muc_dich') { add('3.2', 'Chấp thuận việc thỏa thuận nhận quyền sử dụng đất (03 + 15 + 05 ngày)', LAND_AGREE_AGENCY, 23, 'must'); add('3.2', 'Công chứng hợp đồng, đăng ký biến động đất đai (không tính thời gian nộp nghĩa vụ tài chính)', 'Văn phòng Đăng ký đất đai', 8, 'must'); }
   else if (lm === 'thue_lai_kcn') add('3.3', 'Ký hợp đồng thuê lại đất với doanh nghiệp hạ tầng KCN', 'Doanh nghiệp hạ tầng KCN', null, 'info');
   else if (lm === 'dau_gia') add('3.1', 'Tham gia đấu giá quyền sử dụng đất, nhận quyết định giao/cho thuê đất', 'Sở Nông nghiệp và Môi trường / tổ chức đấu giá', null, 'info', 'theo kế hoạch đấu giá');
   else if (lm === 'dau_thau_ndt') add('3.1', 'Đấu thầu lựa chọn nhà đầu tư, ký hợp đồng dự án, giao/cho thuê đất', 'Sở Tài chính / Sở Nông nghiệp và Môi trường', null, 'info', 'theo kế hoạch đấu thầu (NĐ 274/2026)');
@@ -5355,7 +5360,7 @@ function renderWizard() {
         <tr class="total"><td></td><td colspan="2">Tổng thời gian giải quyết thủ tục (ngày làm việc, cộng tuần tự)</td><td class="num">${road.min === 0 ? 'tối đa ' + road.max : road.min === road.max ? road.min : road.min + '–' + road.max} ngày</td></tr>
       </tbody>
     </table>
-    <div class="note">Số ngày tính từ khi nhận đủ hồ sơ hợp lệ, chưa gồm thời gian chuẩn bị hồ sơ, đàm phán đất, giải phóng mặt bằng, đấu giá/đấu thầu và thi công. Bấm vào số bước để xem chi tiết hồ sơ, căn cứ ở tab "Quy trình thực hiện dự án".</div>
+    <div class="note">Số ngày tính từ khi nhận đủ hồ sơ hợp lệ, chưa gồm thời gian chuẩn bị hồ sơ, đàm phán đất, giải phóng mặt bằng, đấu giá/đấu thầu và thi công. <b>Cận dưới</b> là tổng các thủ tục bắt buộc; <b>cận trên</b> cộng thêm các thủ tục “tùy dự án” (quy hoạch tổng mặt bằng, đấu nối, thẩm định Báo cáo nghiên cứu khả thi, nghiệm thu, giấy phép ngành…). Lộ trình mẫu ở tab “Tổng quan” tính cho một tình huống cố định nên số ngày có thể khác. Bấm vào số bước để xem chi tiết hồ sơ, căn cứ ở tab "Quy trình thực hiện dự án".</div>
   `;
 
   const suatDauTu = computeSuatDauTu();
@@ -5439,7 +5444,7 @@ function renderWizard() {
     <div class="wizard-summary">
       <h4>Tổng hợp nhanh</h4>
       ${wizardState.investorType ? `<div class="summary-row"><span class="label">Nhà đầu tư</span><span>${wizardState.investorType === 'nuoc_ngoai' ? 'Nước ngoài — bắt buộc ERC trước, IRC sau' : 'Trong nước — IRC không bắt buộc'}</span></div>` : ''}
-      <div class="summary-row"><span class="label">Thẩm quyền</span><span>${AUTHORITY_LABEL[auth.tier]}</span></div>
+      <div class="summary-row"><span class="label">Thẩm quyền</span><span>${(wizardState.landMethod || wizardState.inKCN || wizardState.zone || wizardState.khoan.size || Number(wizardState.resettleCount) > 0) ? AUTHORITY_LABEL[auth.tier] : 'Chưa xác định — chọn nguồn đất, địa điểm hoặc trường hợp thuộc Điều 24 Luật Đầu tư'}</span></div>
       <div class="summary-row"><span class="label">Địa bàn</span><span>${
         diaban.status === 'found' ? diaban.level + ' (' + diaban.commune + ')' :
         diaban.status === 'kcn' ? ({ kcn: 'Trong KCN/KCX — ưu đãi đầu tư như địa bàn khó khăn; thuế TNDN theo xã nơi đặt dự án', ccn: 'Trong cụm công nghiệp — ưu đãi đầu tư như địa bàn khó khăn; thuế TNDN theo xã nơi đặt dự án', kkt: 'Trong khu kinh tế/KCNC — như địa bàn đặc biệt khó khăn' }[wizardState.zone] || 'Trong KCN') :
@@ -5447,10 +5452,11 @@ function renderWizard() {
       }</span></div>
       <div class="summary-row"><span class="label">Ngành nghề</span><span>${nganhHits.length ? `${NGANH_LEVEL_LABEL[nganhLevel()]} — ${nganhHits.map(n => n.label + ' (mục ' + n.k + ')').join('; ')}` : 'Chưa xác định / không thuộc ngành ưu đãi'}${wizardState.conditional ? ' · <b>ngành có điều kiện</b>' : ''}</span></div>
       ${inc.ready ? inc.rows.map(r => `<div class="summary-row"><span class="label">${r.label}</span><span>${r.value}</span></div>`).join('') : ''}
-      <div class="summary-row"><span class="label">Thời gian thủ tục</span><span>${road.min === 0 ? 'Tùy dự án, tối đa khoảng ' + road.max : 'Khoảng ' + (road.min === road.max ? road.min : road.min + '–' + road.max)} ngày làm việc (xem bảng lộ trình ở bước 5)</span></div>
+      <div class="summary-row"><span class="label">Thời gian thủ tục</span><span>${(wizardState.investorType || wizardState.landMethod || wizardState.inKCN || wizardState.zone) ? (road.min === 0 ? 'Tùy dự án, tối đa khoảng ' + road.max : 'Khoảng ' + (road.min === road.max ? road.min : road.min + '–' + road.max)) + ' ngày làm việc (cận dưới: thủ tục bắt buộc; cận trên: cộng các thủ tục tùy dự án — xem bảng lộ trình ở bước 5)' : 'Chưa xác định — chọn nhà đầu tư và nguồn đất để tính lộ trình'}</span></div>
       ${(Number(wizardState.vonDauTu) > 0 || Number(wizardState.soLaoDong) > 0) ? `<div class="summary-row"><span class="label">Vốn / lao động</span><span>${wizardState.vonDauTu ? wizardState.vonDauTu + ' tỷ đồng' : '—'}${wizardState.soLaoDong ? ' · ' + wizardState.soLaoDong + ' lao động' : ''} (điểm c khoản 1 Điều 14)</span></div>` : ''}
       ${computeProjectGroup().group ? `<div class="summary-row"><span class="label">Nhóm dự án (ước tính)</span><span>${PROJECT_GROUP_LABEL[computeProjectGroup().group]} — theo Luật Đầu tư công 2024</span></div>` : ''}
       ${wizardState.moiTruong === 'co' ? `<div class="summary-row"><span class="label">Môi trường</span><span>Có phát sinh chất thải — cần kiểm tra ĐTM/giấy phép môi trường (Điều 30 Luật BVMT 2020)</span></div>` : ''}
+      <div class="summary-row"><span class="label">Bước tiếp theo</span><span><button type="button" class="timeline-step-link" data-wiz-hs>Chuyển thông tin sang “Lập bộ hồ sơ” →</button> nhà đầu tư, đất, xã/phường, ngành, vốn, lao động, doanh thu, chi phí được điền sẵn.</span></div>
     </div>
   `;
 
@@ -5638,6 +5644,8 @@ function lawNewHtml() {
 }
 
 const DASH_UPDATES = [
+  { d: "27/12/2026", k: "Trang web", t: "Sổ tay mục 3.3: hướng dẫn riêng cho dự án đấu giá quyền sử dụng đất, đấu thầu lựa chọn nhà đầu tư — số ngày kèm điều khoản", hb: "hb-lcndt" },
+  { d: "27/12/2026", k: "Trang web", t: "Lập bộ hồ sơ: gợi ý ưu đãi theo cả ngành và địa bàn, tính NPV/IRR, tự điền mục tiếp cận thị trường, số hộ chiếu, cảnh báo thông tin mâu thuẫn; chuyển thông tin từ Sơ đồ tra cứu nhanh; có bản tiếng Anh", go: "hoso" },
   { d: "25/12/2026", k: "Bổ sung", t: "Tỷ lệ lấp đầy khu, cụm công nghiệp đang hoạt động: 6 KCN bình quân 93,14%, 17 CCN khoảng 71,34% — Kế hoạch 1033/KH-UBND và 1032/KH-UBND (01/7/2026) của UBND tỉnh", id: "kh-1033-2026-dt" },
   { d: "16/12/2026", k: "Bổ sung", t: "13 văn bản của HĐND, UBND tỉnh Đồng Tháp về đất đai, nhà ở, KCN, doanh nghiệp: NQ 91/NQ-HĐND (thu hồi đất 2027), QĐ 85/2026 (bồi thường, tái định cư), QĐ 86/2026 (hệ số giá đất), QĐ 73, 74, 78, 100/2026…", id: "dt-nq-91-2026" },
   { d: "16/12/2026", k: "Trang web", t: "Tải 32 mẫu văn bản thực hiện dự án đầu tư (file Word, Thông tư 55/2026/TT-BTC) — mở mục để xem và tải từng mẫu", id: "tt-55-2026" },
@@ -5719,6 +5727,7 @@ function rangeChart(id, title, rows, note) {
             <span class="hbar-value">${r.min}–${r.max} ngày</span>
           </div>`).join('')}
       </div>
+      ${rows.some(r => r.tip) ? `<ul class="dash-note hbar-tips">${rows.map(r => `<li><b>${r.label} (${r.min}–${r.max} ngày):</b> ${r.tip}</li>`).join('')}</ul>` : ''}
       ${note ? `<div class="dash-note">${note}</div>` : ''}
     </figure>`;
 }
@@ -5767,8 +5776,8 @@ function renderDashboard() {
       ${rangeChart('chartTime', 'Thời gian giải quyết thủ tục — lộ trình mẫu (ngày làm việc)', [
         { label: 'Trong KCN — nhà đầu tư thứ cấp', ...timelineRange('kcn'), tip: 'ERC, IRC, PCCC, nghiệm thu; thêm 10 ngày nếu Ban Quản lý thẩm định báo cáo nghiên cứu khả thi (đã lồng ghép PCCC)' },
         { label: 'Đầu tư hạ tầng KCN', ...timelineRange('kcn_ht'), tip: 'Chưa gồm thời gian bồi thường, giải phóng mặt bằng và thẩm định ĐTM; PCCC lồng ghép trong thẩm định báo cáo nghiên cứu khả thi' },
-        { label: 'Ngoài KCN — đất tự thỏa thuận', ...timelineRange('ngoai'), tip: 'Chấp thuận nhận QSDĐ, đăng ký biến động, thẩm định BCNCKT (lồng ghép PCCC), nghiệm thu; thêm 20 ngày nếu phải lập quy hoạch tổng mặt bằng, đấu nối' }
-      ], 'Chưa gồm thời gian nhà đầu tư chuẩn bị hồ sơ và thi công. Chi tiết từng bước ở tab "Quy trình thực hiện dự án".')}
+        { label: 'Ngoài KCN — đất tự thỏa thuận', ...timelineRange('ngoai'), tip: 'Tình huống nhà đầu tư trong nước, đất đúng mục đích, không thuộc diện chấp thuận chủ trương. Bắt buộc: chấp thuận việc thỏa thuận nhận QSDĐ 23 + đăng ký biến động 8 + thẩm định BCNCKT 16 (lồng ghép PCCC) + nghiệm thu 12 ngày; cận trên cộng 20 ngày nếu phải lập quy hoạch tổng mặt bằng (15) và đấu nối đường tỉnh (5)' }
+      ], 'Chưa gồm thời gian nhà đầu tư chuẩn bị hồ sơ và thi công. Số ngày tính cho một tình huống mẫu cố định; tab "Sơ đồ tra cứu nhanh" tính theo lựa chọn của từng dự án (thêm ERC, IRC, chấp thuận chủ trương, hoặc tính cả các thủ tục “tùy dự án”) nên tổng có thể khác. Chi tiết từng bước ở tab "Quy trình thực hiện dự án".')}
       <section class="dash-chart">
         <div class="dash-chart-title">Thông điệp xúc tiến chính</div>
         <ul class="dash-list">
@@ -5784,12 +5793,13 @@ function renderDashboard() {
     <section class="dash-chart dash-updates">
       <div class="dash-chart-title">Văn bản mới cập nhật</div>
       <ul class="dash-list">
-        ${DASH_UPDATES.map(u => `<li><span class="dash-date">${u.k} ${u.d}</span> <button type="button" class="timeline-step-link" data-open-doc="${u.id}">${u.t}</button></li>`).join('')}
+        ${DASH_UPDATES.map(u => `<li><span class="dash-date">${u.k} ${u.d}</span> <button type="button" class="timeline-step-link" ${u.hb ? `data-dash-hb="${u.hb}"` : u.go ? `data-go="${u.go}"` : `data-open-doc="${u.id}"`}>${u.t}</button></li>`).join('')}
       </ul>
     </section>
     <div class="dash-tooltip" id="dashTip" role="tooltip"></div>
   `;
-  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => document.querySelector(`.tab[data-view="${b.dataset.go}"]`).click()));
+  el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { document.querySelector(`.tab[data-view="${b.dataset.go}"]`).click(); window.scrollTo({ top: 0 }); }));
+  el.querySelectorAll('[data-dash-hb]').forEach(b => b.addEventListener('click', () => { document.querySelector('.tab[data-view="handbook"]').click(); const t = document.getElementById(b.dataset.dashHb); if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 120); }));
   const gv = el.querySelector('#guideVideo');
   if (gv) {
     const chaps = [...el.querySelectorAll('[data-vid-t]')];
@@ -5907,7 +5917,7 @@ const HB_Q = [
   { k: "dat", label: "Đất thực hiện dự án", opts: [["giao", "Nhà nước giao, cho thuê (đất công, đấu giá, đấu thầu)"], ["thoathuan", "Tự thỏa thuận nhận chuyển nhượng, thuê, góp vốn"], ["dangco", "Đã có quyền sử dụng đất"], ["thuelai", "Thuê lại đất, nhà xưởng trong KCN, CCN"]] },
   { k: "xd", label: "Có xây dựng công trình", opts: [["co", "Có"], ["khong", "Không — thuê nhà xưởng có sẵn"]] }
 ];
-let hbState = { nd: "", dd: "", dat: "", xd: "", only: false };
+let hbState = (() => { const d = { nd: "", dd: "", dat: "", xd: "", only: false }; try { const v = JSON.parse(localStorage.getItem('hb-my-v1')); if (v && typeof v === 'object') return Object.assign(d, v); } catch (e) { } return d; })();
 let hbQuery = "";
 
 function hbForms(codes) {
@@ -6011,7 +6021,7 @@ const HB_SECTIONS = [
       <li>Được áp dụng điều kiện tiếp cận thị trường như nhà đầu tư trong nước, trừ ngành, nghề thuộc Danh mục hạn chế do Chính phủ công bố (Điều 8).</li>
       <li>Được <b>thành lập doanh nghiệp trước</b>, rồi làm IRC; phải đáp ứng điều kiện tiếp cận thị trường khi thành lập doanh nghiệp (khoản 2 Điều 19).</li>
       <li>Doanh nghiệp có trên 50% vốn nước ngoài khi đầu tư tiếp phải làm thủ tục như nhà đầu tư nước ngoài (khoản 1 Điều 20).</li>
-      <li>Góp vốn, mua cổ phần vào doanh nghiệp Việt Nam: đăng ký theo Mẫu ${hbForms(['I.1.13'])}.</li>
+      <li>Góp vốn, mua cổ phần vào doanh nghiệp Việt Nam: đăng ký theo ${hbForms(['I.1.13'])}.</li>
       <li>Chuyên gia, nhà quản lý nước ngoài cần giấy phép lao động theo ${hbDoc('nd-393-2026', 'NĐ 393/2026/NĐ-CP')} (hiệu lực 05/12/2026, thay NĐ 219/2025 — giấy phép đã cấp theo NĐ 219 dùng đến hết hạn; Bộ luật Lao động sửa đổi bởi Luật 52/2026/QH16 từ 01/3/2027) (nộp tại Trung tâm Phục vụ hành chính công, giải quyết 10 ngày làm việc) — xem bước 6.3.</li>
       <li>Quản lý ngoại hối đối với vốn đầu tư trực tiếp nước ngoài: Thông tư 38/2026/TT-NHNN (31/7/2026) của Ngân hàng Nhà nước.</li>
       <li><b>Từ 31/3/2027</b> (${hbDoc('luat-34-2026', 'Luật 34/2026/QH16')}): bổ sung cơ chế nới lỏng điều kiện tiếp cận thị trường cho nhà đầu tư nước ngoài; <b>từ 01/3/2027</b> (${hbDoc('luat-24-2026', 'Luật 24/2026/QH16')}) áp dụng Phụ lục IV mới về ngành, nghề kinh doanh có điều kiện.</li>
@@ -6043,10 +6053,10 @@ const HB_SECTIONS = [
       <li><b>Hạ tầng KCN:</b> luôn phải chấp thuận chủ trương của Chủ tịch UBND tỉnh (khoản 14 Điều 24, điểm a khoản 3 Điều 25 Luật Đầu tư); Nhà nước thu hồi, giao, cho thuê đất.</li>
     </ul>` },
   { id: "hb-ctdt", part: "III", num: "3.2", title: "Chấp thuận chủ trương đầu tư (thẩm quyền Chủ tịch UBND tỉnh)", time: "17 ngày làm việc",
-    applies: s => s.dd === 'kcn_ht' ? true : s.dat === 'thoathuan' ? true : (s.dat === 'giao' || s.dat === 'dangco') ? 'maybe' : (s.dat === 'thuelai' || s.dd === 'kcn') ? 'maybe' : null,
+    applies: s => s.dd === 'kcn_ht' ? true : s.dat === 'thoathuan' ? 'maybe' : (s.dat === 'giao' || s.dat === 'dangco') ? 'maybe' : (s.dat === 'thuelai' || s.dd === 'kcn') ? 'maybe' : null,
     html: () => hbCard({
       title: "Chấp thuận chủ trương đầu tư",
-      lead: "Áp dụng cho dự án thuộc Điều 24 Luật Đầu tư — thường gặp: dự án đề nghị Nhà nước giao đất, cho thuê đất không qua đấu giá, đấu thầu; dự án chuyển mục đích sử dụng đất phải có văn bản cho phép (khoản 8 Điều 24; khoản 2 Điều 35 NĐ 96/2026); dự án nhà ở, khu đô thị khi nhà đầu tư thỏa thuận nhận hoặc đang có quyền sử dụng đất (khoản 11); đầu tư hạ tầng KCN (khoản 14). Dự án hạ tầng kỹ thuật cụm công nghiệp không thuộc diện (điểm b khoản 8 Điều 24). Kiểm tra nhanh dự án có thuộc diện không ở bước 2.1.",
+      lead: "Áp dụng cho dự án thuộc Điều 24 Luật Đầu tư — thường gặp: dự án đề nghị Nhà nước giao đất, cho thuê đất không qua đấu giá, đấu thầu; dự án chuyển mục đích sử dụng đất phải có văn bản cho phép (khoản 8 Điều 24; khoản 2 Điều 35 NĐ 96/2026); dự án nhà ở, khu đô thị khi nhà đầu tư thỏa thuận nhận hoặc đang có quyền sử dụng đất (khoản 11); đầu tư hạ tầng KCN (khoản 14). Dự án hạ tầng kỹ thuật cụm công nghiệp không thuộc diện (điểm b khoản 8 Điều 24). Kiểm tra nhanh dự án có thuộc diện không bằng " + hbGo('wizard', 'Sơ đồ tra cứu nhanh') + ".",
       agency: "Sở Tài chính thẩm định, Chủ tịch UBND tỉnh quyết định (dự án ngoài KCN) · Ban Quản lý Khu kinh tế tỉnh tự thẩm định và quyết định (dự án trong KCN, khu kinh tế phù hợp quy hoạch — khoản 4 Điều 25 Luật Đầu tư)",
       time: "<b>17 ngày làm việc</b>: 14 ngày thẩm định kể từ ngày nhận hồ sơ hợp lệ (đã gồm 02 ngày gửi lấy ý kiến và 07 ngày các sở góp ý) + 03 ngày Chủ tịch UBND tỉnh quyết định · Dự án trong KCN, khu kinh tế: Ban Quản lý lập báo cáo thẩm định và quyết định trong 17 ngày làm việc kể từ ngày nhận hồ sơ hợp lệ (khoản 10 Điều 35 NĐ 96/2026)",
       result: "Quyết định chấp thuận chủ trương đầu tư (Mẫu I.2.1) hoặc Quyết định chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư (Mẫu I.2.3)",
@@ -6078,7 +6088,7 @@ const HB_SECTIONS = [
     <div class="zone-table-wrap"><table class="timeline-table"><thead><tr><th>Hình thức</th><th>Khi nào</th><th>Văn bản hướng dẫn</th></tr></thead><tbody>
       <tr><td><b>Đấu giá quyền sử dụng đất</b></td><td>Đất công đã thu hồi, đất sạch thuộc diện đấu giá</td><td>Luật Đất đai 2024, NĐ 102/2024 (Điều 55); ${hbDoc('luat-dau-gia', 'Luật Đấu giá tài sản')} — đến 30/6/2027; sau đó ${hbDoc('luat-dat-dai-2026', 'Luật Đất đai 2026')}, ${hbDoc('luat-dau-gia-2026', 'Luật Đấu giá 2026')}</td></tr>
       <tr><td><b>Đấu thầu lựa chọn nhà đầu tư</b></td><td>Dự án khu đô thị, khu dân cư nông thôn thuộc danh mục khu đất đấu thầu của HĐND tỉnh; dự án ngành, lĩnh vực phải đấu thầu</td><td>${hbDoc('nd-274-2026', 'NĐ 274/2026/NĐ-CP')}; ${hbDoc('nq-40-46-2026-dt', 'NQ 40, 46/2026/NQ-HĐND')}</td></tr>
-      <tr><td><b>Chấp thuận nhà đầu tư</b></td><td>Đấu giá 02 lần không thành; chỉ 01 nhà đầu tư đáp ứng mời quan tâm (thủ tục riêng, Mẫu ${hbForms(['I.1.4'])}); hoặc chủ trương đồng thời chấp thuận nhà đầu tư khi nhà đầu tư đang có đất, tự nhận chuyển nhượng đất nông nghiệp, dự án trong KCN, dự án được giao đất không đấu giá, đấu thầu</td><td>Khoản 3, 4 Điều 23 Luật Đầu tư; Điều 30, 31 NĐ 96/2026</td></tr>
+      <tr><td><b>Chấp thuận nhà đầu tư</b></td><td>Đấu giá 02 lần không thành; chỉ 01 nhà đầu tư đáp ứng mời quan tâm (thủ tục riêng, ${hbForms(['I.1.4'])}); hoặc chủ trương đồng thời chấp thuận nhà đầu tư khi nhà đầu tư đang có đất, tự nhận chuyển nhượng đất nông nghiệp, dự án trong KCN, dự án được giao đất không đấu giá, đấu thầu</td><td>Khoản 3, 4 Điều 23 Luật Đầu tư; Điều 30, 31 NĐ 96/2026</td></tr>
     </tbody></table></div>
     ${hbCard({
       title: "Đấu giá quyền sử dụng đất — các bước nhà đầu tư thực hiện",
@@ -6102,7 +6112,7 @@ const HB_SECTIONS = [
         { d: "Bước 6", t: "Chủ tịch UBND cấp có thẩm quyền ban hành quyết định công nhận kết quả trúng đấu giá. Tiền đặt trước chuyển thành tiền đặt cọc." },
         { d: "Bước 7", t: "Nộp tiền sử dụng đất, tiền thuê đất theo thông báo của cơ quan thuế, trong thời hạn ghi tại phương án đấu giá. Quá hạn không nộp đủ thì bị hủy quyết định công nhận và không được nhận lại tiền đặt cọc." },
         { d: "Bước 8", t: "Nhận quyết định giao đất, cho thuê đất; ký hợp đồng thuê đất; nhận Giấy chứng nhận và bàn giao đất trên thực địa." },
-        { d: "Bước 9", t: `Thủ tục đầu tư: nhà đầu tư nước ngoài, tổ chức kinh tế có trên 50% vốn nước ngoài nộp Mẫu ${hbForms(['I.1.5'])} để được cấp Giấy chứng nhận đăng ký đầu tư trong ${daysBtn('<b>05 ngày làm việc</b>', 'lc:irc')}. Sau đó làm môi trường, xây dựng, phòng cháy chữa cháy (mục 3.8–3.10).` }
+        { d: "Bước 9", t: `Thủ tục đầu tư: nhà đầu tư nước ngoài, tổ chức kinh tế có trên 50% vốn nước ngoài nộp ${hbForms(['I.1.5'])} để được cấp Giấy chứng nhận đăng ký đầu tư trong ${daysBtn('<b>05 ngày làm việc</b>', 'lc:irc')}. Sau đó làm môi trường, xây dựng, phòng cháy chữa cháy (mục 3.8–3.10).` }
       ],
       legal: [HB_LEGAL.ldd125, HB_LEGAL.ldg35, HB_LEGAL.ldg38, HB_LEGAL.ldg39, HB_LEGAL.ldd229, HB_LEGAL.nd102d55, HB_LEGAL.nq254d4, HB_LEGAL.nd102d54k3, HB_LEGAL.nd96d38],
       note: `<b>Đấu giá không thành</b> khi: chỉ 01 người đăng ký, chỉ 01 người tham dự, chỉ 01 người trả giá hợp lệ, hoặc các trường hợp theo Luật Đấu giá tài sản. Đất đấu giá <b>02 lần không thành do không có người tham gia</b>: UBND công khai ${daysBtn('30 ngày', 'lc:dgck')}; có 01 nhà đầu tư đề xuất thì giao đất, cho thuê đất không đấu giá (thủ tục chấp thuận nhà đầu tư bên dưới); từ 02 nhà đầu tư trở lên thì đấu giá lại. Dự án nhà ở chỉ cần quy hoạch phân khu (hoặc quy hoạch chung, quy hoạch chi tiết) là đủ điều kiện đấu giá (khoản 5 Điều 4 NQ 254/2025/QH15). Từ 01/7/2027 áp dụng Luật Đất đai 47/2026/QH16 và Luật Đấu giá tài sản 29/2026/QH16.`
@@ -6130,7 +6140,7 @@ const HB_SECTIONS = [
         { d: "Bước 6", t: `Chủ tịch UBND tỉnh phê duyệt kết quả; bên mời thầu công khai trên Hệ thống và gửi thông báo cho các nhà đầu tư trong ${daysBtn('05 ngày làm việc', 'lc:dtkq')}.` },
         { d: "Bước 7", t: "Đàm phán, hoàn thiện và ký hợp đồng dự án. Nộp <b>bảo đảm thực hiện hợp đồng 1%–3% tổng vốn đầu tư</b> trước hoặc cùng lúc hợp đồng có hiệu lực. Không đàm phán, từ chối hoàn thiện hoặc ký hợp đồng thì <b>mất bảo đảm dự thầu</b>." },
         { d: "Bước 8", t: "Thành lập tổ chức kinh tế nếu đã đề xuất trong hồ sơ dự thầu; nhà đầu tư nước ngoài <b>bắt buộc</b> thành lập để được giao đất, cho thuê đất. Tổ chức kinh tế phải do nhà đầu tư trúng thầu nắm 100% vốn điều lệ (mục 3.4)." },
-        { d: "Bước 9", t: `Thủ tục đầu tư: thuộc diện cấp Giấy chứng nhận đăng ký đầu tư thì nộp Mẫu ${hbForms(['I.1.5'])}, cấp trong ${daysBtn('<b>05 ngày làm việc</b>', 'lc:irc')} (mục 3.5).` },
+        { d: "Bước 9", t: `Thủ tục đầu tư: thuộc diện cấp Giấy chứng nhận đăng ký đầu tư thì nộp ${hbForms(['I.1.5'])}, cấp trong ${daysBtn('<b>05 ngày làm việc</b>', 'lc:irc')} (mục 3.5).` },
         { d: "Bước 10", t: `Ứng vốn bồi thường, hỗ trợ, tái định cư khi cơ quan nhà nước yêu cầu: quá ${daysBtn('06 tháng', 'lc:dt36')} không ứng đủ thì bị hủy kết quả trúng thầu và mất bảo đảm thực hiện hợp đồng. UBND phải bồi thường xong trong ${daysBtn('36 tháng', 'lc:dt36')} (hoặc theo hợp đồng) để giao đất, cho thuê đất (mục 3.7).` }
       ],
       legal: [HB_LEGAL.ldd126, HB_LEGAL.nd274d4, HB_LEGAL.nd274d9, HB_LEGAL.nd274d11k3, HB_LEGAL.nd274d17, HB_LEGAL.ldt49, HB_LEGAL.ldt14, HB_LEGAL.nd274d50, HB_LEGAL.nd274d54, HB_LEGAL.nd274d29, HB_LEGAL.ldt75, HB_LEGAL.nq254d4, HB_LEGAL.nd96d38],
@@ -6216,8 +6226,8 @@ const HB_SECTIONS = [
     applies: s => (s.dd || s.dat) ? true : null,
     html: () => `${hbProc('7.1')}
     <ul>
-      <li><b>Báo cáo định kỳ</b> trên Hệ thống thông tin quốc gia về đầu tư: báo cáo quý (Mẫu ${hbForms(['I.3.1'])}), báo cáo năm (Mẫu ${hbForms(['I.3.2'])}); dự án không cấp IRC báo cáo trước khi thực hiện (Mẫu ${hbForms(['I.3.3'])}).</li>
-      <li><b>Điều chỉnh dự án:</b> Mẫu ${hbForms(['I.1.8'])} (chung); chuyển nhượng dự án ${hbForms(['I.1.8.a'])}; góp vốn bằng quyền sử dụng đất ${hbForms(['I.1.8.e'])}; chậm bàn giao đất ${hbForms(['I.1.6'])}; cập nhật địa điểm theo đơn vị hành chính mới ${hbForms(['I.1.7'])}.</li>
+      <li><b>Báo cáo định kỳ</b> trên Hệ thống thông tin quốc gia về đầu tư: báo cáo quý (${hbForms(['I.3.1'])}), báo cáo năm (${hbForms(['I.3.2'])}); dự án không cấp IRC báo cáo trước khi thực hiện (${hbForms(['I.3.3'])}).</li>
+      <li><b>Điều chỉnh dự án:</b> ${hbForms(['I.1.8'])} (chung); chuyển nhượng dự án ${hbForms(['I.1.8.a'])}; góp vốn bằng quyền sử dụng đất ${hbForms(['I.1.8.e'])}; chậm bàn giao đất ${hbForms(['I.1.6'])}; cập nhật địa điểm theo đơn vị hành chính mới ${hbForms(['I.1.7'])}.</li>
       <li><b>Gia hạn, ngừng, chấm dứt:</b> ${hbForms(['I.1.10', 'I.1.11', 'I.1.12'])}.</li>
     </ul>
     <div class="note"><b>Lưu ý chuyển tiếp:</b> điều chỉnh, gia hạn dự án có sử dụng đất từ 01/7/2027 áp dụng ${hbDoc('luat-dat-dai-2026', 'Luật Đất đai 2026')} (gia hạn sử dụng đất, xử lý dự án chậm tiến độ); chuyển nhượng dự án bất động sản từ 01/7/2027 theo ${hbDoc('luat-kd-bds-2026', 'Luật KDBĐS 2026')} (bên nhận cam kết tiếp tục thực hiện dự án đã duyệt). Từ 01/7/2027, đất bỏ hoang chịu thuế sử dụng đất phi nông nghiệp 0,2%, đất sử dụng sai mục đích 0,15% (Luật 33/2026/QH16). Mẫu báo cáo, điều chỉnh vẫn theo Thông tư 55/2026/TT-BTC.</div>` },
@@ -6307,7 +6317,7 @@ function renderHandbook() {
         <p>Hướng dẫn trình tự, thủ tục thực hiện dự án đầu tư ngoài ngân sách — cập nhật văn bản pháp luật đến <b>${HB_UPDATED}</b>. Bấm vào mã điều luật để xem trích dẫn nguyên văn.</p>
         <div class="note">Tài liệu tham khảo, không thay thế hướng dẫn chuyên môn của các sở, ngành và văn bản pháp luật. Văn bản sắp thay đổi: <b>Luật Đất đai 47/2026/QH16</b> hiệu lực 01/7/2027; <b>Luật Đấu thầu 60/2026/QH16</b> hiệu lực 01/3/2027 (lựa chọn nhà đầu tư vẫn theo luật cũ đến trước 01/7/2027); <b>Luật 24/2026/QH16</b> sửa Luật Đầu tư hiệu lực 01/3/2027; <b>Luật 34/2026/QH16</b> sửa tiếp Luật Đầu tư hiệu lực 31/3/2027; <b>Luật 42/2026/QH16</b> sửa Luật PCCC hiệu lực 01/3/2027; <b>Luật 46/2026/QH16</b> sửa Luật Bảo vệ môi trường hiệu lực 01/3/2027; <b>Luật Nhà ở 56/2026/QH16</b>, <b>Luật Kinh doanh bất động sản 48/2026/QH16</b> hiệu lực 01/7/2027. Các thủ tục trong sổ tay đang theo pháp luật hiện hành.</div>
       </header>
-      ${plan.length ? `<section class="hb-plan"><h3>Việc cần làm cho dự án của bạn</h3><ol>${plan.map(r => `<li><a href="#${r.sec.id}" data-hb-jump="${r.sec.id}">${r.sec.num}. ${r.sec.title}</a> ${HB_TAG[r.ap]}${r.sec.time ? ` <span class="hb-muted">· ${r.sec.time}</span>` : ''}</li>`).join('')}</ol><p class="hb-muted">Dựa trên lựa chọn ở khung “Sổ tay của tôi”. Nhiều bước làm song song; bước “Tùy trường hợp” cần đối chiếu điều kiện trong từng mục.</p></section>` : ''}
+      ${plan.length ? `<section class="hb-plan"><h3>Việc cần làm cho dự án của bạn</h3><ol>${plan.map(r => `<li><a href="#${r.sec.id}" data-hb-jump="${r.sec.id}">${r.sec.num}. ${r.sec.title}</a> ${HB_TAG[r.ap]}${r.sec.time ? ` <span class="hb-muted">· ${r.sec.time}</span>` : ''}</li>`).join('')}</ol><p class="hb-muted">Dựa trên lựa chọn ở khung “Sổ tay của tôi” (dùng chung với tab “Lập bộ hồ sơ”). Nhiều bước làm song song; bước “Tùy trường hợp” cần đối chiếu điều kiện trong từng mục.</p><p><button type="button" class="hb-print" data-hb-tab="hoso">Lập bộ hồ sơ cho dự án này →</button></p></section>` : ''}
       ${nq ? `<div class="hb-muted hb-found">Tìm thấy <b>${shown.length}</b> mục có “${hbQuery.replace(/</g, '&lt;')}”.</div>` : ''}
       ${(() => { let lp = ''; return shown.map(r => { const p = r.sec.part !== lp ? `<h2 class="hb-part">${HB_PART[r.sec.part]}</h2>` : ''; lp = r.sec.part; return `${p}<section class="hb-sec${r.ap === false ? ' hb-off' : ''}" id="${r.sec.id}"><h3><span class="hb-num">${r.sec.num}</span> ${r.sec.title} ${r.ap !== null && r.ap !== undefined ? HB_TAG[r.ap] : ''}<button type="button" class="hb-link" data-hb-copy="${r.sec.id}" title="Sao chép đường dẫn tới mục này">#</button></h3>${r.body}</section>`; }).join(''); })()}
     </div>
@@ -6317,9 +6327,9 @@ function renderHandbook() {
   if (nq) hbHighlight(main, hbQuery.trim());
   const s = el.querySelector('#hbSearch');
   s.addEventListener('input', () => { hbQuery = s.value; renderHandbook(); const n = document.getElementById('hbSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); });
-  el.querySelectorAll('[data-hb-q]').forEach(x => x.addEventListener('change', () => { hbState[x.dataset.hbQ] = x.value; if (!(hbState.nd || hbState.dd || hbState.dat || hbState.xd)) hbState.only = false; renderHandbook(); }));
-  const only = el.querySelector('#hbOnly'); if (only) only.addEventListener('change', () => { hbState.only = only.checked; renderHandbook(); });
-  const reset = el.querySelector('#hbReset'); if (reset) reset.addEventListener('click', () => { hbState = { nd: "", dd: "", dat: "", xd: "", only: false }; renderHandbook(); });
+  el.querySelectorAll('[data-hb-q]').forEach(x => x.addEventListener('change', () => { hbToHs(x.dataset.hbQ, x.value); if (!(hbState.nd || hbState.dd || hbState.dat || hbState.xd)) hbState.only = false; hbSave(); renderHandbook(); }));
+  const only = el.querySelector('#hbOnly'); if (only) only.addEventListener('change', () => { hbState.only = only.checked; hbSave(); renderHandbook(); });
+  const reset = el.querySelector('#hbReset'); if (reset) reset.addEventListener('click', () => { hbState = { nd: "", dd: "", dat: "", xd: "", only: false }; enHbState = Object.assign({}, hbState); hbSave(); renderHandbook(); });
   el.querySelector('#hbPrint').addEventListener('click', () => window.print());
   el.querySelectorAll('[data-hb-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.dataset.hbJump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + a.dataset.hbJump); }));
   el.querySelectorAll('[data-hb-copy]').forEach(b => b.addEventListener('click', () => { const url = location.href.split('#')[0] + '#' + b.dataset.hbCopy; history.replaceState(null, '', '#' + b.dataset.hbCopy); try { navigator.clipboard.writeText(url); b.textContent = '✓'; setTimeout(() => { b.textContent = '#'; }, 1200); } catch (e) { } }));
@@ -6401,32 +6411,73 @@ function hsMoney(vnd) {
   return { vnd: n, usd, vndTxt: `${hsFmt(n)} (${hsWords(n)})`, usdTxt: isFinite(usd) ? `${hsFmt(usd)} (${hsWords(usd)})` : '' };
 }
 
+/* ---- Ngôn ngữ giao diện (bộ hồ sơ luôn xuất bằng tiếng Việt) ---- */
+let HS_FORCE_VI = false;
+const hsEn = () => !HS_FORCE_VI && !!document.querySelector('.app.lang-en');
+const HT = (vi, en) => hsEn() ? en : vi;
+function hsCiteEn(s) {
+  if (!hsEn()) return s;
+  return String(s)
+    .replace(/[Đđ]iểm ([a-zđ]\d?) khoản (\d+) Điều (\d+)/g, 'Point $1, Clause $2, Article $3')
+    .replace(/[Kk]hoản (\d+(?:, \d+)*) Điều (\d+)/g, 'Clause $1, Article $2')
+    .replace(/Điều (\d+)/g, 'Article $1').replace(/Mục I Phần VII Phụ lục I/g, 'Section I, Part VII, Appendix I')
+    .replace(/Nghị định |NĐ (?=\d)/g, 'Decree No. ').replace(/Luật Đầu tư/g, 'Law on Investment').replace(/Thông tư /g, 'Circular No. ')
+    .replace(/Mẫu số /g, 'Form No. ').replace(/Mẫu /g, 'Form ').replace(/Quyết định /g, 'Decision No. ').replace(/Luật Đất đai 2024/g, 'Land Law 2024')
+    .replace(/Luật (?=\d)/g, 'Law No. ').replace(/NQ (?=\d)/g, 'Resolution ').replace(/ sđ /g, ' as amended by ').replace(/\(sđ /g, '(as amended by ').replace(/sửa đổi bởi /g, 'as amended by ')
+    .replace(/\(theo /g, '(under ').replace(/ theo /g, ' under ').replace(/ và /g, ' and ')
+    .replace(/chưa đối chiếu nguyên văn/g, 'not yet checked against the original').replace(/chưa trích nguyên văn/g, 'not yet quoted verbatim').replace(/theo Bảng tổng hợp ưu đãi của tỉnh/g, 'per the provincial incentive summary')
+    .replace(/\(địa bàn đặc biệt khó khăn\)/g, '(extremely disadvantaged area)').replace(/\(địa bàn khó khăn\)/g, '(disadvantaged area)').replace(/tỉnh Đồng Tháp/g, 'Đồng Tháp Province');
+}
+
 /* ---- Thủ tục, cơ quan, thời hạn theo trường hợp ---- */
-const HS_TT = {
+const HS_TT_VI = {
   ctdt: 'Chấp thuận chủ trương đầu tư',
   irc: 'Cấp Giấy chứng nhận đăng ký đầu tư (dự án không thuộc diện chấp thuận chủ trương)',
   dacbiet: 'Cấp Giấy chứng nhận đăng ký đầu tư theo thủ tục đầu tư đặc biệt',
   irc_sau: 'Cấp Giấy chứng nhận đăng ký đầu tư (dự án đã có chủ trương và trúng đấu giá, trúng thầu hoặc được chấp thuận nhà đầu tư)',
   khong: 'Không phải làm thủ tục đầu tư (nhà đầu tư trong nước, dự án không thuộc diện chấp thuận chủ trương)'
 };
-function hsCoQuan(c) { return c.dd === 'kcn' ? 'Ban Quản lý Khu kinh tế tỉnh Đồng Tháp' : 'Sở Tài chính tỉnh Đồng Tháp'; }
+const HS_TT_EN = {
+  ctdt: 'Investment policy approval',
+  irc: 'Investment Registration Certificate (IRC) — project not subject to investment policy approval',
+  dacbiet: 'IRC under the special investment procedure',
+  irc_sau: 'IRC for a project that already has investment policy approval and has won the auction or bid, or has investor approval',
+  khong: 'No investment procedure required (domestic investor; project not subject to investment policy approval)'
+};
+const HS_TT = new Proxy({}, { get: (_, k) => (hsEn() ? HS_TT_EN : HS_TT_VI)[k] });
+function hsCoQuan(c) { return c.dd === 'kcn' ? HT('Ban Quản lý Khu kinh tế tỉnh Đồng Tháp', 'Đồng Tháp Economic Zone Management Board') : HT('Sở Tài chính tỉnh Đồng Tháp', 'Đồng Tháp Department of Finance'); }
 function hsThoiHan(c) {
-  if (c.tt === 'ctdt') return c.dd === 'kcn' ? '17 ngày làm việc kể từ ngày nhận hồ sơ hợp lệ — Ban Quản lý lập báo cáo thẩm định và quyết định (khoản 4 Điều 25 Luật Đầu tư; khoản 10 Điều 35 Nghị định 96/2026/NĐ-CP)' : '17 ngày làm việc: 14 ngày thẩm định kể từ ngày nhận hồ sơ hợp lệ + 03 ngày Chủ tịch UBND tỉnh quyết định (khoản 7, 8 Điều 35 Nghị định 96/2026/NĐ-CP)';
-  if (c.tt === 'irc') return '10 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ (khoản 3 Điều 39 Nghị định 96/2026/NĐ-CP)';
-  if (c.tt === 'dacbiet') return '15 ngày làm việc kể từ ngày nhận hồ sơ (khoản 5 Điều 47 Nghị định 96/2026/NĐ-CP)';
-  if (c.tt === 'irc_sau') return '05 ngày làm việc kể từ ngày nhận văn bản đề nghị (khoản 2 Điều 38 Nghị định 96/2026/NĐ-CP)';
+  if (c.tt === 'ctdt') return c.dd === 'kcn'
+    ? HT('17 ngày làm việc kể từ ngày nhận hồ sơ hợp lệ — Ban Quản lý lập báo cáo thẩm định và quyết định (khoản 4 Điều 25 Luật Đầu tư; khoản 10 Điều 35 Nghị định 96/2026/NĐ-CP)', '17 working days from receipt of a valid dossier — the Management Board prepares the appraisal report and decides (Clause 4, Article 25, Law on Investment; Clause 10, Article 35, Decree No. 96/2026/NĐ-CP)')
+    : HT('17 ngày làm việc: 14 ngày thẩm định kể từ ngày nhận hồ sơ hợp lệ + 03 ngày Chủ tịch UBND tỉnh quyết định (khoản 7, 8 Điều 35 Nghị định 96/2026/NĐ-CP)', '17 working days: 14 days of appraisal from receipt of a valid dossier + 3 days for the Chairperson of the Provincial People’s Committee to decide (Clauses 7 and 8, Article 35, Decree No. 96/2026/NĐ-CP)');
+  if (c.tt === 'irc') return HT('10 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ (khoản 3 Điều 39 Nghị định 96/2026/NĐ-CP)', '10 working days from receipt of a valid dossier (Clause 3, Article 39, Decree No. 96/2026/NĐ-CP)');
+  if (c.tt === 'dacbiet') return HT('15 ngày làm việc kể từ ngày nhận hồ sơ (khoản 5 Điều 47 Nghị định 96/2026/NĐ-CP)', '15 working days from receipt of the dossier (Clause 5, Article 47, Decree No. 96/2026/NĐ-CP)');
+  if (c.tt === 'irc_sau') return HT('05 ngày làm việc kể từ ngày nhận văn bản đề nghị (khoản 2 Điều 38 Nghị định 96/2026/NĐ-CP)', '5 working days from receipt of the request (Clause 2, Article 38, Decree No. 96/2026/NĐ-CP)');
   return '';
 }
 function hsGoiY(c) {
-  if (c.dd === 'kcn_ht') return { tt: 'ctdt', why: 'Dự án đầu tư xây dựng, kinh doanh hạ tầng KCN luôn phải chấp thuận chủ trương (khoản 14 Điều 24 Luật Đầu tư).' };
-  if (c.dat === 'giao') return { tt: 'ctdt', why: 'Dự án đề nghị Nhà nước giao đất, cho thuê đất không qua đấu giá, đấu thầu hoặc cho phép chuyển mục đích sử dụng đất thuộc diện chấp thuận chủ trương (khoản 8 Điều 24 Luật Đầu tư; khoản 2 Điều 35 Nghị định 96/2026). Nếu đất đưa ra đấu giá, đấu thầu thì làm theo kết quả lựa chọn nhà đầu tư.' };
-  if (c.dat === 'thoathuan') return { tt: 'ctdt', why: 'Nhận chuyển nhượng, thuê, góp vốn bằng quyền sử dụng đất mà phải chuyển mục đích sử dụng đất thì thuộc diện chấp thuận chủ trương (khoản 8 Điều 24 Luật Đầu tư). Nếu không phải chuyển mục đích: nhà đầu tư nước ngoài làm IRC, nhà đầu tư trong nước không phải làm thủ tục đầu tư.' };
-  if (c.dat === 'dangco') return { tt: c.nd === 'nn' ? 'irc' : 'khong', why: 'Đất đã có quyền sử dụng, đúng mục đích: không thuộc diện chủ trương — nhà đầu tư nước ngoài làm IRC (Điều 26 Luật Đầu tư). Nếu phải chuyển mục đích sử dụng đất thì chọn “Chấp thuận chủ trương”.' };
-  if (c.dd === 'kcn') return { tt: c.nd === 'nn' ? 'irc' : 'khong', why: 'Dự án thuê lại đất trong KCN thường không thuộc diện chủ trương: nhà đầu tư nước ngoài làm IRC (có thể chọn thủ tục đầu tư đặc biệt), nhà đầu tư trong nước không phải làm thủ tục đầu tư (Điều 26, Điều 28 Luật Đầu tư).' };
-  return { tt: c.nd === 'nn' ? 'irc' : 'khong', why: 'Thuê mặt bằng, nhà xưởng có sẵn: không thuộc diện chủ trương — nhà đầu tư nước ngoài làm IRC, nhà đầu tư trong nước không phải làm thủ tục đầu tư (Điều 26 Luật Đầu tư).' };
+  if (c.dd === 'kcn_ht') return { tt: 'ctdt', why: HT('Dự án đầu tư xây dựng, kinh doanh hạ tầng KCN luôn phải chấp thuận chủ trương (khoản 14 Điều 24 Luật Đầu tư).', 'Industrial park infrastructure projects always require investment policy approval (Clause 14, Article 24, Law on Investment).') };
+  if (c.dat === 'giao') return { tt: 'ctdt', why: HT('Dự án đề nghị Nhà nước giao đất, cho thuê đất không qua đấu giá, đấu thầu hoặc cho phép chuyển mục đích sử dụng đất thuộc diện chấp thuận chủ trương (khoản 8 Điều 24 Luật Đầu tư; khoản 2 Điều 35 Nghị định 96/2026). Nếu đất đưa ra đấu giá, đấu thầu thì làm theo kết quả lựa chọn nhà đầu tư.', 'Projects requesting State land allocation or lease without auction or bidding, or permission to change the land use purpose, require investment policy approval (Clause 8, Article 24, Law on Investment; Clause 2, Article 35, Decree No. 96/2026). Where the land is auctioned or tendered, follow the investor selection result.') };
+  if (c.dat === 'thoathuan') return { tt: 'ctdt', why: HT('Nhận chuyển nhượng, thuê, góp vốn bằng quyền sử dụng đất mà phải chuyển mục đích sử dụng đất thì thuộc diện chấp thuận chủ trương (khoản 8 Điều 24 Luật Đầu tư). Nếu không phải chuyển mục đích: nhà đầu tư nước ngoài làm IRC, nhà đầu tư trong nước không phải làm thủ tục đầu tư.', 'Acquiring, leasing or receiving land use rights as capital contribution where the land use purpose must be changed requires investment policy approval (Clause 8, Article 24, Law on Investment). If no change of purpose is needed: foreign investors apply for an IRC; domestic investors need no investment procedure.') };
+  if (c.dat === 'dangco') return { tt: c.nd === 'nn' ? 'irc' : 'khong', why: HT('Đất đã có quyền sử dụng, đúng mục đích: không thuộc diện chủ trương — nhà đầu tư nước ngoài làm IRC (Điều 26 Luật Đầu tư). Nếu phải chuyển mục đích sử dụng đất thì chọn “Chấp thuận chủ trương”.', 'Land already held and used for the right purpose: no investment policy approval — foreign investors apply for an IRC (Article 26, Law on Investment). If the land use purpose must change, choose “Investment policy approval”.') };
+  if (c.dd === 'kcn') return { tt: c.nd === 'nn' ? 'irc' : 'khong', why: HT('Dự án thuê lại đất trong KCN thường không thuộc diện chủ trương: nhà đầu tư nước ngoài làm IRC (có thể chọn thủ tục đầu tư đặc biệt), nhà đầu tư trong nước không phải làm thủ tục đầu tư (Điều 26, Điều 28 Luật Đầu tư).', 'Projects sub-leasing land in an industrial park are usually not subject to investment policy approval: foreign investors apply for an IRC (or the special investment procedure); domestic investors need no investment procedure (Articles 26 and 28, Law on Investment).') };
+  return { tt: c.nd === 'nn' ? 'irc' : 'khong', why: HT('Thuê mặt bằng, nhà xưởng có sẵn: không thuộc diện chủ trương — nhà đầu tư nước ngoài làm IRC, nhà đầu tư trong nước không phải làm thủ tục đầu tư (Điều 26 Luật Đầu tư).', 'Renting existing premises or factories: no investment policy approval — foreign investors apply for an IRC; domestic investors need no investment procedure (Article 26, Law on Investment).') };
 }
 const hsTenNdt = () => hs.c.loai === 'cn' ? hsV(hs.cn.hoten) : hsV(hs.ndt.ten);
 const hsDungTCKT = () => hs.c.nd === 'nn' && hs.c.tckt === 'co';
+const hsIsVN = q => /^\s*(việt nam|viet nam|vietnam|vn)\s*$/i.test(String(q == null ? '' : q).normalize('NFC'));
+const hsIsForeignQt = q => !!hsV(q) && !hsIsVN(q);
+const hsLcFree = c => c.dat === 'giao' || c.dd === 'kcn_ht';
+// giữ các lựa chọn không mâu thuẫn nhau
+function hsNormalize() {
+  const c = hs.c;
+  if (c.tt === 'ctdt' && !hsLcFree(c) && c.lcndt !== 'dongthoi') c.lcndt = 'dongthoi';
+  if (c.tt === 'irc_sau' && !['daugia', 'dauthau', 'cnndt'].includes(c.lcndt)) c.lcndt = 'daugia';
+  if (c.tt === 'ctdt' && !['dongthoi', 'daugia', 'dauthau'].includes(c.lcndt)) c.lcndt = 'dongthoi';
+  if (c.nd === 'tn' && c.tt === 'dacbiet') c.tt = 'irc';
+  if (c.dd !== 'kcn' && c.tt === 'dacbiet') c.tt = 'irc';
+  if (c.nd === 'nn' && c.tt === 'khong') c.tt = 'irc';
+}
 
 /* ---- Danh mục hồ sơ ---- */
 function hsChecklist() {
@@ -6434,64 +6485,169 @@ function hsChecklist() {
   const add = (t, how, st, cs) => items.push({ t, how, st, cs });
   const isNN = c.nd === 'nn';
   const phapLy = c.loai === 'cn'
-    ? (isNN ? 'Bản sao hộ chiếu của nhà đầu tư' : 'Bản sao căn cước của nhà đầu tư')
-    : (isNN ? 'Bản sao Quyết định thành lập, Giấy chứng nhận đăng ký doanh nghiệp hoặc tài liệu tương đương xác nhận tư cách pháp lý của tổ chức; giấy tờ do cơ quan nước ngoài cấp thực hiện hợp pháp hóa lãnh sự và dịch sang tiếng Việt theo quy định (trừ trường hợp được miễn)' : 'Bản sao Giấy chứng nhận đăng ký doanh nghiệp hoặc Quyết định thành lập của tổ chức');
-  const taiChinh = 'Ít nhất một trong các tài liệu: báo cáo tài chính 02 năm gần nhất; cam kết hỗ trợ tài chính của công ty mẹ; cam kết hỗ trợ tài chính của tổ chức tài chính; bảo lãnh về năng lực tài chính; tài liệu khác chứng minh năng lực tài chính';
-  const k1 = 'Khoản 1 Điều 32 Nghị định 96/2026/NĐ-CP', k1l = 'khoản 1 Điều 32 Nghị định 96/2026/NĐ-CP';
+    ? (isNN ? HT('Bản sao hộ chiếu của nhà đầu tư', 'Copy of the investor’s passport') : HT('Bản sao căn cước của nhà đầu tư', 'Copy of the investor’s ID card'))
+    : (isNN ? HT('Bản sao Quyết định thành lập, Giấy chứng nhận đăng ký doanh nghiệp hoặc tài liệu tương đương xác nhận tư cách pháp lý của tổ chức; giấy tờ do cơ quan nước ngoài cấp thực hiện hợp pháp hóa lãnh sự và dịch sang tiếng Việt theo quy định (trừ trường hợp được miễn)', 'Copy of the establishment decision, enterprise registration certificate or equivalent document; documents issued abroad must be consularly legalised and translated into Vietnamese (unless exempted)') : HT('Bản sao Giấy chứng nhận đăng ký doanh nghiệp hoặc Quyết định thành lập của tổ chức', 'Copy of the enterprise registration certificate or establishment decision'));
+  const taiChinh = HT('Ít nhất một trong các tài liệu: báo cáo tài chính 02 năm gần nhất; cam kết hỗ trợ tài chính của công ty mẹ; cam kết hỗ trợ tài chính của tổ chức tài chính; bảo lãnh về năng lực tài chính; tài liệu khác chứng minh năng lực tài chính', 'At least one of: audited financial statements for the last 2 years; a financial support commitment from the parent company or a financial institution; a financial capacity guarantee; other documents proving financial capacity');
+  const k1l = 'khoản 1 Điều 32 Nghị định 96/2026/NĐ-CP';
+  const AUTO = HT('Trang tạo sẵn từ thông tin đã nhập — kiểm tra, ký, đóng dấu', 'Generated from your inputs — check, sign and seal');
   if (c.tt === 'ctdt' || c.tt === 'irc' || c.tt === 'dacbiet') {
-    const de = c.tt === 'dacbiet' ? 'Văn bản đề nghị thực hiện dự án đầu tư (Mẫu I.1.1), gồm cam kết đáp ứng điều kiện, tiêu chuẩn, quy chuẩn về xây dựng, bảo vệ môi trường, chuyển giao công nghệ, phòng cháy, chữa cháy (Phụ lục I–IV của Mẫu)' : c.tt === 'ctdt' ? 'Văn bản đề nghị thực hiện dự án đầu tư (Mẫu I.1.1), gồm cả cam kết chịu mọi chi phí, rủi ro nếu dự án không được chấp thuận' : 'Văn bản đề nghị cấp Giấy chứng nhận đăng ký đầu tư (Mẫu I.1.1)';
-    add(de, 'Trang tạo sẵn từ thông tin đã nhập — kiểm tra, ký, đóng dấu', 'auto', c.tt === 'dacbiet' ? 'Điểm a khoản 1 Điều 32; khoản 1 Điều 47 Nghị định 96/2026/NĐ-CP' : 'Điểm a khoản 1 Điều 32 Nghị định 96/2026/NĐ-CP');
-    add('Tài liệu về tư cách pháp lý của nhà đầu tư', phapLy, 'tu', 'Điểm b ' + k1l);
-    add('Tài liệu chứng minh năng lực tài chính của nhà đầu tư', taiChinh, 'tu', 'Điểm c ' + k1l);
-    add('Đề xuất dự án đầu tư (Mẫu I.1.3)', 'Trang tạo sẵn phần thông tin đã nhập; các đoạn tô vàng là phần nhà đầu tư phải bổ sung (dòng tiền, IRR, NPV, đánh giá môi trường…)', 'auto', 'Điểm d ' + k1l);
-    if (c.dat === 'dangco' || c.dat === 'thuelai' || c.dd === 'kcn') add('Bản sao giấy tờ về quyền sử dụng đất hoặc tài liệu khác xác định quyền sử dụng địa điểm', c.dat === 'dangco' ? 'Bản sao Giấy chứng nhận quyền sử dụng đất' : 'Bản sao hợp đồng hoặc thỏa thuận nguyên tắc thuê lại đất, thuê nhà xưởng với đơn vị cho thuê', 'tu', 'Điểm đ ' + k1l);
-    if (c.tt === 'ctdt' && c.lcndt === 'dongthoi' && (c.dat === 'dangco' || c.dat === 'thoathuan')) add('Tài liệu đề nghị chấp thuận đồng thời nhà đầu tư', c.dat === 'dangco' ? 'Bản sao giấy tờ về quyền sử dụng đất của nhà đầu tư' : 'Văn bản chấp thuận việc thỏa thuận nhận quyền sử dụng đất (nếu có)', 'tu', 'Khoản 3 Điều 32 Nghị định 96/2026/NĐ-CP');
-    if (c.tt !== 'dacbiet') add('Nội dung giải trình về công nghệ sử dụng trong dự án', 'Chỉ nộp nếu dự án thuộc diện thẩm định về công nghệ theo pháp luật về chuyển giao công nghệ', c.congNghe ? 'tu' : 'neu', 'Điểm e ' + k1l);
-    add('Hợp đồng BCC', 'Chỉ nộp nếu đầu tư theo hình thức hợp đồng hợp tác kinh doanh', 'neu', 'Điểm g ' + k1l);
-    if (c.loai === 'tc' && c.nd === 'tn' && hsNum(hs.ndt.tyleNN) > 0) add('Danh sách thành viên, cổ đông nước ngoài', 'Đính kèm khi doanh nghiệp là công ty TNHH, công ty cổ phần có nhà đầu tư nước ngoài (chú thích 4 Mẫu I.1.1)', 'tu', 'Mẫu I.1.1, Thông tư 55/2026/TT-BTC');
-    add('Tài liệu khác liên quan đến dự án, yêu cầu về điều kiện, năng lực của nhà đầu tư', 'Nếu pháp luật chuyên ngành có yêu cầu', 'neu', 'Điểm h ' + k1l);
+    const de = c.tt === 'dacbiet' ? HT('Văn bản đề nghị thực hiện dự án đầu tư (Mẫu I.1.1), gồm cam kết đáp ứng điều kiện, tiêu chuẩn, quy chuẩn về xây dựng, bảo vệ môi trường, chuyển giao công nghệ, phòng cháy, chữa cháy (Phụ lục I–IV của Mẫu)', 'Request for project implementation (Form I.1.1), including commitments on construction, environmental, technology transfer and fire safety standards (Appendices I–IV of the form)')
+      : c.tt === 'ctdt' ? HT('Văn bản đề nghị thực hiện dự án đầu tư (Mẫu I.1.1), gồm cả cam kết chịu mọi chi phí, rủi ro nếu dự án không được chấp thuận', 'Request for project implementation (Form I.1.1), including the commitment to bear all costs and risks if the project is not approved')
+      : HT('Văn bản đề nghị cấp Giấy chứng nhận đăng ký đầu tư (Mẫu I.1.1)', 'Request for an IRC (Form I.1.1)');
+    add(de, AUTO, 'auto', c.tt === 'dacbiet' ? 'Điểm a khoản 1 Điều 32; khoản 1 Điều 47 Nghị định 96/2026/NĐ-CP' : 'Điểm a khoản 1 Điều 32 Nghị định 96/2026/NĐ-CP');
+    add(HT('Tài liệu về tư cách pháp lý của nhà đầu tư', 'Documents on the investor’s legal status'), phapLy, 'tu', 'Điểm b ' + k1l);
+    add(HT('Tài liệu chứng minh năng lực tài chính của nhà đầu tư', 'Documents proving the investor’s financial capacity'), taiChinh, 'tu', 'Điểm c ' + k1l);
+    add(HT('Đề xuất dự án đầu tư (Mẫu I.1.3)', 'Investment project proposal (Form I.1.3)'), HT('Trang tạo sẵn phần thông tin đã nhập; các đoạn tô vàng là phần nhà đầu tư phải bổ sung hoặc kiểm tra (dòng tiền chi tiết, đánh giá môi trường, gợi ý ưu đãi…)', 'Generated from your inputs; yellow-highlighted passages must be completed or checked (detailed cash flow, environmental assessment, suggested incentives…)'), 'auto', 'Điểm d ' + k1l);
+    if (c.dat === 'dangco' || c.dat === 'thuelai' || c.dd === 'kcn') add(HT('Bản sao giấy tờ về quyền sử dụng đất hoặc tài liệu khác xác định quyền sử dụng địa điểm', 'Copy of land use right documents or other documents establishing the right to use the site'), c.dat === 'dangco' ? HT('Bản sao Giấy chứng nhận quyền sử dụng đất', 'Copy of the land use right certificate') : HT('Bản sao hợp đồng hoặc thỏa thuận nguyên tắc thuê lại đất, thuê nhà xưởng với đơn vị cho thuê', 'Copy of the land or factory sub-lease contract or memorandum with the lessor'), 'tu', 'Điểm đ ' + k1l);
+    if (c.dat === 'thoathuan' && c.tt !== 'ctdt') add(HT('Tài liệu xác định quyền sử dụng địa điểm', 'Documents establishing the right to use the site'), HT('Văn bản chấp thuận việc thỏa thuận nhận quyền sử dụng đất và hợp đồng hoặc thỏa thuận nhận chuyển nhượng, thuê, góp vốn bằng quyền sử dụng đất', 'Approval of the agreement to receive land use rights, and the contract or agreement for the transfer, lease or capital contribution of land use rights'), 'tu', 'Điểm đ ' + k1l);
+    if (c.tt === 'ctdt' && c.lcndt === 'dongthoi' && (c.dat === 'dangco' || c.dat === 'thoathuan')) add(HT('Tài liệu đề nghị chấp thuận đồng thời nhà đầu tư', 'Documents for simultaneous investor approval'), c.dat === 'dangco' ? HT('Bản sao giấy tờ về quyền sử dụng đất của nhà đầu tư', 'Copy of the investor’s land use right documents') : HT('Văn bản chấp thuận việc thỏa thuận nhận quyền sử dụng đất — phải xin trước khi nộp hồ sơ (xem mục “Làm trước khi nộp hồ sơ”)', 'Approval of the agreement to receive land use rights — must be obtained before filing (see “Before filing”)'), 'tu', 'Khoản 3 Điều 32 Nghị định 96/2026/NĐ-CP');
+    if (c.tt !== 'dacbiet') add(HT('Nội dung giải trình về công nghệ sử dụng trong dự án', 'Explanation of the technology used in the project'), HT('Chỉ nộp nếu dự án thuộc diện thẩm định về công nghệ theo pháp luật về chuyển giao công nghệ', 'Only if the project is subject to technology appraisal under the law on technology transfer'), c.congNghe ? 'tu' : 'neu', 'Điểm e ' + k1l);
+    add(HT('Hợp đồng BCC', 'BCC contract'), HT('Chỉ nộp nếu đầu tư theo hình thức hợp đồng hợp tác kinh doanh', 'Only for investment in the form of a business cooperation contract'), 'neu', 'Điểm g ' + k1l);
+    if (c.loai === 'tc' && c.nd === 'tn' && hsNum(hs.ndt.tyleNN) > 0) add(HT('Danh sách thành viên, cổ đông nước ngoài', 'List of foreign members or shareholders'), HT('Đính kèm khi doanh nghiệp là công ty TNHH, công ty cổ phần có nhà đầu tư nước ngoài (chú thích 4 Mẫu I.1.1)', 'Attach for limited liability or joint-stock companies with foreign investors (note 4, Form I.1.1)'), 'tu', 'Mẫu I.1.1, Thông tư 55/2026/TT-BTC');
+    add(HT('Tài liệu khác liên quan đến dự án, yêu cầu về điều kiện, năng lực của nhà đầu tư', 'Other documents on the project and the investor’s conditions and capacity'), HT('Nếu pháp luật chuyên ngành có yêu cầu', 'If required by sector-specific law'), 'neu', 'Điểm h ' + k1l);
   } else if (c.tt === 'irc_sau') {
-    add('Văn bản đề nghị cấp Giấy chứng nhận đăng ký đầu tư (Mẫu I.1.5)', 'Trang tạo sẵn từ thông tin đã nhập — kiểm tra, ký, đóng dấu', 'auto', 'Khoản 2 Điều 38 Nghị định 96/2026/NĐ-CP');
-    add('Bản sao các quyết định nêu trong văn bản đề nghị', 'Quyết định chấp thuận chủ trương đầu tư và Quyết định phê duyệt kết quả trúng đấu giá/lựa chọn nhà đầu tư, hoặc Quyết định chấp thuận nhà đầu tư', 'tu', 'Mẫu I.1.5, Thông tư 55/2026/TT-BTC');
+    add(HT('Văn bản đề nghị cấp Giấy chứng nhận đăng ký đầu tư (Mẫu I.1.5)', 'Request for an IRC (Form I.1.5)'), AUTO, 'auto', 'Khoản 2 Điều 38 Nghị định 96/2026/NĐ-CP');
+    add(HT('Bản sao các quyết định nêu trong văn bản đề nghị', 'Copies of the decisions referred to in the request'), HT('Quyết định chấp thuận chủ trương đầu tư và Quyết định phê duyệt kết quả trúng đấu giá/lựa chọn nhà đầu tư, hoặc Quyết định chấp thuận nhà đầu tư', 'The investment policy approval decision and the decision approving the auction or investor selection result, or the investor approval decision'), 'tu', 'Mẫu I.1.5, Thông tư 55/2026/TT-BTC');
   }
   if (c.tt === 'irc') items.forEach(it => { if (/khoản 1 Điều 32/.test(it.cs)) it.cs += ' (theo khoản 1 Điều 39)'; });
   return items;
 }
 function hsNext() {
   const c = hs.c, n = [];
-  const add = (t, note, link) => n.push({ t, note, link });
-  if (c.tt === 'ctdt' && c.nd === 'nn') add('Cấp Giấy chứng nhận đăng ký đầu tư', c.lcndt === 'dongthoi' ? 'Cơ quan đăng ký đầu tư cấp căn cứ quyết định chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư — 05 ngày làm việc (Điều 38 Nghị định 96/2026).' : 'Sau khi trúng đấu giá, trúng thầu: nộp văn bản đề nghị Mẫu I.1.5 — 05 ngày làm việc (khoản 2 Điều 38 Nghị định 96/2026).', 'hb-irc');
-  if (c.tt === 'ctdt' && c.nd === 'tn' && c.lcndt !== 'dongthoi') add('Đấu giá, đấu thầu lựa chọn nhà đầu tư', 'Tổ chức sau khi có quyết định chấp thuận chủ trương.', 'hb-lcndt');
-  if ((c.nd === 'nn' && c.tckt === 'moi') || (c.nd === 'tn' && c.tcktMoi)) add('Thành lập tổ chức kinh tế (ERC)', 'Sở Tài chính — 03 ngày làm việc; hồ sơ theo Nghị định 168/2025/NĐ-CP (sửa đổi bởi Nghị định 296/2026/NĐ-CP), biểu mẫu Thông tư 68/2025/TT-BTC.', 'hb-erc');
-  if (c.dat === 'giao' || c.dd === 'kcn_ht') add('Giao đất, cho thuê đất', 'Sở Nông nghiệp và Môi trường thẩm định; UBND tỉnh hoặc Chủ tịch UBND cấp xã quyết định (QĐ 72/2026/QĐ-UBND). Được chọn trả tiền thuê đất một lần hoặc hằng năm, trừ đất thuê qua đấu giá trả một lần.', 'hb-dat');
-  if (c.dat === 'thoathuan') add('Chấp thuận thỏa thuận nhận quyền sử dụng đất, đăng ký biến động', 'Văn bản đề nghị Mẫu số 49 Nghị định 151/2025/NĐ-CP — tối đa 23 ngày; đăng ký biến động không quá 08 ngày làm việc.', 'hb-dat');
-  if (c.dat === 'thuelai' || c.dd === 'kcn') add('Ký hợp đồng thuê lại đất, nhà xưởng', 'Với doanh nghiệp hạ tầng KCN, CCN hoặc đơn vị cho thuê.', 'hb-dat');
-  add('Thủ tục môi trường', 'Xác định nhóm dự án; lập ĐTM, xin giấy phép môi trường hoặc đăng ký môi trường (Mẫu số 47 Thông tư 02/2022/TT-BTNMT). Từ 01/3/2027 áp dụng Luật 46/2026/QH16.', 'hb-mt');
+  const add = (t, note, link, before) => n.push({ t, note, link, before: !!before });
+  if (c.dat === 'thoathuan') add(HT('Chấp thuận việc thỏa thuận nhận quyền sử dụng đất', 'Approval of the agreement to receive land use rights'),
+    HT(`Gửi văn bản đề nghị theo Mẫu số 49 Nghị định 151/2025/NĐ-CP (sửa đổi bởi Nghị định 226/2025/NĐ-CP) kèm trích lục vị trí khu đất (khoản 1 Mục I Phần VII Phụ lục I Nghị định 151/2025/NĐ-CP) — tối đa 23 ngày. Sở Nông nghiệp và Môi trường thẩm định, UBND tỉnh chấp thuận; Chủ tịch UBND cấp xã chấp thuận nếu sau đó được giao đất không thu tiền hoặc thuê đất trả tiền hằng năm (điểm c khoản 19 Điều 3 Quyết định 72/2026/QĐ-UBND).${c.tt === 'ctdt' && c.lcndt === 'dongthoi' ? ' Văn bản chấp thuận nộp kèm hồ sơ đề nghị chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư (khoản 3 Điều 32 Nghị định 96/2026/NĐ-CP).' : c.tt === 'irc' || c.tt === 'dacbiet' ? ' Văn bản chấp thuận và hợp đồng nhận quyền sử dụng đất là tài liệu xác định quyền sử dụng địa điểm trong hồ sơ cấp IRC.' : ''}`,
+      `Submit a request using Form No. 49 of Decree No. 151/2025/NĐ-CP (as amended by Decree No. 226/2025/NĐ-CP) with an extract showing the location of the land (Clause 1, Section I, Part VII, Appendix I, Decree No. 151/2025/NĐ-CP) — up to 23 days. The Department of Agriculture and Environment appraises and the Provincial People’s Committee approves; the Chairperson of the Commune People’s Committee approves where the land will then be allocated without levy or leased with annual rent (Point c, Clause 19, Article 3, Decision No. 72/2026/QĐ-UBND).${c.tt === 'ctdt' && c.lcndt === 'dongthoi' ? ' The approval is filed with the request for investment policy approval and simultaneous investor approval (Clause 3, Article 32, Decree No. 96/2026/NĐ-CP).' : c.tt === 'irc' || c.tt === 'dacbiet' ? ' The approval and the land contract establish the right to use the site in the IRC dossier.' : ''}`), 'hb-dat', true);
+  if (c.tt === 'ctdt' && c.nd === 'nn') add(HT('Cấp Giấy chứng nhận đăng ký đầu tư', 'Investment Registration Certificate (IRC)'), c.lcndt === 'dongthoi' ? HT('Cơ quan đăng ký đầu tư cấp căn cứ quyết định chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư — 05 ngày làm việc (Điều 38 Nghị định 96/2026).', 'Issued on the basis of the decision on investment policy approval and simultaneous investor approval — 5 working days (Article 38, Decree No. 96/2026).') : HT('Sau khi trúng đấu giá, trúng thầu: nộp văn bản đề nghị Mẫu I.1.5 — 05 ngày làm việc (khoản 2 Điều 38 Nghị định 96/2026).', 'After winning the auction or bid: submit Form I.1.5 — 5 working days (Clause 2, Article 38, Decree No. 96/2026).'), 'hb-irc');
+  if (c.tt === 'ctdt' && c.nd === 'tn' && c.lcndt !== 'dongthoi') add(HT('Đấu giá, đấu thầu lựa chọn nhà đầu tư', 'Auction or bidding to select the investor'), HT('Tổ chức sau khi có quyết định chấp thuận chủ trương.', 'Held after the investment policy approval decision.'), 'hb-lcndt');
+  if ((c.nd === 'nn' && c.tckt === 'moi') || (c.nd === 'tn' && c.tcktMoi)) add(HT('Thành lập tổ chức kinh tế (ERC)', 'Establishing the project company (ERC)'), HT('Sở Tài chính — 03 ngày làm việc; hồ sơ theo Nghị định 168/2025/NĐ-CP (sửa đổi bởi Nghị định 296/2026/NĐ-CP), biểu mẫu Thông tư 68/2025/TT-BTC.', 'Department of Finance — 3 working days; dossier under Decree No. 168/2025/NĐ-CP (as amended by Decree No. 296/2026/NĐ-CP), forms in Circular No. 68/2025/TT-BTC.'), 'hb-erc');
+  if (c.dat === 'giao' || c.dd === 'kcn_ht') add(HT('Giao đất, cho thuê đất', 'Land allocation or lease'), HT('Sở Nông nghiệp và Môi trường thẩm định; UBND tỉnh hoặc Chủ tịch UBND cấp xã quyết định (QĐ 72/2026/QĐ-UBND). Được chọn trả tiền thuê đất một lần hoặc hằng năm, trừ đất thuê qua đấu giá trả một lần.', 'Appraised by the Department of Agriculture and Environment; decided by the Provincial People’s Committee or the Chairperson of the Commune People’s Committee (Decision No. 72/2026/QĐ-UBND). Land rent may be paid in a lump sum or annually, except auctioned land (lump sum).'), 'hb-dat');
+  if (c.dat === 'thoathuan' && c.tt === 'ctdt') add(HT('Cho phép chuyển mục đích sử dụng đất, cho thuê đất', 'Permission to change the land use purpose; land lease'), HT('Sau khi có quyết định chấp thuận chủ trương: Sở Nông nghiệp và Môi trường thẩm định; UBND tỉnh hoặc Chủ tịch UBND cấp xã quyết định (QĐ 72/2026/QĐ-UBND).', 'After the investment policy approval decision: appraised by the Department of Agriculture and Environment; decided by the Provincial People’s Committee or the Chairperson of the Commune People’s Committee (Decision No. 72/2026/QĐ-UBND).'), 'hb-dat');
+  if (c.dat === 'thoathuan') add(HT('Ký hợp đồng, công chứng, đăng ký biến động đất đai', 'Signing and notarising the land contract; registering the change'), HT('Sau khi có văn bản chấp thuận: ký hợp đồng nhận chuyển nhượng, thuê, góp vốn; đăng ký biến động không quá 08 ngày làm việc (xã khó khăn, đặc biệt khó khăn cộng thêm 10 ngày làm việc).', 'After the approval: sign the transfer, lease or capital contribution contract; registration of the change takes up to 8 working days (plus 10 working days in disadvantaged and extremely disadvantaged communes).'), 'hb-dat');
+  if (c.dat === 'thuelai' || c.dd === 'kcn') add(HT('Ký hợp đồng thuê lại đất, nhà xưởng', 'Signing the land or factory sub-lease contract'), HT('Với doanh nghiệp hạ tầng KCN, CCN hoặc đơn vị cho thuê.', 'With the industrial park or cluster developer, or the lessor.'), 'hb-dat');
+  add(HT('Thủ tục môi trường', 'Environmental procedures'), HT('Xác định nhóm dự án; lập ĐTM, xin giấy phép môi trường hoặc đăng ký môi trường (Mẫu số 47 Thông tư 02/2022/TT-BTNMT). Từ 01/3/2027 áp dụng Luật 46/2026/QH16.', 'Determine the project group; prepare an EIA, apply for an environmental permit or make an environmental registration (Form No. 47, Circular No. 02/2022/TT-BTNMT). Law No. 46/2026/QH16 applies from 1 March 2027.'), 'hb-mt');
   if (c.xd === 'co') {
-    add('Quy hoạch tổng mặt bằng, thẩm định Báo cáo nghiên cứu khả thi', (c.dd === 'kcn' ? 'Ban Quản lý Khu kinh tế' : 'Sở Xây dựng') + ' thẩm định 12–25 ngày làm việc; đã thẩm định thì miễn giấy phép xây dựng.', 'hb-xd');
-    add('Thẩm định thiết kế phòng cháy, chữa cháy', 'Mẫu PC11 Nghị định 105/2025/NĐ-CP — 06 ngày làm việc, hoặc lồng ghép trong thẩm định Báo cáo nghiên cứu khả thi (Nghị định 347/2026/NĐ-CP).', 'hb-pccc');
-    add('Thi công, nghiệm thu', 'Báo cáo hoàn thành thi công (Phụ lục VI Nghị định 207/2026/NĐ-CP); kiểm tra nghiệm thu 12–16 ngày làm việc.', 'hb-xd');
+    add(HT('Quy hoạch tổng mặt bằng, thẩm định Báo cáo nghiên cứu khả thi', 'Site master plan; feasibility study appraisal'), (c.dd === 'kcn' ? HT('Ban Quản lý Khu kinh tế', 'Economic Zone Management Board') : HT('Sở Xây dựng', 'Department of Construction')) + HT(' thẩm định 12–25 ngày làm việc; đã thẩm định thì miễn giấy phép xây dựng.', ' appraises within 12–25 working days; appraised projects are exempt from a construction permit.'), 'hb-xd');
+    add(HT('Thẩm định thiết kế phòng cháy, chữa cháy', 'Fire safety design appraisal'), HT('Mẫu PC11 Nghị định 105/2025/NĐ-CP — 06 ngày làm việc, hoặc lồng ghép trong thẩm định Báo cáo nghiên cứu khả thi (Nghị định 347/2026/NĐ-CP).', 'Form PC11, Decree No. 105/2025/NĐ-CP — 6 working days, or combined with the feasibility study appraisal (Decree No. 347/2026/NĐ-CP).'), 'hb-pccc');
+    add(HT('Thi công, nghiệm thu', 'Construction and acceptance'), HT('Báo cáo hoàn thành thi công (Phụ lục VI Nghị định 207/2026/NĐ-CP); kiểm tra nghiệm thu 12–16 ngày làm việc.', 'Construction completion report (Appendix VI, Decree No. 207/2026/NĐ-CP); acceptance inspection within 12–16 working days.'), 'hb-xd');
   }
-  add('Đăng ký thuế, áp dụng ưu đãi', 'Thuế tỉnh Đồng Tháp; kê khai ưu đãi thuế TNDN nếu dự án thuộc diện.', 'hb-hoatdong');
-  if (c.nd === 'nn') add('Giấy phép lao động cho người nước ngoài', (c.dd === 'kcn' ? 'Ban Quản lý Khu kinh tế' : 'Sở Nội vụ') + ' — 10 ngày làm việc (Nghị định 393/2026/NĐ-CP).', 'hb-hoatdong');
-  add('Báo cáo định kỳ', 'Báo cáo quý (Mẫu I.3.1), báo cáo năm (Mẫu I.3.2) trên Hệ thống thông tin quốc gia về đầu tư.', 'hb-sau');
+  add(HT('Đăng ký thuế, áp dụng ưu đãi', 'Tax registration and incentives'), HT('Thuế tỉnh Đồng Tháp; kê khai ưu đãi thuế TNDN nếu dự án thuộc diện.', 'Đồng Tháp Provincial Tax Office; declare CIT incentives where eligible.'), 'hb-hoatdong');
+  if (c.nd === 'nn') add(HT('Giấy phép lao động cho người nước ngoài', 'Work permits for foreign nationals'), (c.dd === 'kcn' ? HT('Ban Quản lý Khu kinh tế', 'Economic Zone Management Board') : HT('Sở Nội vụ', 'Department of Home Affairs')) + HT(' — 10 ngày làm việc (Nghị định 393/2026/NĐ-CP).', ' — 10 working days (Decree No. 393/2026/NĐ-CP).'), 'hb-hoatdong');
+  add(HT('Báo cáo định kỳ', 'Periodic reporting'), HT('Báo cáo quý (Mẫu I.3.1), báo cáo năm (Mẫu I.3.2) trên Hệ thống thông tin quốc gia về đầu tư.', 'Quarterly report (Form I.3.1) and annual report (Form I.3.2) on the National Investment Information System.'), 'hb-sau');
   return n;
 }
 function hsMissing() {
   const c = hs.c, m = [];
   const need = (path, label) => { if (!hsV(hsGet(path))) m.push(label); };
   if (c.tt === 'khong') return m;
-  if (c.loai === 'cn') { need('cn.hoten', 'Họ tên nhà đầu tư'); need('cn.dc', 'Địa chỉ liên hệ'); }
-  else { need('ndt.ten', 'Tên doanh nghiệp/tổ chức'); need('ndt.so', 'Số giấy tờ pháp lý'); need('ndt.dc', 'Địa chỉ trụ sở'); }
-  if (c.loai === 'tc' || hsDungTCKT()) need('dd.hoten', 'Người đại diện theo pháp luật');
-  if ((c.nd === 'nn' && c.tckt === 'moi') || (c.nd === 'tn' && c.tcktMoi) || hsDungTCKT()) { need('tk.ten', 'Tên tổ chức kinh tế'); need('tk.von', 'Vốn điều lệ'); }
+  if (c.loai === 'cn') { need('cn.hoten', HT('Họ tên nhà đầu tư', 'Investor’s full name')); need('cn.dc', HT('Địa chỉ liên hệ', 'Contact address')); if (c.nd === 'nn' || hsIsForeignQt(hs.cn.qt)) need('cn.mdd', HT('Số hộ chiếu của nhà đầu tư', 'Investor’s passport number')); }
+  else { need('ndt.ten', HT('Tên doanh nghiệp/tổ chức', 'Company name')); need('ndt.so', HT('Số giấy tờ pháp lý', 'Legal document number')); need('ndt.dc', HT('Địa chỉ trụ sở', 'Head office address')); }
+  if (c.loai === 'tc' || hsDungTCKT()) { need('dd.hoten', HT('Người đại diện theo pháp luật', 'Legal representative')); if (hsIsForeignQt(hs.dd.qt)) need('dd.mdd', HT('Số hộ chiếu của người đại diện', 'Representative’s passport number')); }
+  if ((c.nd === 'nn' && c.tckt === 'moi') || (c.nd === 'tn' && c.tcktMoi) || hsDungTCKT()) { need('tk.ten', HT('Tên tổ chức kinh tế', 'Project company name')); need('tk.von', HT('Vốn điều lệ', 'Charter capital')); }
   if (c.tt !== 'irc_sau') {
-    need('da.ten', 'Tên dự án'); need('da.diadiem', 'Địa điểm thực hiện dự án');
-    if (!(hs.da.mt || []).some(r => hsV(r.mt))) m.push('Mục tiêu dự án');
-    need('da.tongVon', 'Tổng vốn đầu tư'); need('da.vonGop', 'Vốn góp của nhà đầu tư'); need('da.thoiHan', 'Thời hạn hoạt động');
-    if (c.nd === 'nn') need('da.tyGia', 'Tỷ giá quy đổi USD');
-  } else { need('da.qdCT', 'Số quyết định chấp thuận chủ trương hoặc chấp thuận nhà đầu tư'); }
+    need('da.ten', HT('Tên dự án', 'Project name')); need('da.diadiem', HT('Địa điểm thực hiện dự án', 'Project location'));
+    if (!(hs.da.mt || []).some(r => hsV(r.mt))) m.push(HT('Mục tiêu dự án', 'Project objectives'));
+    need('da.tongVon', HT('Tổng vốn đầu tư', 'Total investment capital')); need('da.vonGop', HT('Vốn góp của nhà đầu tư', 'Investor’s contributed capital')); need('da.thoiHan', HT('Thời hạn hoạt động', 'Operating term'));
+    if (c.nd === 'nn') need('da.tyGia', HT('Tỷ giá quy đổi USD', 'USD exchange rate'));
+  } else { need('da.qdCT', HT('Số quyết định chấp thuận chủ trương hoặc chấp thuận nhà đầu tư', 'Number of the investment policy approval or investor approval decision')); }
   return m;
+}
+// thông tin mâu thuẫn cần kiểm tra lại
+function hsWarn() {
+  const c = hs.c, w = [], tl = hsNum(hs.ndt.tyleNN);
+  if (c.loai === 'tc') {
+    if (c.nd === 'nn' && hsIsVN(hs.ndt.qt) && !(tl > 50)) w.push(HT('Đã chọn nhà đầu tư nước ngoài nhưng doanh nghiệp có quốc tịch Việt Nam: chỉ chọn “Nước ngoài” khi nhà đầu tư nước ngoài nắm trên 50% vốn điều lệ (khoản 1 Điều 20 Luật Đầu tư). Ghi tỷ lệ vốn nước ngoài để kiểm tra.', 'You selected a foreign investor but the company’s nationality is Vietnamese: choose “Foreign” only if foreign investors hold more than 50% of the charter capital (Clause 1, Article 20, Law on Investment). Enter the foreign ownership ratio to check.'));
+    if (c.nd === 'tn' && hsIsForeignQt(hs.ndt.qt)) w.push(HT(`Doanh nghiệp thành lập ở nước ngoài (${hsEsc(hsV(hs.ndt.qt))}) là nhà đầu tư nước ngoài — chọn “Nước ngoài” ở mục 1.`, `A company established abroad (${hsEsc(hsV(hs.ndt.qt))}) is a foreign investor — choose “Foreign” in section 1.`));
+    if (c.nd === 'tn' && tl > 50) w.push(HT('Tỷ lệ vốn nước ngoài trên 50%: tổ chức kinh tế phải làm thủ tục như nhà đầu tư nước ngoài (khoản 1 Điều 20 Luật Đầu tư) — chọn “Nước ngoài” ở mục 1.', 'Foreign ownership above 50%: the company must follow the procedures for foreign investors (Clause 1, Article 20, Law on Investment) — choose “Foreign” in section 1.'));
+  } else {
+    if (c.nd === 'nn' && hsIsVN(hs.cn.qt)) w.push(HT('Nhà đầu tư cá nhân quốc tịch Việt Nam là nhà đầu tư trong nước — kiểm tra lại lựa chọn “Nước ngoài”.', 'An individual of Vietnamese nationality is a domestic investor — check the “Foreign” selection.'));
+    if (c.nd === 'tn' && hsIsForeignQt(hs.cn.qt)) w.push(HT('Nhà đầu tư cá nhân quốc tịch nước ngoài là nhà đầu tư nước ngoài — chọn “Nước ngoài” ở mục 1.', 'An individual of foreign nationality is a foreign investor — choose “Foreign” in section 1.'));
+  }
+  if (c.dd === 'kcn' && c.dat === 'giao') w.push(HT('Dự án trong KCN thường thuê lại đất của doanh nghiệp hạ tầng — kiểm tra lại nguồn đất.', 'Projects in industrial parks usually sub-lease land from the park developer — check the land source.'));
+  return w;
+}
+
+/* ---- Ưu đãi: dùng chung cách tính với tab Sơ đồ tra cứu nhanh ---- */
+function hsLandMethod(c) {
+  if (c.dd === 'kcn_ht') return 'giao_thue_khong_dg';
+  if (c.dd === 'kcn' || c.dat === 'thuelai') return 'thue_lai_kcn';
+  if (c.dat === 'giao') return c.lcndt === 'daugia' && (c.tt === 'ctdt' || c.tt === 'irc_sau') ? 'dau_gia' : c.lcndt === 'dauthau' && (c.tt === 'ctdt' || c.tt === 'irc_sau') ? 'dau_thau_ndt' : 'giao_thue_khong_dg';
+  if (c.dat === 'thoathuan' || c.dat === 'dangco') return c.tt === 'ctdt' ? 'chuyen_muc_dich' : 'dat_dan_dung_muc_dich';
+  return '';
+}
+function hsZoneKind() { const c = hs.c; if (c.dd !== 'kcn' && c.dd !== 'kcn_ht') return ''; return /kinh tế|^KKT/i.test(hsV(hs.da.khu)) ? 'kkt' : 'kcn'; }
+function hsIncentive() {
+  const keys = ['communeQuery', 'zone', 'nganh', 'landMethod', 'xaHoiHoa', 'datTMDV', 'bds', 'inKCN'];
+  const saved = {}; keys.forEach(k => { saved[k] = wizardState[k]; });
+  try {
+    wizardState.communeQuery = hsV(hs.da.xa); wizardState.zone = hsZoneKind(); wizardState.inKCN = !!wizardState.zone;
+    wizardState.nganh = new Set(hsV(hs.da.nganhUd) ? [hs.da.nganhUd] : []);
+    wizardState.landMethod = hsLandMethod(hs.c); wizardState.xaHoiHoa = !!hs.da.xhh; wizardState.datTMDV = false; wizardState.bds = false;
+    return computeIncentive();
+  } finally { keys.forEach(k => { wizardState[k] = saved[k]; }); }
+}
+function hsUdSuggest() {
+  const inc = hsIncentive(); if (!inc.ready) return null;
+  const strip = v => String(v).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const x = hsV(hs.da.xa), cat = x ? zoneCommuneCat(x) : '';
+  const n = NGANH_UUDAI_LIST.find(z => z.k === hs.da.nganhUd);
+  const extra = [cat ? `Quyết định 1717/QĐ-UBND tỉnh Đồng Tháp (${x} — địa bàn ${cat === 'dbkk' ? 'đặc biệt khó khăn' : 'khó khăn'})` : '', n ? `mục ${n.k} Phụ lục II Nghị định 96/2026/NĐ-CP` : ''].filter(Boolean).join('; ');
+  const out = { rows: inc.rows };
+  inc.rows.forEach(r => {
+    const v = strip(r.value), cs = r.ref + (extra ? '; ' + extra : '') + '.';
+    if (/^Thuế TNDN/.test(r.label)) { out.tndn = 'Đề nghị áp dụng: ' + v + '.'; out.tndnCS = cs; }
+    else if (/^Tiền (thuê|sử dụng) đất/.test(r.label)) { out.dat = 'Đề nghị áp dụng: ' + v + '.'; out.datCS = cs; }
+    else if (/^Thuế nhập khẩu/.test(r.label)) { out.nk = 'Đề nghị áp dụng: ' + v + '.'; out.nkCS = cs; }
+  });
+  return out;
+}
+// bản tiếng Anh của các dòng gói ưu đãi (chỉ để hiển thị)
+const HS_INC_LABEL_EN = { 'Thuế TNDN': 'Corporate income tax (CIT)', 'Tiền thuê đất': 'Land rent', 'Tiền sử dụng đất, tiền thuê đất': 'Land use levy and land rent', 'Tiền thuê đất (dự án xã hội hóa)': 'Land rent (socialised project)', 'Thuế nhập khẩu': 'Import duty', 'Ưu đãi': 'Incentives' };
+function hsIncValueEn(v) {
+  let s = String(v).replace(/<[^>]+>/g, '');
+  const iz = / \(dự án trong KCN\/CCN:[^)]*\)/.test(s); s = s.replace(/ \(dự án trong KCN\/CCN:[^)]*\)/, '');
+  const yrs = t => t.replace(/toàn bộ thời gian thuê/, 'the entire lease term').replace(/(\d+) năm/, '$1 years');
+  const AGRI = 'subject to Points b1 and b2, Clause 1, Article 4, Decree No. 320/2025 (agricultural or aquatic raw materials at least 30% of production costs; raw or only primarily processed inputs; products not subject to special consumption tax) and separate accounting of this income';
+  const T = [
+    [/^Miễn thuế TNDN đối với thu nhập từ chế biến/, () => `CIT exemption for income from processing agricultural and aquatic products in an extremely disadvantaged area, ${AGRI}`],
+    [/^Thuế suất 10% trong suốt thời gian hoạt động/, () => `10% CIT rate for the whole operating period for income from processing agricultural and aquatic products in a disadvantaged area, ${AGRI}`],
+    [/^Thuế suất 15% trong suốt thời gian hoạt động/, () => `15% CIT rate for the whole operating period for income from processing agricultural and aquatic products outside incentive areas, ${AGRI}`],
+    [/^Dự án trong KCN\/CCN hưởng ưu đãi thuế TNDN theo xã/, () => 'Projects in industrial parks or clusters receive CIT incentives according to the commune or ward where they are located (parks and clusters are not CIT incentive areas). Enter the commune or ward to determine the rate.'],
+    [/^Thuế suất 10% trong 15 năm; miễn 4 năm/, () => '10% CIT rate for 15 years; 4-year exemption and 50% reduction for the following 9 years (new investment projects)'],
+    [/^Thuế suất 17% trong 10 năm; miễn 2 năm, giảm 50% trong 4 năm tiếp theo — nếu ngành/, () => '17% CIT rate for 10 years; 2-year exemption and 50% reduction for the following 4 years — sectors under Points a–đ, Clause 2, Article 18, Decree No. 320/2025 (high technology, scientific research, key infrastructure…) receive 10% for 15 years with a 4-year exemption and 50% reduction for 9 years'],
+    [/^Thuế suất 17% trong 10 năm/, () => '17% CIT rate for 10 years; 2-year exemption and 50% reduction for the following 4 years'],
+    [/^Dự án ngành/, () => 'Incentivised sector outside CIT incentive areas: no area-based incentive; CIT incentives apply only if the sector is listed in Clause 2, Article 18, Decree No. 320/2025 — e.g. high technology and priority supporting industries (10% for 15 years); agricultural machinery, animal and aquatic feed (17% for 10 years); agricultural and aquatic processing (15% for the whole operating period); socialised education and health (10% for the whole operating period)'],
+    [/^Không có ưu đãi theo địa bàn, ngành/, () => 'No sector or area incentive — incentives may be considered for large capital or labour scale (Point c, Clause 1, Article 14, Law on Investment)'],
+    [/^Dự án không thuộc ngành ưu đãi, không thuộc địa bàn/, () => 'The project is neither in an incentivised sector nor in an incentivised area — no CIT or land rent exemption by sector or area (standard CIT rate 20%). Incentives may still be considered based on capital or labour scale (Article 19, Decree No. 96/2026).'],
+    [/^Thu nhập từ chuyển nhượng bất động sản/, () => 'Income from real estate transfers (selling houses or land plots) is generally not eligible for CIT incentives, except social housing — check the CIT Law 2025 and Decree No. 320/2025; other activities of the project are assessed separately'],
+    [/^Dự án nhà ở xã hội/, () => 'Social housing projects are exempted or reduced under land and housing law; Đồng Tháp also supports 50% of technical infrastructure costs (up to VND 5 billion) and 100% of fees and charges (Resolution 43/2026/NQ-HĐND)'],
+    [/^Không được miễn, giảm/, () => 'No exemption or reduction — sector or area exemptions exclude land for commercial housing, trade and services'],
+    [/^Thuê lại đất của doanh nghiệp hạ tầng KCN/, () => 'Land sub-leased from the industrial park developer — rent as agreed in the contract; State land rent exemptions do not apply'],
+    [/^Đất nhận chuyển nhượng/, () => 'Land acquired or leased from households — State land rent exemptions apply only where the State leases the land'],
+    [/^Miễn (.+?), tính sau thời gian miễn trong xây dựng cơ bản/, m => `Exemption for ${yrs(m[1])} after the construction-period exemption; non-profit projects: full exemption`],
+    [/^Miễn (\d+ năm) \(ngành (đặc biệt ưu đãi|ưu đãi)/, m => `Exemption for ${yrs(m[1])} (${m[2] === 'ưu đãi' ? 'incentivised' : 'specially incentivised'} sector outside incentive areas; land leased directly from the State)`],
+    [/^Miễn (.+?) \(thuê đất trực tiếp của Nhà nước\)/, m => `Exemption for ${yrs(m[1])} (land leased directly from the State)`],
+    [/^Miễn thuế nhập khẩu hàng hóa tạo tài sản cố định/, () => 'Import duty exemption for goods forming fixed assets (machinery, equipment and materials not yet produced domestically)' + (/5 năm/.test(s) ? '; import duty exemption for raw materials, supplies and components for 5 years from the start of production (if eligible)' : '')]
+  ];
+  for (const [re, f] of T) { const m = s.match(re); if (m) return f(m) + (iz ? ' (for projects in industrial parks or clusters, CIT follows the commune where the project is located — Clause 3, Article 18, Decree No. 320/2025 as amended by Decree No. 441/2026)' : ''); }
+  return s;
+}
+
+/* ---- Hiệu quả tài chính sơ bộ (cùng công thức với tab Sơ đồ tra cứu nhanh) ---- */
+function hsFin() {
+  const d = hs.da, num = v => { const x = Number(String(v == null ? '' : v).replace(',', '.')); return isFinite(x) ? x : NaN; };
+  const von = hsNum(d.tongVon), dt = hsNum(d.fDoanhThu), cp = hsNum(d.fChiPhi), n = num(d.fNam);
+  const r = hsV(d.fChietKhau) ? num(d.fChietKhau) : 10, ts = hsV(d.fThue) ? num(d.fThue) : 20;
+  if (!(von > 0) || !(n > 0) || !isFinite(dt) || !isFinite(cp) || !isFinite(r) || !isFinite(ts)) return null;
+  const lntt = dt - cp, thue = Math.max(0, lntt) * ts / 100, cf = lntt - thue, rate = r / 100;
+  return { von, dt, cp, n, r, ts, cf, thue, npv: calcNPV(rate, von, cf, n), irr: calcIRR(von, cf, n), pb: cf > 0 ? von / cf : null };
+}
+const hsTy = v => (v / 1e9).toLocaleString(hsEn() ? 'en-US' : 'vi-VN', { maximumFractionDigits: 1 }) + HT(' tỷ đồng', ' billion VND');
+const hsPct = v => v.toLocaleString(hsEn() ? 'en-US' : 'vi-VN', { maximumFractionDigits: 1 }) + '%';
+function hsFinText(f) {
+  if (!f) return '';
+  return HT(`Giả định doanh thu bình quân ${hsTy(f.dt)}/năm, chi phí hoạt động bình quân ${hsTy(f.cp)}/năm, thời gian tính toán ${f.n} năm, thuế suất thuế TNDN ${hsPct(f.ts)}, tỷ lệ chiết khấu ${hsPct(f.r)}/năm, tổng vốn đầu tư ${hsTy(f.von)}: dòng tiền ròng khoảng ${hsTy(f.cf)}/năm; NPV khoảng ${hsTy(f.npv)}; IRR ${f.irr !== null ? 'khoảng ' + hsPct(f.irr * 100) : 'không xác định (dòng tiền ròng không dương)'}; thời gian hoàn vốn ${f.pb !== null ? 'khoảng ' + f.pb.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' năm' : 'không xác định'} (tính sơ bộ với giả định dòng tiền đều hằng năm).`,
+    `Assuming average revenue of ${hsTy(f.dt)}/year, average operating costs of ${hsTy(f.cp)}/year, a ${f.n}-year horizon, a CIT rate of ${hsPct(f.ts)}, a discount rate of ${hsPct(f.r)}/year and total investment of ${hsTy(f.von)}: net cash flow about ${hsTy(f.cf)}/year; NPV about ${hsTy(f.npv)}; IRR ${f.irr !== null ? 'about ' + hsPct(f.irr * 100) : 'undetermined (net cash flow not positive)'}; payback ${f.pb !== null ? 'about ' + f.pb.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' years' : 'undetermined'} (preliminary estimate assuming even annual cash flows).`);
 }
 
 /* ---- Đọc, ghi file ZIP (docx) ngay trên trình duyệt ---- */
@@ -6637,6 +6793,10 @@ function hsDocKit(xml) {
   return { doc, body, kids, txt, find, starts, removeRange, removeWhere, paraStarts, stripFootRefs, dropHeaderAndFootnotes, fillLabels, fillMoneyP, fillTable, tableAfter, tableWith, xml: () => new XMLSerializer().serializeToString(doc) };
 }
 const hsPerson = o => [['Họ tên', o.hoten], ['Giới tính', o.gt], ['Ngày sinh', o.ns], ['Quốc tịch', o.qt], ['Chức danh', o.cd], ['Mã số định danh cá nhân', o.mdd], ['Địa chỉ liên hệ', o.dc], ['Điện thoại', o.dt], ['Email', o.email]];
+function hsFillPerson(k, el, t, o, nn) {
+  if ((nn || hsIsForeignQt(o.qt)) && t.startsWith('Mã số định danh cá nhân')) { hsSetP(el, 'Số hộ chiếu: ' + (hsV(o.mdd) || '……………………')); return; }
+  k.fillLabels(el, hsPerson(o));
+}
 const hsOrgMap = o => [['Tên doanh nghiệp/tổ chức', o.ten], ['Loại hình tổ chức kinh tế', o.loai], ['Địa chỉ trụ sở', o.dc], ['Mã số thuế', o.so], ['Điện thoại', o.dt], ['Email', o.email], ['Website (nếu có)', o.web]];
 function hsGopRows() {
   const rows = (hs.tk.gop || []).filter(r => hsV(r.ten));
@@ -6686,8 +6846,8 @@ function hsFill111(k) {
     else if (t.startsWith('4. Thông tin về tổ chức kinh tế dự kiến')) ctx = 'tk';
     else if (t.startsWith('II. THÔNG TIN VỀ TỔ CHỨC KINH TẾ')) ctx = 'tk2';
     else if (t.startsWith('III. THÔNG TIN VỀ DỰ ÁN')) ctx = 'da';
-    if (ctx === 'cn') k.fillLabels(el, hsPerson(hs.cn));
-    if (ctx === 'dd') k.fillLabels(el, hsPerson(hs.dd));
+    if (ctx === 'cn') hsFillPerson(k, el, t, hs.cn, hs.c.nd === 'nn');
+    if (ctx === 'dd') hsFillPerson(k, el, t, hs.dd, false);
     if (ctx === 'tc') {
       if (t.includes('(Tài liệu về tư cách pháp lý của tổ chức)')) { const o = hs.ndt; hsSetP(el, `${hsV(o.gtpl) || '………………'} số: ${hsV(o.so) || '…………'}; ngày cấp: ${hsV(o.ngay) || '…………'}; Cơ quan cấp: ${hsV(o.cq) || '…………'}`); }
       else k.fillLabels(el, hsOrgMap(Object.assign({}, hs.ndt, { so: '' })));
@@ -6794,18 +6954,20 @@ function hsFill113(k) {
   after('a) Lao động:', [[ld ? 'Dự kiến sử dụng ' + ld + '. ' : ''], ...(hsV(d.ldText) ? [[hsV(d.ldText)]] : HS_TODO('Trình độ chuyên môn, kế hoạch đào tạo; lao động nước ngoài theo từng giai đoạn'))]);
   after('- Đề xuất nhu cầu sử dụng hạ tầng', [[[hsV(d.nuoc) && `Nước cấp: ${hsV(d.nuoc)} m3/ngày.đêm`, hsV(d.nuocThai) && `nước thải: ${hsV(d.nuocThai)} m3/ngày.đêm`, hsV(d.dien) && `cấp điện: ${hsV(d.dien)} kVA`].filter(Boolean).join('; ') + (hsV(d.nuoc) || hsV(d.dien) ? '. ' : '')], ...(hsV(d.nuoc) || hsV(d.dien) ? [] : HS_TODO('Nhu cầu nước, điện, viễn thông cho 3 năm đầu và giai đoạn ổn định'))]);
   after('- Đánh giá sự phù hợp về nhu cầu sử dụng hạ tầng', hsOr(d.haTangPH, 'Đánh giá sự phù hợp với khả năng cung cấp hạ tầng của khu'));
-  after('- Tính toán, phân tích các chỉ tiêu kinh tế', hsOr(d.kinhTe, 'Bảng dòng tiền, doanh thu, lợi nhuận; IRR, NPV, thời gian hoàn vốn'));
+  const fin = hsFin();
+  after('- Tính toán, phân tích các chỉ tiêu kinh tế', hsV(d.kinhTe) ? [[hsV(d.kinhTe)]] : fin ? [[hsFinText(fin) + ' '], ...HS_TODO('Đính kèm bảng dòng tiền chi tiết theo từng năm')] : HS_TODO('Bảng dòng tiền, doanh thu, lợi nhuận; IRR, NPV, thời gian hoàn vốn'));
   const t5 = k.tableWith('Nội dung về hiệu quả kinh tế - xã hội');
   if (t5) Array.from(t5.children).filter(n => n.localName === 'tr').forEach(tr => {
     const tcs = Array.from(tr.children).filter(n => n.localName === 'tc'); const key = hsT(tcs[0] || tr).trim();
-    const v = { '1.1': ld ? `Khoảng ${[hsV(d.ldVN), hsV(d.ldNN)].filter(Boolean).map(Number).reduce((a, b) => a + (b || 0), 0)} việc làm` + (hsV(d.viecLam) ? `; ${hsV(d.viecLam)}` : '') : hsV(d.viecLam), '1.2': hsV(d.thue), '2.3': hsV(d.daoTao) }[key];
+    const v = { '1.1': ld ? `Khoảng ${[hsV(d.ldVN), hsV(d.ldNN)].filter(Boolean).map(Number).reduce((a, b) => a + (b || 0), 0)} việc làm` + (hsV(d.viecLam) ? `; ${hsV(d.viecLam)}` : '') : hsV(d.viecLam), '1.2': hsV(d.thue) || (fin && fin.thue > 0 ? `Thuế TNDN khoảng ${hsTy(fin.thue)}/năm (ước tính với thuế suất ${hsPct(fin.ts)}, chưa gồm các khoản thuế, phí khác)` : ''), '2.3': hsV(d.daoTao) }[key];
     if (v && tcs[2]) { const p = tcs[2].getElementsByTagNameNS(HS_W, 'p')[0]; if (p) hsSetP(p, v); }
   });
   after('6. Đánh giá về sự phù hợp của dự án với các quy hoạch', hsOr(d.quyHoach, 'Sự phù hợp với Quy hoạch tỉnh (QĐ 1410/QĐ-UBND), quy hoạch xây dựng, quy hoạch sử dụng đất'));
   const i7 = k.find(k.starts('7. Đánh giá sơ bộ tác động môi trường'));
   if (c.tt !== 'dacbiet') { const a = k.find(k.starts('Đối với dự án thực hiện theo thủ tục đầu tư đặc biệt')), b = k.find(k.starts('8. Giải trình việc đáp ứng điều kiện tiếp cận thị trường')); if (a >= 0 && b > a) k.removeRange(a, b); }
   if (i7 >= 0) after('7. Đánh giá sơ bộ tác động môi trường', hsOr(d.moiTruong, c.tt === 'dacbiet' ? 'Nhận dạng, dự báo tác động môi trường và biện pháp giảm thiểu (theo 3 gạch đầu dòng dưới đây)' : 'Đánh giá sơ bộ tác động môi trường (nếu có)'));
-  after('8. Giải trình việc đáp ứng điều kiện tiếp cận thị trường', c.nd === 'nn' ? hsOr(d.tiepCan, 'Ngành nghề không thuộc Danh mục hạn chế tiếp cận thị trường; điều kiện áp dụng (nếu có)') : [['Không áp dụng (nhà đầu tư trong nước).']]);
+  const tcAuto = () => { const nn = (d.mt || []).filter(r => hsV(r.mt)).map(r => r.mt + (hsV(r.vsic) ? ` (mã VSIC ${hsV(r.vsic)})` : '')).join('; '); return [[`Ngành, nghề thực hiện dự án: ${nn || '……'}. Nhà đầu tư đã đối chiếu các ngành, nghề trên với Danh mục ngành, nghề hạn chế tiếp cận thị trường đối với nhà đầu tư nước ngoài do Chính phủ công bố theo khoản 2 Điều 8 Luật Đầu tư số 143/2025/QH15: `], ...HS_TODO('Kết luận: không thuộc Danh mục; hoặc thuộc nhóm tiếp cận thị trường có điều kiện và nêu các điều kiện đã đáp ứng (tỷ lệ sở hữu, hình thức đầu tư, phạm vi hoạt động, đối tác Việt Nam…)')]; };
+  after('8. Giải trình việc đáp ứng điều kiện tiếp cận thị trường', c.nd === 'nn' ? (hsV(d.tiepCan) ? [[hsV(d.tiepCan)]] : tcAuto()) : [['Không áp dụng (nhà đầu tư trong nước).']]);
   const i9 = k.find(k.starts('9. Đối với dự án đầu tư xây dựng')), i10 = k.find(k.starts('10. Nội dung giải trình về công nghệ'));
   if (i9 >= 0 && i10 > i9) {
     if (c.xd !== 'co') { k.removeRange(i9 + 1, i10); hsInsertAfter(k.kids()[i9], 'Không áp dụng (dự án không đầu tư xây dựng).', { left: true }); }
@@ -6818,13 +6980,15 @@ function hsFill113(k) {
   }
   after('11. Giải trình về việc đáp ứng điều kiện về suất đầu tư', c.tt === 'ctdt' && c.nd === 'tn' ? [['Không áp dụng.']] : hsOr(d.suatDT, 'Đáp ứng suất đầu tư, lao động do UBND tỉnh quy định (nếu có)'));
   // III. ưu đãi
-  const ud = (head, val, cs) => {
+  const sg = hsUdSuggest() || {};
+  const ud = (head, val, cs, sv, scs) => {
     const p = P(head); if (!p) return; const sib = p.nextElementSibling; const nx = sib && sib.localName === 'p' && hsT(sib).startsWith('Cơ sở pháp lý') ? sib : null;
+    if (!hsV(val) && sv) { hsInsertAfter(p, [[sv + ' (gợi ý tự động theo địa bàn, ngành nghề đã nhập — kiểm tra điều kiện trước khi nộp)', { hl: true }]], { left: true }); if (nx) hsInsertAfter(nx, [[scs || 'Tên văn bản, điều khoản áp dụng', { hl: true }]], { left: true }); return; }
     if (!hsV(val)) { hsInsertAfter(p, 'Không đề xuất.', { left: true }); if (nx) nx.parentNode.removeChild(nx); return; }
     hsInsertAfter(p, hsV(val), { left: true });
     if (nx) hsInsertAfter(nx, hsOr(cs, 'Tên văn bản, điều khoản áp dụng'), { left: true });
   };
-  ud('1. Ưu đãi về thuế thu nhập doanh nghiệp', u.tndn, u.tndnCS); ud('2. Ưu đãi về thuế nhập khẩu', u.nk, u.nkCS); ud('3. Ưu đãi về miễn, giảm tiền thuê đất', u.dat, u.datCS);
+  ud('1. Ưu đãi về thuế thu nhập doanh nghiệp', u.tndn, u.tndnCS, sg.tndn, sg.tndnCS); ud('2. Ưu đãi về thuế nhập khẩu', u.nk, u.nkCS, sg.nk, sg.nkCS); ud('3. Ưu đãi về miễn, giảm tiền thuê đất', u.dat, u.datCS, sg.dat, sg.datCS);
   ud('4. Ưu đãi khấu hao nhanh', u.khauhao); ud('5. Ưu đãi đầu tư đặc biệt', u.dacbiet); ud('6. Đề xuất hỗ trợ đầu tư', u.hotro);
 }
 
@@ -6848,8 +7012,8 @@ function hsFill115(k) {
   k.kids().forEach(el => {
     if (el.localName !== 'p') return; const t = k.txt(el);
     if (t.startsWith('1. Đối với nhà đầu tư là cá nhân')) ctx = 'cn'; else if (t.startsWith('2. Đối với nhà đầu tư là doanh nghiệp')) ctx = 'tc'; else if (t.startsWith('Thông tin về người đại diện')) ctx = 'dd'; else if (t.startsWith('II. NHÀ ĐẦU TƯ CAM KẾT')) ctx = '';
-    if (ctx === 'cn') k.fillLabels(el, hsPerson(hs.cn));
-    if (ctx === 'dd') k.fillLabels(el, hsPerson(hs.dd));
+    if (ctx === 'cn') hsFillPerson(k, el, t, hs.cn, hs.c.nd === 'nn');
+    if (ctx === 'dd') hsFillPerson(k, el, t, hs.dd, false);
     if (ctx === 'tc') { if (/Vốn điều lệ:/.test(t)) k.fillMoneyP(el, hs.ndt.von || hs.tk.von, true); else k.fillLabels(el, hsOrgMap(Object.assign({}, hs.ndt, { loai: hs.ndt.loai, so: hs.ndt.mst || hs.ndt.so }))); }
   });
   const tb = k.tableAfter('Tỷ lệ góp vốn điều lệ của từng nhà đầu tư'); if (tb) k.fillTable(tb, 2, hsGopRows());
@@ -6880,10 +7044,14 @@ function hsChecklistDocx() {
     body += para('I. THÀNH PHẦN HỒ SƠ', { b: true, before: 200 });
     body += table(['STT', 'Thành phần hồ sơ', 'Cách chuẩn bị', 'Tình trạng', 'Căn cứ'], items.map((it, i) => [String(i + 1), it.t, it.how, ST[it.st], it.cs]), [600, 2700, 3000, 1500, 1700]);
   }
-  body += para(c.tt === 'khong' ? 'CÁC THỦ TỤC CẦN THỰC HIỆN' : 'II. CÁC THỦ TỤC TIẾP THEO', { b: true, before: 240 });
-  body += table(['STT', 'Thủ tục', 'Ghi chú'], next.map((n, i) => [String(i + 1), n.t, n.note]), [600, 3000, 5900]);
-  const miss = hsMissing();
-  if (miss.length) { body += para('III. THÔNG TIN CÒN THIẾU KHI TẠO HỒ SƠ', { b: true, before: 240 }); body += para(miss.join('; ') + '.'); }
+  const RN = ['I', 'II', 'III', 'IV', 'V', 'VI']; let sn = c.tt === 'khong' ? 0 : 1;
+  const pre = c.tt === 'khong' ? [] : next.filter(n => n.before), post = c.tt === 'khong' ? next : next.filter(n => !n.before);
+  if (pre.length) { body += para(RN[sn++] + '. VIỆC CẦN LÀM TRƯỚC KHI NỘP HỒ SƠ', { b: true, before: 240 }); body += table(['STT', 'Thủ tục', 'Ghi chú'], pre.map((n, i) => [String(i + 1), n.t, n.note]), [600, 3000, 5900]); }
+  body += para(RN[sn++] + '. ' + (c.tt === 'khong' ? 'CÁC THỦ TỤC CẦN THỰC HIỆN' : 'CÁC THỦ TỤC TIẾP THEO'), { b: true, before: 240 });
+  body += table(['STT', 'Thủ tục', 'Ghi chú'], post.map((n, i) => [String(i + 1), n.t, n.note]), [600, 3000, 5900]);
+  const miss = hsMissing(), warn = hsWarn();
+  if (miss.length) { body += para(RN[sn++] + '. THÔNG TIN CÒN THIẾU KHI TẠO HỒ SƠ', { b: true, before: 240 }); body += para(miss.join('; ') + '.'); }
+  if (warn.length) { body += para(RN[sn++] + '. THÔNG TIN CẦN KIỂM TRA LẠI', { b: true, before: 240 }); warn.forEach(w => { body += para('- ' + w.replace(/<[^>]+>/g, '')); }); }
   body += para('Lưu ý: các đoạn tô vàng trong Mẫu I.1.1, I.1.3 là nội dung nhà đầu tư cần bổ sung trước khi ký. Biểu mẫu theo Thông tư 55/2026/TT-BTC ngày 15/5/2026 của Bộ Tài chính; thành phần hồ sơ theo Nghị định 96/2026/NĐ-CP.', { i: true, sz: 20, before: 240 });
   const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="${HS_W}"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1418" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
   const enc = new TextEncoder();
@@ -6906,12 +7074,12 @@ async function hsBuildForm(code, filler) {
 }
 function hsSlug(s) { return (normalizeVN(s || '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)) || 'du-an'; }
 function hsOutputs() {
-  const c = hs.c, o = [{ key: 'dm', name: '00-Danh-muc-ho-so.docx', label: 'Danh mục hồ sơ và các thủ tục tiếp theo', make: async () => hsChecklistDocx() }];
+  const c = hs.c, o = [{ key: 'dm', name: '00-Danh-muc-ho-so.docx', label: HT('Danh mục hồ sơ và các thủ tục tiếp theo', 'Dossier checklist and next procedures'), make: async () => hsChecklistDocx() }];
   if (c.tt === 'ctdt' || c.tt === 'irc' || c.tt === 'dacbiet') {
-    o.push({ key: '111', name: '01-Mau-I.1.1-Van-ban-de-nghi.docx', label: 'Mẫu I.1.1 — Văn bản đề nghị ' + (c.tt === 'ctdt' ? 'thực hiện dự án đầu tư' : 'cấp Giấy chứng nhận đăng ký đầu tư'), make: () => hsBuildForm('I.1.1', hsFill111) });
-    o.push({ key: '113', name: '02-Mau-I.1.3-De-xuat-du-an.docx', label: 'Mẫu I.1.3 — Đề xuất dự án đầu tư', make: () => hsBuildForm('I.1.3', hsFill113) });
+    o.push({ key: '111', name: '01-Mau-I.1.1-Van-ban-de-nghi.docx', label: HT('Mẫu I.1.1 — Văn bản đề nghị ' + (c.tt === 'ctdt' ? 'thực hiện dự án đầu tư' : 'cấp Giấy chứng nhận đăng ký đầu tư'), 'Form I.1.1 — Request for ' + (c.tt === 'ctdt' ? 'project implementation' : 'an IRC')), make: () => hsBuildForm('I.1.1', hsFill111) });
+    o.push({ key: '113', name: '02-Mau-I.1.3-De-xuat-du-an.docx', label: HT('Mẫu I.1.3 — Đề xuất dự án đầu tư', 'Form I.1.3 — Investment project proposal'), make: () => hsBuildForm('I.1.3', hsFill113) });
   }
-  if (c.tt === 'irc_sau') o.push({ key: '115', name: '01-Mau-I.1.5-De-nghi-cap-IRC.docx', label: 'Mẫu I.1.5 — Văn bản đề nghị cấp Giấy chứng nhận đăng ký đầu tư', make: () => hsBuildForm('I.1.5', hsFill115) });
+  if (c.tt === 'irc_sau') o.push({ key: '115', name: '01-Mau-I.1.5-De-nghi-cap-IRC.docx', label: HT('Mẫu I.1.5 — Văn bản đề nghị cấp Giấy chứng nhận đăng ký đầu tư', 'Form I.1.5 — Request for an IRC'), make: () => hsBuildForm('I.1.5', hsFill115) });
   return o;
 }
 function hsDownload(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
@@ -6922,213 +7090,286 @@ const HS_EXAMPLE = () => ({
   ndt: { ten: 'CÔNG TY CỔ PHẦN NÔNG SẢN VÍ DỤ', gtpl: 'Giấy chứng nhận đăng ký doanh nghiệp', so: '0123456789', ngay: '05/3/2020', cq: 'Sở Tài chính tỉnh Đồng Tháp', dc: 'Số 1, đường A, phường B, tỉnh Đồng Tháp', dt: '0277 000 0000', email: 'lienhe@vidu.vn', web: '', tyleNN: '0', loai: 'Công ty cổ phần', qt: 'Việt Nam' },
   cn: {}, dd: { hoten: 'NGUYỄN VĂN A', gt: 'Nam', ns: '01/01/1980', qt: 'Việt Nam', cd: 'Giám đốc', mdd: '087080000000', dc: 'Số 1, đường A, phường B, tỉnh Đồng Tháp', dt: '0900 000 000', email: 'a@vidu.vn' },
   tk: { loai: 'Công ty trách nhiệm hữu hạn một thành viên', gop: [] },
-  da: { ten: 'Nhà máy chế biến trái cây sấy Ví Dụ', diadiem: 'Xã Ví Dụ, tỉnh Đồng Tháp', xa: '', mt: [{ mt: 'Chế biến và bảo quản rau quả', vsic: '1030', cpc: '' }], dtDat: '2 ha', dtMN: '', dtXuong: '8.000 m2', dtMB: '2 ha', congsuat: '5.000 tấn sản phẩm/năm', sanpham: 'Trái cây sấy, nước ép trái cây', xdDT: '9.000 m2', xdSan: '10.000 m2', xdTang: '1–2 tầng', xdCao: '12 m', xdMD: '45%', xdHS: '0,5 lần', tongVon: '120000000000', vonGop: '30000000000', tyGia: '', ngayTG: '', nguonTG: '', ptGop: 'Tiền mặt', tdGop: 'Góp đủ trong 12 tháng kể từ ngày được chấp thuận chủ trương', vayTN: '90.000.000.000 đồng, vay tổ chức tín dụng trong nước, giải ngân theo tiến độ xây dựng', vayNN: '', vayCD: '', vayKhac: '', loiNhuan: '', thoiHan: '50 năm kể từ ngày được chấp thuận chủ trương đầu tư', khoiCong: 'Quý III/2027', vanHanh: 'Quý IV/2028', ldVN: '150', ldNN: '', nuoc: '200', nuocThai: '160', dien: '1.500', phcs: 'có', phqh: 'có', ditich: 'không', hanche: 'không', phanky: 'Dự án không phân kỳ đầu tư, không phân chia dự án thành phần.', thanhPhan: 'Dự án không phân chia dự án thành phần.' },
+  da: { ten: 'Nhà máy chế biến trái cây sấy Ví Dụ', diadiem: 'Xã Ví Dụ, tỉnh Đồng Tháp', xa: '', mt: [{ mt: 'Chế biến và bảo quản rau quả', vsic: '1030', cpc: '' }], dtDat: '2 ha', dtMN: '', dtXuong: '8.000 m2', dtMB: '2 ha', congsuat: '5.000 tấn sản phẩm/năm', sanpham: 'Trái cây sấy, nước ép trái cây', xdDT: '9.000 m2', xdSan: '10.000 m2', xdTang: '1–2 tầng', xdCao: '12 m', xdMD: '45%', xdHS: '0,5 lần', tongVon: '120000000000', vonGop: '30000000000', tyGia: '', ngayTG: '', nguonTG: '', ptGop: 'Tiền mặt', tdGop: 'Góp đủ trong 12 tháng kể từ ngày được chấp thuận chủ trương', vayTN: '90.000.000.000 đồng, vay tổ chức tín dụng trong nước, giải ngân theo tiến độ xây dựng', vayNN: '', vayCD: '', vayKhac: '', loiNhuan: '', thoiHan: '50 năm kể từ ngày được chấp thuận chủ trương đầu tư', khoiCong: 'Quý III/2027', vanHanh: 'Quý IV/2028', ldVN: '150', ldNN: '', nganhUd: 'A.II.2', fDoanhThu: '90000000000', fChiPhi: '70000000000', fNam: '20', fChietKhau: '10', fThue: '20', nuoc: '200', nuocThai: '160', dien: '1.500', phcs: 'có', phqh: 'có', ditich: 'không', hanche: 'không', phanky: 'Dự án không phân kỳ đầu tư, không phân chia dự án thành phần.', thanhPhan: 'Dự án không phân chia dự án thành phần.' },
   ud: { tndn: '', dat: '' }
 });
 function hsField(path, label, o = {}) {
   const v = hsGet(path); const id = 'hs-' + path.replace(/\./g, '-');
   const input = o.type === 'area' ? `<textarea id="${id}" class="hb-input hs-area" data-hs="${path}" rows="${o.rows || 3}" placeholder="${hsEsc(o.ph || '')}">${hsEsc(v)}</textarea>`
-    : o.opts ? `<select id="${id}" class="hb-input" data-hs="${path}">${o.opts.map(([val, l]) => `<option value="${hsEsc(val)}" ${String(v) === String(val) ? 'selected' : ''}>${hsEsc(l)}</option>`).join('')}</select>`
-    : `<input id="${id}" class="hb-input" data-hs="${path}" value="${hsEsc(v)}" placeholder="${hsEsc(o.ph || '')}" ${o.num ? 'inputmode="numeric"' : ''} autocomplete="off" />`;
-  return `<label class="hs-f${o.wide ? ' hs-wide' : ''}" for="${id}"><span>${label}${o.req ? ' <b class="hs-req">*</b>' : ''}</span>${input}${o.hint ? `<small class="hs-hint" ${o.num ? `data-hs-hint="${path}"` : ''}>${o.hint}</small>` : ''}</label>`;
+    : o.opts ? `<select id="${id}" class="hb-input" data-hs="${path}">${o.opts.map(([val, l]) => `<option value="${hsEsc(val)}" ${String(v == null ? '' : v) === String(val) ? 'selected' : ''}>${hsEsc(l)}</option>`).join('')}</select>`
+    : `<input id="${id}" class="hb-input" data-hs="${path}" value="${hsEsc(v)}" placeholder="${hsEsc(o.ph || '')}" ${o.num ? 'inputmode="decimal"' : ''} autocomplete="off" />`;
+  return `<label class="hs-f${o.wide ? ' hs-wide' : ''}" for="${id}"><span>${label}${o.req ? ' <b class="hs-req">*</b>' : ''}</span>${input}${o.hint ? `<small class="hs-hint" ${o.money ? `data-hs-hint="${path}"` : ''}>${o.hint}</small>` : ''}</label>`;
 }
-function hsMoneyHint(path) { const m = hsMoney(hsGet(path)); return m ? `${m.vndTxt} đồng${m.usdTxt ? ' ≈ ' + hsFmt(m.usd) + ' USD' : ''}` : 'Nhập số, ví dụ 120000000000'; }
+function hsMoneyHint(path) {
+  const m = hsMoney(hsGet(path));
+  if (!m) return HT('Nhập số, ví dụ 120000000000', 'Enter a number, e.g. 120000000000');
+  return hsEn() ? `${(m.vnd / 1e9).toLocaleString('en-US', { maximumFractionDigits: 3 })} billion VND${m.usdTxt ? ' ≈ ' + Math.round(m.usd).toLocaleString('en-US') + ' USD' : ''}` : `${m.vndTxt} đồng${m.usdTxt ? ' ≈ ' + hsFmt(m.usd) + ' USD' : ''}`;
+}
 function hsRadio(path, opts) { const v = hsGet(path); return `<div class="hs-switch" role="group">${opts.map(([val, l]) => `<button type="button" data-hs-set="${path}" data-hs-val="${val}" data-active="${String(v) === val}" aria-pressed="${String(v) === val}">${l}</button>`).join('')}</div>`; }
 function hsPersonFields(base, title, foreign) {
   return `<fieldset class="hs-set"><legend>${title}</legend><div class="hs-grid">
-    ${hsField(base + '.hoten', 'Họ tên', { req: true })}${hsField(base + '.gt', 'Giới tính', { opts: [['', '—'], ['Nam', 'Nam'], ['Nữ', 'Nữ']] })}
-    ${hsField(base + '.ns', 'Ngày sinh', { ph: 'dd/mm/yyyy' })}${hsField(base + '.qt', 'Quốc tịch', { ph: 'Việt Nam' })}
-    ${base === 'dd' ? hsField(base + '.cd', 'Chức danh', { ph: 'Giám đốc, Tổng giám đốc…' }) : ''}
-    ${hsField(base + '.mdd', foreign ? 'Số hộ chiếu' : 'Mã số định danh cá nhân', { ph: foreign ? 'Số hộ chiếu' : '12 số' })}
-    ${hsField(base + '.dc', 'Địa chỉ liên hệ', { wide: true })}${hsField(base + '.dt', 'Điện thoại')}${hsField(base + '.email', 'Email')}
-  </div><small class="hs-hint">Công dân Việt Nam chỉ cần họ tên, mã định danh, địa chỉ, điện thoại, email; người nước ngoài ghi thêm ngày sinh, quốc tịch, giới tính và số hộ chiếu (chú thích 2 Mẫu I.1.1).</small></fieldset>`;
+    ${hsField(base + '.hoten', HT('Họ tên', 'Full name'), { req: true })}${hsField(base + '.gt', HT('Giới tính', 'Sex'), { opts: [['', '—'], ['Nam', HT('Nam', 'Male')], ['Nữ', HT('Nữ', 'Female')]] })}
+    ${hsField(base + '.ns', HT('Ngày sinh', 'Date of birth'), { ph: 'dd/mm/yyyy' })}${hsField(base + '.qt', HT('Quốc tịch', 'Nationality'), { ph: HT('Việt Nam', 'e.g. Hàn Quốc (Korea)') })}
+    ${base === 'dd' ? hsField(base + '.cd', HT('Chức danh', 'Position'), { ph: HT('Giám đốc, Tổng giám đốc…', 'Giám đốc (Director)…') }) : ''}
+    ${hsField(base + '.mdd', foreign ? HT('Số hộ chiếu', 'Passport number') : HT('Mã số định danh cá nhân', 'Personal identification number'), { ph: foreign ? HT('Số hộ chiếu', 'Passport number') : HT('12 số', '12 digits') })}
+    ${hsField(base + '.dc', HT('Địa chỉ liên hệ', 'Contact address'), { wide: true })}${hsField(base + '.dt', HT('Điện thoại', 'Phone'))}${hsField(base + '.email', 'Email')}
+  </div><small class="hs-hint">${HT('Công dân Việt Nam chỉ cần họ tên, mã định danh, địa chỉ, điện thoại, email; người nước ngoài ghi thêm ngày sinh, quốc tịch, giới tính và số hộ chiếu (chú thích 2 Mẫu I.1.1). Ô định danh tự đổi thành “Số hộ chiếu” khi quốc tịch không phải Việt Nam.', 'Vietnamese citizens only need name, ID number, address, phone and email; foreign nationals also give date of birth, nationality, sex and passport number (note 2, Form I.1.1). The ID field switches to “Passport number” when the nationality is not Vietnamese.')}</small></fieldset>`;
 }
+let hsFlash = '';
+function hsRoot() { return hsEn() ? document.getElementById('enHoso') : document.getElementById('hosoView'); }
 function renderHoso() {
-  const el = document.getElementById('hosoView'); if (!el) return;
-  const c = hs.c, gy = hsGoiY(c), isNN = c.nd === 'nn';
+  const el = hsRoot(); if (!el) return;
+  const other = hsEn() ? document.getElementById('hosoView') : document.getElementById('enHoso'); if (other) other.innerHTML = '';
+  hsNormalize();
+  const c = hs.c, gy = hsGoiY(c), isNN = c.nd === 'nn', en = hsEn();
   const needTK = (isNN && c.tckt === 'moi') || (!isNN && c.tcktMoi) || hsDungTCKT();
-  const showNdt = true;
   const communes = INCENTIVE_DATA.flatMap(g => g.communes);
-  const zones = DT_ZONES.filter(z => z.t === 'KCN' || z.t === 'CCN').map(z => z.n);
+  const zones = DT_ZONES.filter(z => z.t === 'KCN' || z.t === 'CCN' || z.t === 'KKT').map(z => z.n);
+  const lcFree = hsLcFree(c);
+  const flash = hsFlash; hsFlash = '';
   el.innerHTML = `
   <div class="hs-wrap">
     <div class="hs-main">
-      <header class="hb-head"><h2>Lập bộ hồ sơ dự án đầu tư</h2>
-        <p>Nhập thông tin dự án một lần — trang tự điền vào <b>mẫu gốc của Thông tư 55/2026/TT-BTC</b> (Mẫu I.1.1, I.1.3, I.1.5) và lập <b>danh mục hồ sơ</b> theo đúng trường hợp của dự án, tải về trọn bộ dạng file Word.</p>
-        <div class="note">Thông tin chỉ được xử lý và lưu trên trình duyệt của máy này (không gửi đi đâu). Bộ hồ sơ là bản soạn sẵn để nhà đầu tư kiểm tra, hoàn thiện các đoạn <mark>tô vàng</mark>, ký và đóng dấu; không thay thế hướng dẫn của cơ quan tiếp nhận.</div>
-        <div class="hs-tools"><button type="button" class="hb-reset" data-hs-act="example">Điền dữ liệu ví dụ</button><button type="button" class="hb-reset" data-hs-act="export">Lưu dữ liệu ra file</button><label class="hb-reset hs-file">Mở file dữ liệu<input type="file" accept=".json,application/json" data-hs-act="import" hidden /></label><button type="button" class="hb-reset" data-hs-act="clear">Xóa, làm lại</button></div>
+      <header class="hb-head"><h2>${HT('Lập bộ hồ sơ dự án đầu tư', 'Investment Dossier Builder')}</h2>
+        <p>${HT('Nhập thông tin dự án một lần — trang tự điền vào <b>mẫu gốc của Thông tư 55/2026/TT-BTC</b> (Mẫu I.1.1, I.1.3, I.1.5) và lập <b>danh mục hồ sơ</b> theo đúng trường hợp của dự án, tải về trọn bộ dạng file Word.', 'Enter your project details once — the tool fills in the <b>official forms of Circular No. 55/2026/TT-BTC</b> (Forms I.1.1, I.1.3, I.1.5) and builds a <b>dossier checklist</b> for your case, downloadable as Word files.')}</p>
+        ${en ? '<div class="note"><b>Language:</b> the forms are filed in Vietnamese, so the generated documents are in Vietnamese. Type names, addresses and project details as they should appear in the dossier (in Vietnamese where possible). Explanations on this page are in English.</div>' : ''}
+        <div class="note">${HT('Thông tin chỉ được xử lý và lưu trên trình duyệt của máy này (không gửi đi đâu). Bộ hồ sơ là bản soạn sẵn để nhà đầu tư kiểm tra, hoàn thiện các đoạn <mark>tô vàng</mark>, ký và đóng dấu; không thay thế hướng dẫn của cơ quan tiếp nhận.', 'Your data is processed and stored only in this browser (nothing is sent anywhere). The dossier is a draft for you to check, complete the <mark>highlighted</mark> passages, sign and seal; it does not replace guidance from the receiving authority.')}</div>
+        ${flash ? `<div class="note hs-ud">${flash}</div>` : ''}
+        <div class="hs-tools"><button type="button" class="hb-reset" data-hs-act="example">${HT('Điền dữ liệu ví dụ', 'Fill in sample data')}</button><button type="button" class="hb-reset" data-hs-act="export">${HT('Lưu dữ liệu ra file', 'Save data to file')}</button><label class="hb-reset hs-file">${HT('Mở file dữ liệu', 'Open data file')}<input type="file" accept=".json,application/json" data-hs-act="import" hidden /></label><button type="button" class="hb-reset" data-hs-act="clear">${HT('Xóa, làm lại', 'Clear and start over')}</button></div>
       </header>
 
-      <section class="hs-sec"><h3><span class="hb-num">1</span> Trường hợp của dự án</h3>
-        <div class="hs-q"><span>Nhà đầu tư</span>${hsRadio('c.nd', [['tn', 'Trong nước'], ['nn', 'Nước ngoài (hoặc trên 50% vốn nước ngoài)']])}</div>
-        <div class="hs-q"><span>Loại nhà đầu tư</span>${hsRadio('c.loai', [['tc', 'Doanh nghiệp, tổ chức'], ['cn', 'Cá nhân']])}</div>
-        <div class="hs-q"><span>Địa điểm</span>${hsRadio('c.dd', [['ngoai', 'Ngoài KCN (kể cả CCN)'], ['kcn', 'Trong KCN, khu kinh tế'], ['kcn_ht', 'Đầu tư hạ tầng KCN']])}</div>
-        <div class="hs-q"><span>Đất thực hiện dự án</span>${hsRadio('c.dat', [['giao', 'Nhà nước giao, cho thuê'], ['thoathuan', 'Tự thỏa thuận với người dân'], ['dangco', 'Đã có quyền sử dụng đất'], ['thuelai', 'Thuê lại đất, nhà xưởng']])}</div>
-        <div class="hs-q"><span>Xây dựng công trình</span>${hsRadio('c.xd', [['co', 'Có'], ['khong', 'Không']])}</div>
-        ${isNN ? `<div class="hs-q"><span>Tổ chức kinh tế thực hiện dự án</span>${hsRadio('c.tckt', [['moi', 'Chưa thành lập — xin IRC trước'], ['co', 'Đã thành lập (có ERC) trước']])}</div>` : `<label class="hb-only"><input type="checkbox" data-hs-chk="c.tcktMoi" ${c.tcktMoi ? 'checked' : ''}/> Thành lập tổ chức kinh tế mới để thực hiện dự án</label>`}
-        <div class="hs-q"><span>Thủ tục cần làm</span>${hsRadio('c.tt', [['ctdt', 'Chấp thuận chủ trương'], ['irc', 'Cấp IRC'], ...(c.dd === 'kcn' && isNN ? [['dacbiet', 'Thủ tục đầu tư đặc biệt']] : []), ['irc_sau', 'Cấp IRC sau khi có chủ trương, trúng đấu giá/thầu'], ...(isNN ? [] : [['khong', 'Không cần thủ tục đầu tư']])])}</div>
-        <div class="note hs-goiy"><b>Gợi ý:</b> ${HS_TT[gy.tt]}. ${gy.why}${gy.tt !== c.tt ? ` <button type="button" class="timeline-step-link" data-hs-set="c.tt" data-hs-val="${gy.tt}">Chọn theo gợi ý</button>` : ''}</div>
-        ${c.tt === 'ctdt' ? `<div class="hs-q"><span>Hình thức lựa chọn nhà đầu tư</span>${hsRadio('c.lcndt', [['dongthoi', 'Chấp thuận đồng thời nhà đầu tư'], ['daugia', 'Đấu giá quyền sử dụng đất'], ['dauthau', 'Đấu thầu lựa chọn nhà đầu tư']])}</div>` : ''}
-        ${c.tt === 'irc_sau' ? `<div class="hs-q"><span>Căn cứ</span>${hsRadio('c.lcndt', [['daugia', 'Chủ trương + trúng đấu giá'], ['dauthau', 'Chủ trương + trúng thầu'], ['cnndt', 'Quyết định chấp thuận nhà đầu tư']])}</div>` : ''}
-        ${c.tt === 'khong' ? '' : `<label class="hb-only"><input type="checkbox" data-hs-chk="c.congNghe" ${c.congNghe ? 'checked' : ''}/> Dự án thuộc diện thẩm định, lấy ý kiến về công nghệ</label>`}
+      <section class="hs-sec"><h3><span class="hb-num">1</span> ${HT('Trường hợp của dự án', 'Your case')}</h3>
+        <div class="hs-q"><span>${HT('Nhà đầu tư', 'Investor')}</span>${hsRadio('c.nd', [['tn', HT('Trong nước', 'Domestic')], ['nn', HT('Nước ngoài (hoặc trên 50% vốn nước ngoài)', 'Foreign (or more than 50% foreign-owned)')]])}</div>
+        <div class="hs-q"><span>${HT('Loại nhà đầu tư', 'Investor type')}</span>${hsRadio('c.loai', [['tc', HT('Doanh nghiệp, tổ chức', 'Company or organisation')], ['cn', HT('Cá nhân', 'Individual')]])}</div>
+        <div class="hs-q"><span>${HT('Địa điểm', 'Location')}</span>${hsRadio('c.dd', [['ngoai', HT('Ngoài KCN (kể cả CCN)', 'Outside industrial parks (incl. clusters)')], ['kcn', HT('Trong KCN, khu kinh tế', 'Inside an industrial park or economic zone')], ['kcn_ht', HT('Đầu tư hạ tầng KCN', 'Industrial park infrastructure')]])}</div>
+        <div class="hs-q"><span>${HT('Đất thực hiện dự án', 'Land for the project')}</span>${hsRadio('c.dat', [['giao', HT('Nhà nước giao, cho thuê', 'Allocated or leased by the State')], ['thoathuan', HT('Tự thỏa thuận với người dân', 'Negotiated with land users')], ['dangco', HT('Đã có quyền sử dụng đất', 'Already held')], ['thuelai', HT('Thuê lại đất, nhà xưởng', 'Sub-leased land or factory')]])}</div>
+        <div class="hs-q"><span>${HT('Xây dựng công trình', 'Construction works')}</span>${hsRadio('c.xd', [['co', HT('Có', 'Yes')], ['khong', HT('Không', 'No')]])}</div>
+        ${isNN ? `<div class="hs-q"><span>${HT('Tổ chức kinh tế thực hiện dự án', 'Project company')}</span>${hsRadio('c.tckt', [['moi', HT('Chưa thành lập — xin IRC trước', 'Not yet established — IRC first')], ['co', HT('Đã thành lập (có ERC) trước', 'Already established (has an ERC)')]])}</div>` : `<label class="hb-only"><input type="checkbox" data-hs-chk="c.tcktMoi" ${c.tcktMoi ? 'checked' : ''}/> ${HT('Thành lập tổ chức kinh tế mới để thực hiện dự án', 'Establish a new company to implement the project')}</label>`}
+        <div class="hs-q"><span>${HT('Thủ tục cần làm', 'Procedure')}</span>${hsRadio('c.tt', [['ctdt', HT('Chấp thuận chủ trương', 'Investment policy approval')], ['irc', HT('Cấp IRC', 'IRC')], ...(c.dd === 'kcn' && isNN ? [['dacbiet', HT('Thủ tục đầu tư đặc biệt', 'Special investment procedure')]] : []), ['irc_sau', HT('Cấp IRC sau khi có chủ trương, trúng đấu giá/thầu', 'IRC after policy approval and winning the auction/bid')], ...(isNN ? [] : [['khong', HT('Không cần thủ tục đầu tư', 'No investment procedure')]])])}</div>
+        <div class="note hs-goiy"><b>${HT('Gợi ý', 'Suggestion')}:</b> ${HS_TT[gy.tt]}. ${gy.why}${gy.tt !== c.tt ? ` <button type="button" class="timeline-step-link" data-hs-set="c.tt" data-hs-val="${gy.tt}">${HT('Chọn theo gợi ý', 'Use this suggestion')}</button>` : ''}</div>
+        ${c.tt === 'ctdt' ? `<div class="hs-q"><span>${HT('Hình thức lựa chọn nhà đầu tư', 'Investor selection method')}</span>${hsRadio('c.lcndt', lcFree ? [['dongthoi', HT('Chấp thuận đồng thời nhà đầu tư', 'Simultaneous investor approval')], ['daugia', HT('Đấu giá quyền sử dụng đất', 'Land use rights auction')], ['dauthau', HT('Đấu thầu lựa chọn nhà đầu tư', 'Investor selection tender')]] : [['dongthoi', HT('Chấp thuận đồng thời nhà đầu tư', 'Simultaneous investor approval')]])}${lcFree ? '' : `<small class="hs-hint">${HT('Đấu giá, đấu thầu chỉ đặt ra khi Nhà nước giao đất, cho thuê đất. Dự án tự thỏa thuận nhận quyền sử dụng đất hoặc đã có đất thì chấp thuận chủ trương đồng thời chấp thuận nhà đầu tư (khoản 3 Điều 32 Nghị định 96/2026/NĐ-CP).', 'Auctions and tenders only apply where the State allocates or leases the land. Where the land is negotiated or already held, investment policy approval is granted together with investor approval (Clause 3, Article 32, Decree No. 96/2026/NĐ-CP).')}</small>`}</div>` : ''}
+        ${c.tt === 'irc_sau' ? `<div class="hs-q"><span>${HT('Căn cứ', 'Basis')}</span>${hsRadio('c.lcndt', [['daugia', HT('Chủ trương + trúng đấu giá', 'Policy approval + auction won')], ['dauthau', HT('Chủ trương + trúng thầu', 'Policy approval + tender won')], ['cnndt', HT('Quyết định chấp thuận nhà đầu tư', 'Investor approval decision')]])}</div>` : ''}
+        ${c.tt === 'khong' ? '' : `<label class="hb-only"><input type="checkbox" data-hs-chk="c.congNghe" ${c.congNghe ? 'checked' : ''}/> ${HT('Dự án thuộc diện thẩm định, lấy ý kiến về công nghệ', 'The project is subject to technology appraisal')}</label>`}
       </section>
 
-      ${c.tt === 'khong' ? '<section class="hs-sec"><p>Dự án của nhà đầu tư trong nước không thuộc diện chấp thuận chủ trương thì <b>không phải làm thủ tục cấp Giấy chứng nhận đăng ký đầu tư</b> (điểm a khoản 2 Điều 26 Luật Đầu tư); nếu có nhu cầu (vay vốn, hưởng ưu đãi…) có thể đề nghị cấp theo khoản 4 Điều 26 — khi đó chọn “Cấp IRC” ở trên. Danh mục bên cạnh liệt kê các thủ tục tiếp theo (doanh nghiệp, đất đai, môi trường, xây dựng…).</p></section>' : `
-      <section class="hs-sec"><h3><span class="hb-num">2</span> Nhà đầu tư</h3>
-        ${showNdt ? (c.loai === 'cn' ? hsPersonFields('cn', 'Nhà đầu tư là cá nhân', isNN) : `<fieldset class="hs-set"><legend>${hsDungTCKT() ? 'Nhà đầu tư nước ngoài (chủ sở hữu tổ chức kinh tế)' : 'Doanh nghiệp, tổ chức'}</legend><div class="hs-grid">
-          ${hsField('ndt.ten', 'Tên doanh nghiệp/tổ chức', { req: true, wide: true })}
-          ${hsField('ndt.gtpl', 'Tài liệu về tư cách pháp lý', { opts: [['Giấy chứng nhận đăng ký doanh nghiệp', 'Giấy chứng nhận đăng ký doanh nghiệp'], ['Quyết định thành lập', 'Quyết định thành lập'], ['Giấy chứng nhận thành lập', 'Giấy chứng nhận thành lập (nước ngoài)'], ['Tài liệu tương đương', 'Tài liệu tương đương khác']] })}
-          ${hsField('ndt.so', 'Số (mã số doanh nghiệp)', { req: true })}${hsField('ndt.ngay', 'Ngày cấp', { ph: 'dd/mm/yyyy' })}${hsField('ndt.cq', 'Cơ quan cấp')}
-          ${hsField('ndt.loai', 'Loại hình', { ph: 'Công ty cổ phần, công ty TNHH…' })}${hsField('ndt.qt', 'Quốc tịch (nơi thành lập)', { ph: 'Việt Nam' })}
-          ${hsField('ndt.dc', 'Địa chỉ trụ sở', { req: true, wide: true })}${hsField('ndt.dt', 'Điện thoại')}${hsField('ndt.email', 'Email')}${hsField('ndt.web', 'Website (nếu có)')}
-          ${!isNN ? hsField('ndt.tyleNN', 'Tỷ lệ vốn nước ngoài (%)', { num: true, hint: 'Ghi 0 nếu không có' }) : ''}
-          ${c.tt === 'irc_sau' ? hsField('ndt.von', 'Vốn điều lệ (đồng)', { num: true, hint: hsMoneyHint('ndt.von') }) : ''}
-        </div></fieldset>`) : ''}
-        ${c.loai === 'tc' || hsDungTCKT() ? hsPersonFields('dd', hsDungTCKT() ? 'Người đại diện theo pháp luật của tổ chức kinh tế' : 'Người đại diện theo pháp luật / theo ủy quyền', false) : ''}
-        ${needTK ? `<fieldset class="hs-set"><legend>${hsDungTCKT() ? 'Tổ chức kinh tế đã thành lập' : 'Tổ chức kinh tế dự kiến thành lập'}</legend><div class="hs-grid">
-          ${hsField('tk.ten', 'Tên tổ chức kinh tế', { req: true, wide: true })}
-          ${hsField('tk.loai', 'Loại hình', { opts: [['Công ty trách nhiệm hữu hạn một thành viên', 'Công ty TNHH một thành viên'], ['Công ty trách nhiệm hữu hạn hai thành viên trở lên', 'Công ty TNHH hai thành viên trở lên'], ['Công ty cổ phần', 'Công ty cổ phần'], ['Công ty hợp danh', 'Công ty hợp danh']] })}
-          ${hsField('tk.von', 'Vốn điều lệ (đồng)', { req: true, num: true, hint: hsMoneyHint('tk.von') })}
-          ${hsDungTCKT() ? hsField('tk.msdn', 'Mã số doanh nghiệp') + hsField('tk.dc', 'Địa chỉ trụ sở', { wide: true }) + hsField('tk.dt', 'Điện thoại') + hsField('tk.email', 'Email') : ''}
-        </div><small class="hs-hint">Bảng tỷ lệ góp vốn điều lệ tự ghi 100% cho nhà đầu tư đã nhập.</small></fieldset>` : ''}
+      ${c.tt === 'khong' ? `<section class="hs-sec"><p>${HT('Dự án của nhà đầu tư trong nước không thuộc diện chấp thuận chủ trương thì <b>không phải làm thủ tục cấp Giấy chứng nhận đăng ký đầu tư</b> (điểm a khoản 2 Điều 26 Luật Đầu tư); nếu có nhu cầu (vay vốn, hưởng ưu đãi…) có thể đề nghị cấp theo khoản 4 Điều 26 — khi đó chọn “Cấp IRC” ở trên. Danh mục bên cạnh liệt kê các thủ tục tiếp theo (doanh nghiệp, đất đai, môi trường, xây dựng…).', 'A domestic investor’s project that is not subject to investment policy approval <b>does not need an IRC</b> (Point a, Clause 2, Article 26, Law on Investment); one may still be requested (for loans, incentives…) under Clause 4, Article 26 — then choose “IRC” above. The panel lists the next procedures (company, land, environment, construction…).')}</p></section>` : `
+      <section class="hs-sec"><h3><span class="hb-num">2</span> ${HT('Nhà đầu tư', 'Investor')}</h3>
+        ${c.loai === 'cn' ? hsPersonFields('cn', HT('Nhà đầu tư là cá nhân', 'Individual investor'), isNN || hsIsForeignQt(hs.cn.qt)) : `<fieldset class="hs-set"><legend>${hsDungTCKT() ? HT('Nhà đầu tư nước ngoài (chủ sở hữu tổ chức kinh tế)', 'Foreign investor (owner of the project company)') : HT('Doanh nghiệp, tổ chức', 'Company or organisation')}</legend><div class="hs-grid">
+          ${hsField('ndt.ten', HT('Tên doanh nghiệp/tổ chức', 'Company name'), { req: true, wide: true })}
+          ${hsField('ndt.gtpl', HT('Tài liệu về tư cách pháp lý', 'Legal status document'), { opts: [['Giấy chứng nhận đăng ký doanh nghiệp', HT('Giấy chứng nhận đăng ký doanh nghiệp', 'Enterprise registration certificate')], ['Quyết định thành lập', HT('Quyết định thành lập', 'Establishment decision')], ['Giấy chứng nhận thành lập', HT('Giấy chứng nhận thành lập (nước ngoài)', 'Certificate of incorporation (foreign)')], ['Tài liệu tương đương', HT('Tài liệu tương đương khác', 'Other equivalent document')]] })}
+          ${hsField('ndt.so', HT('Số (mã số doanh nghiệp)', 'Number (registration number)'), { req: true })}${hsField('ndt.ngay', HT('Ngày cấp', 'Date of issue'), { ph: 'dd/mm/yyyy' })}${hsField('ndt.cq', HT('Cơ quan cấp', 'Issuing authority'))}
+          ${hsField('ndt.loai', HT('Loại hình', 'Legal form'), { ph: HT('Công ty cổ phần, công ty TNHH…', 'Công ty cổ phần, công ty TNHH…') })}${hsField('ndt.qt', HT('Quốc tịch (nơi thành lập)', 'Nationality (place of incorporation)'), { ph: HT('Việt Nam', 'e.g. Hàn Quốc (Korea)') })}
+          ${hsField('ndt.dc', HT('Địa chỉ trụ sở', 'Head office address'), { req: true, wide: true })}${hsField('ndt.dt', HT('Điện thoại', 'Phone'))}${hsField('ndt.email', 'Email')}${hsField('ndt.web', HT('Website (nếu có)', 'Website (if any)'))}
+          ${hsField('ndt.tyleNN', HT('Tỷ lệ vốn nước ngoài (%)', 'Foreign ownership (%)'), { num: true, hint: isNN ? HT('Dùng để kiểm tra trường hợp nhà đầu tư nước ngoài (trên 50%)', 'Used to check the foreign investor case (above 50%)') : HT('Ghi 0 nếu không có', 'Enter 0 if none') })}
+          ${c.tt === 'irc_sau' ? hsField('ndt.von', HT('Vốn điều lệ (đồng)', 'Charter capital (VND)'), { num: true, money: true, hint: hsMoneyHint('ndt.von') }) : ''}
+        </div></fieldset>`}
+        ${c.loai === 'tc' || hsDungTCKT() ? hsPersonFields('dd', hsDungTCKT() ? HT('Người đại diện theo pháp luật của tổ chức kinh tế', 'Legal representative of the project company') : HT('Người đại diện theo pháp luật / theo ủy quyền', 'Legal or authorised representative'), hsIsForeignQt(hs.dd.qt)) : ''}
+        ${needTK ? `<fieldset class="hs-set"><legend>${hsDungTCKT() ? HT('Tổ chức kinh tế đã thành lập', 'Existing project company') : HT('Tổ chức kinh tế dự kiến thành lập', 'Project company to be established')}</legend><div class="hs-grid">
+          ${hsField('tk.ten', HT('Tên tổ chức kinh tế', 'Company name'), { req: true, wide: true })}
+          ${hsField('tk.loai', HT('Loại hình', 'Legal form'), { opts: [['Công ty trách nhiệm hữu hạn một thành viên', HT('Công ty TNHH một thành viên', 'Single-member LLC')], ['Công ty trách nhiệm hữu hạn hai thành viên trở lên', HT('Công ty TNHH hai thành viên trở lên', 'Multi-member LLC')], ['Công ty cổ phần', HT('Công ty cổ phần', 'Joint-stock company')], ['Công ty hợp danh', HT('Công ty hợp danh', 'Partnership')]] })}
+          ${hsField('tk.von', HT('Vốn điều lệ (đồng)', 'Charter capital (VND)'), { req: true, num: true, money: true, hint: hsMoneyHint('tk.von') })}
+          ${hsDungTCKT() ? hsField('tk.msdn', HT('Mã số doanh nghiệp', 'Enterprise code')) + hsField('tk.dc', HT('Địa chỉ trụ sở', 'Head office address'), { wide: true }) + hsField('tk.dt', HT('Điện thoại', 'Phone')) + hsField('tk.email', 'Email') : ''}
+        </div><small class="hs-hint">${HT('Bảng tỷ lệ góp vốn điều lệ tự ghi 100% cho nhà đầu tư đã nhập.', 'The capital contribution table records 100% for the investor entered.')}</small></fieldset>` : ''}
       </section>
 
-      ${c.tt === 'irc_sau' ? `<section class="hs-sec"><h3><span class="hb-num">3</span> Quyết định đã có</h3><div class="hs-grid">
-        ${hsField('da.qdCT', c.lcndt === 'cnndt' ? 'Số Quyết định chấp thuận nhà đầu tư' : 'Số Quyết định chấp thuận chủ trương', { req: true })}${hsField('da.qdCTcq', 'Của (cơ quan, ngày)', { ph: 'Chủ tịch UBND tỉnh Đồng Tháp, ngày …' })}
-        ${c.lcndt !== 'cnndt' ? hsField('da.qdKQ', c.lcndt === 'dauthau' ? 'Số Quyết định phê duyệt kết quả lựa chọn nhà đầu tư' : 'Số Quyết định phê duyệt kết quả trúng đấu giá') + hsField('da.qdKQcq', 'Của (cơ quan, ngày)') : ''}
-        ${hsField('da.tyGia', 'Tỷ giá USD (đồng/USD)', { num: true })}${hsField('da.ngayTG', 'Ngày tỷ giá')}${hsField('da.nguonTG', 'Nguồn tỷ giá', { ph: 'Ngân hàng …' })}
+      ${c.tt === 'irc_sau' ? `<section class="hs-sec"><h3><span class="hb-num">3</span> ${HT('Quyết định đã có', 'Decisions already issued')}</h3><div class="hs-grid">
+        ${hsField('da.qdCT', c.lcndt === 'cnndt' ? HT('Số Quyết định chấp thuận nhà đầu tư', 'Investor approval decision number') : HT('Số Quyết định chấp thuận chủ trương', 'Investment policy approval decision number'), { req: true })}${hsField('da.qdCTcq', HT('Của (cơ quan, ngày)', 'Issued by (authority, date)'), { ph: HT('Chủ tịch UBND tỉnh Đồng Tháp, ngày …', 'Chủ tịch UBND tỉnh Đồng Tháp, ngày …') })}
+        ${c.lcndt !== 'cnndt' ? hsField('da.qdKQ', c.lcndt === 'dauthau' ? HT('Số Quyết định phê duyệt kết quả lựa chọn nhà đầu tư', 'Tender result decision number') : HT('Số Quyết định phê duyệt kết quả trúng đấu giá', 'Auction result decision number')) + hsField('da.qdKQcq', HT('Của (cơ quan, ngày)', 'Issued by (authority, date)')) : ''}
+        ${hsField('da.tyGia', HT('Tỷ giá USD (đồng/USD)', 'USD exchange rate (VND/USD)'), { num: true })}${hsField('da.ngayTG', HT('Ngày tỷ giá', 'Rate date'))}${hsField('da.nguonTG', HT('Nguồn tỷ giá', 'Rate source'), { ph: HT('Ngân hàng …', 'Ngân hàng … (bank)') })}
       </div></section>` : `
-      <section class="hs-sec"><h3><span class="hb-num">3</span> Thông tin dự án</h3><div class="hs-grid">
-        ${hsField('da.ten', 'Tên dự án', { req: true, wide: true })}
-        ${hsField('da.diadiem', 'Địa điểm thực hiện dự án', { req: true, wide: true, hint: c.dd === 'ngoai' ? 'Ghi số, đường/phố, xã/phường, tỉnh Đồng Tháp' : 'Ghi số, đường/lô…, tên khu, xã/phường, tỉnh Đồng Tháp' })}
-        <label class="hs-f"><span>Xã/phường (để gợi ý ưu đãi)</span><input class="hb-input" list="hsCommunes" data-hs="da.xa" value="${hsEsc(hs.da.xa)}" autocomplete="off" /><datalist id="hsCommunes">${communes.map(x => `<option value="${hsEsc(x)}">`).join('')}</datalist></label>
-        ${c.dd !== 'ngoai' ? `<label class="hs-f"><span>Khu, cụm công nghiệp</span><input class="hb-input" list="hsZones" data-hs="da.khu" value="${hsEsc(hs.da.khu)}" autocomplete="off" /><datalist id="hsZones">${zones.map(x => `<option value="${hsEsc(x)}">`).join('')}</datalist></label>` : ''}
+      <section class="hs-sec"><h3><span class="hb-num">3</span> ${HT('Thông tin dự án', 'Project details')}</h3><div class="hs-grid">
+        ${hsField('da.ten', HT('Tên dự án', 'Project name'), { req: true, wide: true })}
+        ${hsField('da.diadiem', HT('Địa điểm thực hiện dự án', 'Project location'), { req: true, wide: true, hint: c.dd === 'ngoai' ? HT('Ghi số, đường/phố, xã/phường, tỉnh Đồng Tháp', 'Number, street, commune/ward, Đồng Tháp Province') : HT('Ghi số, đường/lô…, tên khu, xã/phường, tỉnh Đồng Tháp', 'Plot, park name, commune/ward, Đồng Tháp Province') })}
+        <label class="hs-f"><span>${HT('Xã/phường (để gợi ý ưu đãi)', 'Commune/ward (for incentives)')}</span><input class="hb-input" list="hsCommunes" data-hs="da.xa" value="${hsEsc(hs.da.xa)}" autocomplete="off" /><datalist id="hsCommunes">${communes.map(x => `<option value="${hsEsc(x)}">`).join('')}</datalist></label>
+        ${c.dd !== 'ngoai' ? `<label class="hs-f"><span>${HT('Khu công nghiệp, khu kinh tế', 'Industrial park or economic zone')}</span><input class="hb-input" list="hsZones" data-hs="da.khu" value="${hsEsc(hs.da.khu)}" autocomplete="off" /><datalist id="hsZones">${zones.map(x => `<option value="${hsEsc(x)}">`).join('')}</datalist></label>` : ''}
+        ${hsField('da.nganhUd', HT('Ngành, nghề ưu đãi (Phụ lục II Nghị định 96/2026)', 'Incentivised sector (Appendix II, Decree No. 96/2026)'), { wide: true, opts: [['', HT('— Không thuộc / chưa xác định —', '— None / not sure —')], ...NGANH_UUDAI_LIST.map(n => [n.k, `${n.k} · ${n.level === 'db' ? HT('đặc biệt ưu đãi', 'specially incentivised') : HT('ưu đãi', 'incentivised')} · ${n.label}`])] })}
+        <label class="hb-only hs-wide"><input type="checkbox" data-hs-chk="da.xhh" ${hs.da.xhh ? 'checked' : ''}/> ${HT('Dự án xã hội hóa (giáo dục, y tế, văn hóa, thể thao, môi trường…)', 'Socialised project (education, health, culture, sport, environment…)')}</label>
       </div>
-        <fieldset class="hs-set"><legend>Mục tiêu dự án <b class="hs-req">*</b></legend>
-          <div class="hs-mt">${(hs.da.mt || []).map((r, i) => `<div class="hs-mt-row"><input class="hb-input" data-hs="da.mt.${i}.mt" value="${hsEsc(r.mt)}" placeholder="Mục tiêu hoạt động${i === 0 ? ' (ngành chính ghi đầu tiên)' : ''}" /><input class="hb-input" data-hs="da.mt.${i}.vsic" value="${hsEsc(r.vsic)}" placeholder="Mã VSIC cấp 4" /><input class="hb-input" data-hs="da.mt.${i}.cpc" value="${hsEsc(r.cpc)}" placeholder="Mã CPC (nếu có)" />${i ? `<button type="button" class="hs-x" data-hs-act="delmt" data-i="${i}" aria-label="Xóa mục tiêu">×</button>` : ''}</div>`).join('')}</div>
-          <button type="button" class="hb-reset" data-hs-act="addmt">+ Thêm mục tiêu</button></fieldset>
+        <fieldset class="hs-set"><legend>${HT('Mục tiêu dự án', 'Project objectives')} <b class="hs-req">*</b></legend>
+          <div class="hs-mt">${(hs.da.mt || []).map((r, i) => `<div class="hs-mt-row"><input class="hb-input" data-hs="da.mt.${i}.mt" value="${hsEsc(r.mt)}" placeholder="${HT('Mục tiêu hoạt động' + (i === 0 ? ' (ngành chính ghi đầu tiên)' : ''), 'Business objective' + (i === 0 ? ' (main line first)' : ''))}" /><input class="hb-input" data-hs="da.mt.${i}.vsic" value="${hsEsc(r.vsic)}" placeholder="${HT('Mã VSIC cấp 4', 'VSIC code (4-digit)')}" /><input class="hb-input" data-hs="da.mt.${i}.cpc" value="${hsEsc(r.cpc)}" placeholder="${HT('Mã CPC (nếu có)', 'CPC code (if any)')}" />${i ? `<button type="button" class="hs-x" data-hs-act="delmt" data-i="${i}" aria-label="${HT('Xóa mục tiêu', 'Remove objective')}">×</button>` : ''}</div>`).join('')}</div>
+          <button type="button" class="hb-reset" data-hs-act="addmt">${HT('+ Thêm mục tiêu', '+ Add objective')}</button></fieldset>
         <div class="hs-grid">
-        ${hsField('da.dtDat', 'Diện tích đất', { ph: '2 ha hoặc 20.000 m2' })}${hsField('da.dtXuong', 'Diện tích nhà xưởng')}${hsField('da.dtMB', 'Diện tích mặt bằng sử dụng')}${hsField('da.dtMN', 'Diện tích mặt nước')}
-        ${hsField('da.congsuat', 'Công suất thiết kế', { wide: true, ph: 'Ghi công suất từng loại sản phẩm, dịch vụ' })}${hsField('da.sanpham', 'Sản phẩm, dịch vụ', { wide: true })}
-        ${c.xd === 'co' ? hsField('da.xdDT', 'Diện tích xây dựng') + hsField('da.xdSan', 'Diện tích sàn') + hsField('da.xdTang', 'Số tầng') + hsField('da.xdCao', 'Chiều cao công trình') + hsField('da.xdMD', 'Mật độ xây dựng') + hsField('da.xdHS', 'Hệ số sử dụng đất') : ''}
-        ${hsField('da.phcs', 'Phù hợp quy mô công suất với dây chuyền, máy móc', { opts: [['có', 'Có'], ['không', 'Không']] })}${hsField('da.phqh', 'Phù hợp chỉ tiêu quy hoạch phân khu', { opts: [['có', 'Có'], ['không', 'Không'], ['không áp dụng', 'Không áp dụng']] })}
+        ${hsField('da.dtDat', HT('Diện tích đất', 'Land area'), { ph: HT('2 ha hoặc 20.000 m2', '2 ha or 20.000 m2') })}${hsField('da.dtXuong', HT('Diện tích nhà xưởng', 'Factory floor area'))}${hsField('da.dtMB', HT('Diện tích mặt bằng sử dụng', 'Site area used'))}${hsField('da.dtMN', HT('Diện tích mặt nước', 'Water surface area'))}
+        ${hsField('da.congsuat', HT('Công suất thiết kế', 'Design capacity'), { wide: true, ph: HT('Ghi công suất từng loại sản phẩm, dịch vụ', 'Capacity for each product or service') })}${hsField('da.sanpham', HT('Sản phẩm, dịch vụ', 'Products and services'), { wide: true })}
+        ${c.xd === 'co' ? hsField('da.xdDT', HT('Diện tích xây dựng', 'Building footprint')) + hsField('da.xdSan', HT('Diện tích sàn', 'Gross floor area')) + hsField('da.xdTang', HT('Số tầng', 'Number of storeys')) + hsField('da.xdCao', HT('Chiều cao công trình', 'Building height')) + hsField('da.xdMD', HT('Mật độ xây dựng', 'Site coverage')) + hsField('da.xdHS', HT('Hệ số sử dụng đất', 'Floor area ratio')) : ''}
+        ${hsField('da.phcs', HT('Phù hợp quy mô công suất với dây chuyền, máy móc', 'Capacity consistent with lines and machinery'), { opts: [['có', HT('Có', 'Yes')], ['không', HT('Không', 'No')]] })}${hsField('da.phqh', HT('Phù hợp chỉ tiêu quy hoạch phân khu', 'Consistent with zoning plan indicators'), { opts: [['có', HT('Có', 'Yes')], ['không', HT('Không', 'No')], ['không áp dụng', HT('Không áp dụng', 'Not applicable')]] })}
         </div>
-        <fieldset class="hs-set"><legend>Vốn đầu tư, thời hạn, tiến độ</legend><div class="hs-grid">
-          ${hsField('da.tongVon', 'Tổng vốn đầu tư (đồng)', { req: true, num: true, hint: hsMoneyHint('da.tongVon') })}${hsField('da.vonGop', 'Vốn góp của nhà đầu tư (đồng)', { req: true, num: true, hint: hsMoneyHint('da.vonGop') })}
-          ${hsField('da.tyGia', 'Tỷ giá USD (đồng/USD)', { req: isNN, num: true, ph: 'Để trống nếu không quy đổi' })}${hsField('da.ngayTG', 'Ngày tỷ giá', { ph: 'dd/mm/yyyy' })}${hsField('da.nguonTG', 'Nguồn tỷ giá', { ph: 'Ngân hàng …' })}
-          ${hsField('da.ptGop', 'Phương thức góp vốn', { ph: 'Tiền mặt, máy móc thiết bị…' })}${hsField('da.tdGop', 'Tiến độ góp vốn', { wide: true })}
-          ${hsField('da.vayTN', 'Vốn vay trong nước', { wide: true, ph: 'Số tiền, nguồn, tiến độ dự kiến' })}${hsField('da.vayNN', 'Vốn vay nước ngoài')}${hsField('da.vayCD', 'Huy động từ cổ đông, thành viên')}${hsField('da.loiNhuan', 'Lợi nhuận để lại tái đầu tư')}
-          ${hsField('da.thoiHan', 'Thời hạn hoạt động', { req: true, ph: '50 năm kể từ ngày …' })}${hsField('da.khoiCong', 'Dự kiến khởi công', { ph: 'Quý III/2027' })}${hsField('da.vanHanh', 'Đưa vào vận hành', { ph: 'Quý IV/2028' })}
-          ${hsField('da.giaiNgan', 'Tiến độ giải ngân', { type: 'area', wide: true, rows: 2, ph: 'Theo quý/năm' })}${hsField('da.tdMucTieu', 'Tiến độ thực hiện các mục tiêu', { type: 'area', wide: true, rows: 2 })}
-          ${hsField('da.phanky', 'Phân kỳ đầu tư, dự án thành phần', { type: 'area', wide: true, rows: 2 })}
+        <fieldset class="hs-set"><legend>${HT('Vốn đầu tư, thời hạn, tiến độ', 'Capital, term and schedule')}</legend><div class="hs-grid">
+          ${hsField('da.tongVon', HT('Tổng vốn đầu tư (đồng)', 'Total investment (VND)'), { req: true, num: true, money: true, hint: hsMoneyHint('da.tongVon') })}${hsField('da.vonGop', HT('Vốn góp của nhà đầu tư (đồng)', 'Investor’s contributed capital (VND)'), { req: true, num: true, money: true, hint: hsMoneyHint('da.vonGop') })}
+          ${hsField('da.tyGia', HT('Tỷ giá USD (đồng/USD)', 'USD exchange rate (VND/USD)'), { req: isNN, num: true, ph: HT('Để trống nếu không quy đổi', 'Leave blank if not converting') })}${hsField('da.ngayTG', HT('Ngày tỷ giá', 'Rate date'), { ph: 'dd/mm/yyyy' })}${hsField('da.nguonTG', HT('Nguồn tỷ giá', 'Rate source'), { ph: HT('Ngân hàng …', 'Ngân hàng … (bank)') })}
+          ${hsField('da.ptGop', HT('Phương thức góp vốn', 'Form of contribution'), { ph: HT('Tiền mặt, máy móc thiết bị…', 'Tiền mặt (cash), máy móc (machinery)…') })}${hsField('da.tdGop', HT('Tiến độ góp vốn', 'Contribution schedule'), { wide: true })}
+          ${hsField('da.vayTN', HT('Vốn vay trong nước', 'Domestic loans'), { wide: true, ph: HT('Số tiền, nguồn, tiến độ dự kiến', 'Amount, source, schedule') })}${hsField('da.vayNN', HT('Vốn vay nước ngoài', 'Foreign loans'))}${hsField('da.vayCD', HT('Huy động từ cổ đông, thành viên', 'From shareholders or members'))}${hsField('da.loiNhuan', HT('Lợi nhuận để lại tái đầu tư', 'Retained earnings reinvested'))}
+          ${hsField('da.thoiHan', HT('Thời hạn hoạt động', 'Operating term'), { req: true, ph: HT('50 năm kể từ ngày …', '50 năm kể từ ngày … (50 years from …)') })}${hsField('da.khoiCong', HT('Dự kiến khởi công', 'Construction start'), { ph: HT('Quý III/2027', 'Quý III/2027 (Q3 2027)') })}${hsField('da.vanHanh', HT('Đưa vào vận hành', 'Start of operation'), { ph: HT('Quý IV/2028', 'Quý IV/2028 (Q4 2028)') })}
+          ${hsField('da.giaiNgan', HT('Tiến độ giải ngân', 'Disbursement schedule'), { type: 'area', wide: true, rows: 2, ph: HT('Theo quý/năm', 'By quarter/year') })}${hsField('da.tdMucTieu', HT('Tiến độ thực hiện các mục tiêu', 'Schedule for each objective'), { type: 'area', wide: true, rows: 2 })}
+          ${hsField('da.phanky', HT('Phân kỳ đầu tư, dự án thành phần', 'Phasing and component projects'), { type: 'area', wide: true, rows: 2 })}
         </div></fieldset>
-        <fieldset class="hs-set"><legend>Đề xuất dự án (Mẫu I.1.3)</legend><div class="hs-grid">
-          ${hsField('da.ldVN', 'Lao động Việt Nam (người)', { num: true })}${hsField('da.ldNN', 'Lao động nước ngoài (người)', { num: true })}
-          ${hsField('da.ldText', 'Trình độ, đào tạo lao động', { type: 'area', wide: true, rows: 2 })}
-          ${hsField('da.nuoc', 'Nước cấp (m3/ngày.đêm)', { num: true })}${hsField('da.nuocThai', 'Nước thải (m3/ngày.đêm)', { num: true })}${hsField('da.dien', 'Công suất điện (kVA)', { num: true })}
-          ${(c.dat === 'giao' || c.dat === 'thoathuan' || c.dd === 'kcn_ht') ? hsField('da.datB', 'Hiện trạng sử dụng đất', { type: 'area', wide: true, rows: 2 }) + hsField('da.datC', 'Nhu cầu, cơ cấu sử dụng đất', { type: 'area', wide: true, rows: 2 }) + hsField('da.datD', 'Giải trình điều kiện giao đất, cho thuê đất', { type: 'area', wide: true, rows: 2 }) + hsField('da.datE', 'Kế hoạch, tiến độ giao đất, cho thuê đất', { type: 'area', wide: true, rows: 2 }) : ''}
-          ${hsField('da.cspl', 'Cơ sở pháp lý xác định quyền sử dụng khu đất', { wide: true })}
-          ${hsField('da.kinhTe', 'Hiệu quả kinh tế (doanh thu, lợi nhuận, IRR, NPV, hoàn vốn)', { type: 'area', wide: true, rows: 3 })}
-          ${hsField('da.thue', 'Số thuế nộp ngân sách dự kiến', { wide: true })}
-          ${hsField('da.quyHoach', 'Sự phù hợp với các quy hoạch', { type: 'area', wide: true, rows: 2, ph: 'Quy hoạch tỉnh (QĐ 1410/QĐ-UBND), quy hoạch xây dựng, sử dụng đất…' })}
-          ${hsField('da.moiTruong', 'Đánh giá sơ bộ tác động môi trường', { type: 'area', wide: true, rows: 2 })}
-          ${isNN ? hsField('da.tiepCan', 'Giải trình điều kiện tiếp cận thị trường', { type: 'area', wide: true, rows: 2 }) : ''}
-          ${c.congNghe ? hsField('da.congNgheTxt', 'Giải trình công nghệ', { type: 'area', wide: true, rows: 2 }) : ''}
+        <fieldset class="hs-set"><legend>${HT('Hiệu quả tài chính sơ bộ (NPV, IRR)', 'Preliminary financial analysis (NPV, IRR)')}</legend><div class="hs-grid">
+          ${hsField('da.fDoanhThu', HT('Doanh thu bình quân/năm (đồng)', 'Average revenue per year (VND)'), { num: true, money: true, hint: hsMoneyHint('da.fDoanhThu') })}${hsField('da.fChiPhi', HT('Chi phí hoạt động bình quân/năm (đồng)', 'Average operating costs per year (VND)'), { num: true, money: true, hint: hsMoneyHint('da.fChiPhi') })}
+          ${hsField('da.fNam', HT('Số năm tính toán', 'Years in the analysis'), { num: true, ph: '20' })}${hsField('da.fChietKhau', HT('Tỷ lệ chiết khấu (%/năm)', 'Discount rate (%/year)'), { num: true, ph: '10' })}${hsField('da.fThue', HT('Thuế suất thuế TNDN (%)', 'CIT rate (%)'), { num: true, ph: '20', hint: HT('Thuế suất phổ thông 20%; nếu được ưu đãi thì ghi mức ưu đãi', 'Standard rate 20%; enter the preferential rate if eligible') })}
+        </div><div id="hsFinBox">${hsFinBox()}</div></fieldset>
+        <fieldset class="hs-set"><legend>${HT('Đề xuất dự án (Mẫu I.1.3)', 'Project proposal (Form I.1.3)')}</legend><div class="hs-grid">
+          ${hsField('da.ldVN', HT('Lao động Việt Nam (người)', 'Vietnamese workers'), { num: true })}${hsField('da.ldNN', HT('Lao động nước ngoài (người)', 'Foreign workers'), { num: true })}
+          ${hsField('da.ldText', HT('Trình độ, đào tạo lao động', 'Skills and training'), { type: 'area', wide: true, rows: 2 })}
+          ${hsField('da.nuoc', HT('Nước cấp (m3/ngày.đêm)', 'Water supply (m3/day)'), { num: true })}${hsField('da.nuocThai', HT('Nước thải (m3/ngày.đêm)', 'Wastewater (m3/day)'), { num: true })}${hsField('da.dien', HT('Công suất điện (kVA)', 'Power demand (kVA)'), { num: true })}
+          ${(c.dat === 'giao' || c.dat === 'thoathuan' || c.dd === 'kcn_ht') ? hsField('da.datB', HT('Hiện trạng sử dụng đất', 'Current land use'), { type: 'area', wide: true, rows: 2 }) + hsField('da.datC', HT('Nhu cầu, cơ cấu sử dụng đất', 'Land requirements and structure'), { type: 'area', wide: true, rows: 2 }) + hsField('da.datD', HT('Giải trình điều kiện giao đất, cho thuê đất', 'Explanation of land allocation or lease conditions'), { type: 'area', wide: true, rows: 2 }) + hsField('da.datE', HT('Kế hoạch, tiến độ giao đất, cho thuê đất', 'Land allocation or lease schedule'), { type: 'area', wide: true, rows: 2 }) : ''}
+          ${hsField('da.cspl', HT('Cơ sở pháp lý xác định quyền sử dụng khu đất', 'Legal basis for the right to use the site'), { wide: true })}
+          ${hsField('da.kinhTe', HT('Hiệu quả kinh tế (doanh thu, lợi nhuận, IRR, NPV, hoàn vốn)', 'Economic efficiency (revenue, profit, IRR, NPV, payback)'), { type: 'area', wide: true, rows: 3, ph: HT('Để trống thì Mẫu I.1.3 dùng kết quả tính NPV, IRR ở trên', 'If left blank, Form I.1.3 uses the NPV and IRR calculated above') })}
+          ${hsField('da.thue', HT('Số thuế nộp ngân sách dự kiến', 'Expected tax contribution'), { wide: true, ph: HT('Để trống thì ghi thuế TNDN ước tính từ phần tính toán ở trên', 'If left blank, the estimated CIT from the analysis above is used') })}
+          ${hsField('da.quyHoach', HT('Sự phù hợp với các quy hoạch', 'Consistency with plans'), { type: 'area', wide: true, rows: 2, ph: HT('Quy hoạch tỉnh (QĐ 1410/QĐ-UBND), quy hoạch xây dựng, sử dụng đất…', 'Provincial plan (Decision 1410/QĐ-UBND), construction and land use plans…') })}
+          ${hsField('da.moiTruong', HT('Đánh giá sơ bộ tác động môi trường', 'Preliminary environmental assessment'), { type: 'area', wide: true, rows: 2 })}
+          ${isNN ? hsField('da.tiepCan', HT('Giải trình điều kiện tiếp cận thị trường', 'Explanation of market access conditions'), { type: 'area', wide: true, rows: 2, ph: HT('Để trống thì Mẫu I.1.3 tự ghi ngành, nghề (mã VSIC) và căn cứ khoản 2 Điều 8 Luật Đầu tư, tô vàng phần cần kết luận', 'If left blank, Form I.1.3 lists the business lines (VSIC codes) and Clause 2, Article 8 of the Law on Investment, highlighting the conclusion to complete') }) : ''}
+          ${c.congNghe ? hsField('da.congNgheTxt', HT('Giải trình công nghệ', 'Technology explanation'), { type: 'area', wide: true, rows: 2 }) : ''}
         </div></fieldset>
-        <fieldset class="hs-set"><legend>Đề xuất ưu đãi đầu tư</legend>
+        <fieldset class="hs-set"><legend>${HT('Đề xuất ưu đãi đầu tư', 'Requested investment incentives')}</legend>
           <div id="hsUdBox">${hsUdHint()}</div>
           <div class="hs-grid">
-          ${hsField('ud.tndn', 'Ưu đãi thuế thu nhập doanh nghiệp', { type: 'area', wide: true, rows: 2 })}${hsField('ud.tndnCS', 'Cơ sở pháp lý (thuế TNDN)', { wide: true })}
-          ${hsField('ud.nk', 'Ưu đãi thuế nhập khẩu', { wide: true })}${hsField('ud.nkCS', 'Cơ sở pháp lý (thuế nhập khẩu)', { wide: true })}
-          ${hsField('ud.dat', 'Miễn, giảm tiền thuê đất', { type: 'area', wide: true, rows: 2 })}${hsField('ud.datCS', 'Cơ sở pháp lý (tiền thuê đất)', { wide: true })}
-          ${hsField('ud.hotro', 'Đề xuất hỗ trợ đầu tư', { wide: true })}
+          ${hsField('ud.tndn', HT('Ưu đãi thuế thu nhập doanh nghiệp', 'Corporate income tax incentive'), { type: 'area', wide: true, rows: 2 })}${hsField('ud.tndnCS', HT('Cơ sở pháp lý (thuế TNDN)', 'Legal basis (CIT)'), { wide: true })}
+          ${hsField('ud.nk', HT('Ưu đãi thuế nhập khẩu', 'Import duty incentive'), { wide: true })}${hsField('ud.nkCS', HT('Cơ sở pháp lý (thuế nhập khẩu)', 'Legal basis (import duty)'), { wide: true })}
+          ${hsField('ud.dat', HT('Miễn, giảm tiền thuê đất', 'Land rent exemption or reduction'), { type: 'area', wide: true, rows: 2 })}${hsField('ud.datCS', HT('Cơ sở pháp lý (tiền thuê đất)', 'Legal basis (land rent)'), { wide: true })}
+          ${hsField('ud.hotro', HT('Đề xuất hỗ trợ đầu tư', 'Requested investment support'), { wide: true })}
         </div></fieldset>
       </section>`}`}
     </div>
     <aside class="hs-side" id="hsSide">${hsSideHtml()}</aside>
   </div>`;
 }
-const HS_UD_NOTE = 'Dự án trong KCN, CCN hưởng ưu đãi theo xã/phường nơi đặt dự án (khoản 3 Điều 18 Nghị định 320/2025/NĐ-CP); dự án chế biến nông sản, thủy sản có mức riêng (điểm l khoản 2 Điều 18) — xem tab “Ưu đãi theo địa bàn”.';
-function hsUdHint() {
-  const x = hsV(hs.da.xa); if (!x) return '<small class="hs-hint">Nhập xã/phường ở trên để xem gợi ý mức ưu đãi theo địa bàn.</small>';
-  const id = zoneCommuneCat(x);
-  if (id === 'dbkk') return `<div class="note hs-ud"><b>${hsEsc(x)}</b> thuộc địa bàn có điều kiện kinh tế - xã hội <b>đặc biệt khó khăn</b> (QĐ 1717/QĐ-UBND). Dự án đầu tư mới đáp ứng điều kiện có thể được: thuế suất TNDN 10% trong 15 năm, miễn thuế 4 năm, giảm 50% trong 9 năm tiếp theo (Điều 19, 20 Nghị định 320/2025/NĐ-CP); miễn, giảm tiền thuê đất theo Điều 39 Nghị định 103/2024/NĐ-CP. <button type="button" class="timeline-step-link" data-hs-act="udfill" data-lv="dbkk">Điền gợi ý</button> — kiểm tra lại điều kiện trước khi nộp. ${HS_UD_NOTE}</div>`;
-  if (id === 'kk') return `<div class="note hs-ud"><b>${hsEsc(x)}</b> thuộc địa bàn có điều kiện kinh tế - xã hội <b>khó khăn</b> (QĐ 1717/QĐ-UBND). Dự án đầu tư mới đáp ứng điều kiện có thể được: thuế suất TNDN 17% trong 10 năm, miễn thuế 2 năm, giảm 50% trong 4 năm tiếp theo (Điều 19, 20 Nghị định 320/2025/NĐ-CP); miễn, giảm tiền thuê đất theo Điều 39 Nghị định 103/2024/NĐ-CP. <button type="button" class="timeline-step-link" data-hs-act="udfill" data-lv="kk">Điền gợi ý</button> — kiểm tra lại điều kiện trước khi nộp. ${HS_UD_NOTE}</div>`;
-  return `<small class="hs-hint">${hsEsc(x)} không thuộc danh mục địa bàn ưu đãi của QĐ 1717/QĐ-UBND — ưu đãi (nếu có) xét theo ngành, nghề. Xem thêm tab “Ưu đãi theo địa bàn”.</small>`;
+function hsFinBox() {
+  const f = hsFin();
+  if (!f) return `<small class="hs-hint">${HT('Nhập tổng vốn đầu tư, doanh thu, chi phí và số năm để tính NPV, IRR, thời gian hoàn vốn (cùng công thức với tab “Sơ đồ tra cứu nhanh”). Kết quả được ghi vào mục “Tính toán, phân tích các chỉ tiêu kinh tế” của Mẫu I.1.3 nếu ô “Hiệu quả kinh tế” để trống.', 'Enter total investment, revenue, costs and years to calculate NPV, IRR and payback (same formula as the Quick Lookup Map). The result goes into the economic indicators part of Form I.1.3 if the “Economic efficiency” box is left blank.')}</small>`;
+  return `<div class="note ${f.npv > 0 ? 'hs-ud' : 'hs-miss'}">${hsFinText(f)} ${f.npv > 0 ? HT('<b>NPV dương — dự án có hiệu quả tài chính theo giả định đã nhập.</b>', '<b>Positive NPV — financially viable under these assumptions.</b>') : HT('<b>NPV không dương — cần xem lại giả định doanh thu, chi phí.</b>', '<b>NPV not positive — review the revenue and cost assumptions.</b>')}</div>`;
 }
+function hsUdHint() {
+  const sg = hsUdSuggest(), en = hsEn();
+  if (!sg) return `<small class="hs-hint">${HT('Nhập xã/phường và chọn ngành ưu đãi (nếu có) ở mục 3 để xem gợi ý ưu đãi — cùng cách tính với tab “Sơ đồ tra cứu nhanh”.', 'Enter the commune/ward and choose the incentivised sector (if any) in section 3 to see suggested incentives — calculated the same way as the Quick Lookup Map.')}</small>`;
+  return `<div class="note hs-ud"><b>${HT('Gợi ý ưu đãi cho dự án', 'Suggested incentives for this project')}</b><ul>${sg.rows.map(r => `<li><b>${en ? (HS_INC_LABEL_EN[r.label] || r.label) : r.label}:</b> ${en ? hsIncValueEn(r.value) : r.value} <small>(${hsCiteEn(r.ref)})</small></li>`).join('')}</ul>${(sg.tndn || sg.dat || sg.nk) ? `<button type="button" class="timeline-step-link" data-hs-act="udfill">${HT('Điền gợi ý vào đề xuất', 'Fill the suggestion into the proposal')}</button> — ` : ''}${HT('kiểm tra lại điều kiện trước khi nộp. Nếu không bấm điền, Mẫu I.1.3 vẫn ghi gợi ý này và tô vàng để kiểm tra.', 'check the conditions before filing. If you do not fill it in, Form I.1.3 still includes this suggestion, highlighted for checking.')}</div>`;
+}
+const HS_DOC151 = 'docs/nd-151-2025-nd-cp.pdf';
 function hsSideHtml() {
-  const c = hs.c, items = hsChecklist(), next = hsNext(), miss = hsMissing(), outs = hsOutputs();
-  const ST = { auto: ['Tạo sẵn', 'hb-yes'], tu: ['Tự chuẩn bị', 'hb-maybe'], neu: ['Nếu có', 'hb-no'] };
+  const c = hs.c, items = hsChecklist(), next = hsNext(), miss = hsMissing(), outs = hsOutputs(), warn = hsWarn();
+  const pre = next.filter(n => n.before), post = next.filter(n => !n.before);
+  const ST = { auto: [HT('Tạo sẵn', 'Generated'), 'hb-yes'], tu: [HT('Tự chuẩn bị', 'You prepare'), 'hb-maybe'], neu: [HT('Nếu có', 'If applicable'), 'hb-no'] };
+  const nextLi = n => `<li><button type="button" class="timeline-step-link" data-hs-hb="${n.link}">${n.t}</button><small>${n.note}${/Mẫu số 49|Form No\. 49/.test(n.note) ? ` <a href="${HS_DOC151}" target="_blank" rel="noopener">${HT('Mở Nghị định 151/2025/NĐ-CP (PDF)', 'Open Decree No. 151/2025/NĐ-CP (PDF, Vietnamese)')}</a>` : ''}</small></li>`;
   return `
+    ${warn.length ? `<div class="hs-card hs-miss"><b>${HT('Cần kiểm tra lại', 'Please check')}</b><ul class="hs-list">${warn.map(w => `<li>${w}</li>`).join('')}</ul></div>` : ''}
+    ${pre.length && c.tt !== 'khong' ? `<div class="hs-card"><div class="hb-my-title">${HT('Làm trước khi nộp hồ sơ', 'Before filing')}</div><ol class="hs-list hs-next">${pre.map(nextLi).join('')}</ol></div>` : ''}
     <div class="hs-card">
-      <div class="hb-my-title">Bộ hồ sơ của dự án</div>
+      <div class="hb-my-title">${HT('Bộ hồ sơ của dự án', 'Your dossier')}</div>
       <p class="hs-tt"><b>${HS_TT[c.tt]}</b></p>
-      <button type="button" class="hb-print hs-zip" data-hs-act="zip">Tải trọn bộ hồ sơ (.zip)</button>
+      <button type="button" class="hb-print hs-zip" data-hs-act="zip">${HT('Tải trọn bộ hồ sơ (.zip)', 'Download the full dossier (.zip)')}</button>
       <div class="hs-outs">${outs.map(o => `<button type="button" class="hs-out" data-hs-out="${o.key}">⬇ ${o.label}</button>`).join('')}</div>
       <div class="hs-status" id="hsStatus" role="status"></div>
-      ${miss.length ? `<div class="hs-miss"><b>Còn thiếu ${miss.length} thông tin:</b> ${miss.join(', ')}. Vẫn tải được — chỗ thiếu để trống hoặc tô vàng.</div>` : (c.tt !== 'khong' ? '<div class="hs-ok">Đã đủ thông tin bắt buộc.</div>' : '')}
-      ${c.tt !== 'khong' ? `<dl class="hb-facts"><dt>Nơi nộp</dt><dd>${hsCoQuan(c)}</dd><dt>Thời hạn</dt><dd>${hsThoiHan(c)}</dd></dl>
-      <ol class="hs-list">${items.map(it => `<li><span class="hb-tag ${ST[it.st][1]}">${ST[it.st][0]}</span> ${it.t}<small>${it.cs}</small></li>`).join('')}</ol>` : ''}
+      ${miss.length ? `<div class="hs-miss"><b>${HT('Còn thiếu', 'Missing')} ${miss.length} ${HT('thông tin', 'item' + (miss.length > 1 ? 's' : ''))}:</b> ${miss.join(', ')}. ${HT('Vẫn tải được — chỗ thiếu để trống hoặc tô vàng.', 'You can still download — gaps are left blank or highlighted.')}</div>` : (c.tt !== 'khong' ? `<div class="hs-ok">${HT('Đã đủ thông tin bắt buộc.', 'All required information entered.')}</div>` : '')}
+      ${c.tt !== 'khong' ? `<dl class="hb-facts"><dt>${HT('Nơi nộp', 'Where to file')}</dt><dd>${hsCoQuan(c)}</dd><dt>${HT('Thời hạn', 'Time limit')}</dt><dd>${hsThoiHan(c)}</dd></dl>
+      <ol class="hs-list">${items.map(it => `<li><span class="hb-tag ${ST[it.st][1]}">${ST[it.st][0]}</span> ${it.t}<small>${hsCiteEn(it.cs)}</small></li>`).join('')}</ol>` : ''}
     </div>
-    <div class="hs-card"><div class="hb-my-title">Các thủ tục tiếp theo</div>
-      <ol class="hs-list hs-next">${next.map(n => `<li><button type="button" class="timeline-step-link" data-hs-hb="${n.link}">${n.t}</button><small>${n.note}</small></li>`).join('')}</ol>
+    <div class="hs-card"><div class="hb-my-title">${c.tt === 'khong' ? HT('Các thủ tục cần thực hiện', 'Procedures to complete') : HT('Các thủ tục tiếp theo', 'Next procedures')}</div>
+      <ol class="hs-list hs-next">${(c.tt === 'khong' ? next : post).map(nextLi).join('')}</ol>
     </div>`;
 }
-function hsRefreshSide() { const s = document.getElementById('hsSide'); if (s) s.innerHTML = hsSideHtml(); document.querySelectorAll('[data-hs-hint]').forEach(h => { h.textContent = hsMoneyHint(h.dataset.hsHint); }); }
+function hsRefreshSide() {
+  const r = hsRoot(); if (!r) return;
+  const s = r.querySelector('#hsSide'); if (s) s.innerHTML = hsSideHtml();
+  r.querySelectorAll('[data-hs-hint]').forEach(h => { h.textContent = hsMoneyHint(h.dataset.hsHint); });
+  const fb = r.querySelector('#hsFinBox'); if (fb) fb.innerHTML = hsFinBox();
+  const ub = r.querySelector('#hsUdBox'); if (ub) ub.innerHTML = hsUdHint();
+}
 async function hsMake(which) {
-  const st = document.getElementById('hsStatus'); const say = t => { if (st) st.textContent = t; };
-  if (typeof DecompressionStream === 'undefined') { say('Trình duyệt này chưa hỗ trợ tạo file. Vui lòng dùng Chrome, Edge, Safari hoặc Firefox bản mới.'); return; }
+  const r = hsRoot(); const st = r && r.querySelector('#hsStatus'); const en = hsEn(); const say = t => { if (st) st.textContent = t; };
+  if (typeof DecompressionStream === 'undefined') { say(en ? 'This browser cannot create files. Please use a recent version of Chrome, Edge, Safari or Firefox.' : 'Trình duyệt này chưa hỗ trợ tạo file. Vui lòng dùng Chrome, Edge, Safari hoặc Firefox bản mới.'); return; }
+  HS_FORCE_VI = true;
   try {
-    say('Đang tạo hồ sơ…');
+    say(en ? 'Creating the dossier…' : 'Đang tạo hồ sơ…');
     const outs = hsOutputs();
     if (which === 'zip') {
       const files = [];
       for (const o of outs) files.push({ name: o.name, data: new Uint8Array(await (await o.make()).arrayBuffer()) });
       hsDownload(hsZip(files), `Bo-ho-so-${hsSlug(hs.da.ten || hsTenNdt())}.zip`);
-      say(`Đã tạo ${files.length} file trong bộ hồ sơ.`);
-    } else { const o = outs.find(x => x.key === which); if (!o) return; hsDownload(await o.make(), o.name); say('Đã tạo ' + o.name + '.'); }
-  } catch (e) { say('Không tạo được hồ sơ: ' + e.message); }
+      say(en ? `Created ${files.length} files (in Vietnamese).` : `Đã tạo ${files.length} file trong bộ hồ sơ.`);
+    } else { const o = outs.find(x => x.key === which); if (!o) return; hsDownload(await o.make(), o.name); say((en ? 'Created ' : 'Đã tạo ') + o.name + '.'); }
+  } catch (e) { say((en ? 'Could not create the dossier: ' : 'Không tạo được hồ sơ: ') + e.message); }
+  finally { HS_FORCE_VI = false; }
 }
-(function hsBind() {
-  const el = document.getElementById('hosoView'); if (!el) return;
+/* ---- Dùng chung lựa chọn giữa Sổ tay, Sơ đồ tra cứu nhanh và Lập bộ hồ sơ ---- */
+const HB_KEYS = ['nd', 'dd', 'dat', 'xd'];
+function hbSave() { try { localStorage.setItem('hb-my-v1', JSON.stringify(hbState)); } catch (e) { } }
+function hsToHb() { HB_KEYS.forEach(k => { hbState[k] = hs.c[k]; enHbState[k] = hs.c[k]; }); hbSave(); }
+function hbToHs(k, v) { hbState[k] = v; enHbState[k] = v; if (v && HB_KEYS.includes(k)) { hs.c[k] = v; hsNormalize(); hsSave(); } hbSave(); }
+function wizToHoso() {
+  const w = wizardState, c = hs.c, d = hs.da, lm = w.landMethod;
+  if (w.investorType) c.nd = w.investorType === 'nuoc_ngoai' ? 'nn' : 'tn';
+  if (w.zone === 'kcn' || w.zone === 'kkt') c.dd = 'kcn'; else if (w.zone === 'ccn' || lm) c.dd = 'ngoai';
+  if (lm === 'giao_thue_khong_dg' || lm === 'dau_gia' || lm === 'dau_thau_ndt') { c.dat = 'giao'; c.lcndt = lm === 'dau_gia' ? 'daugia' : lm === 'dau_thau_ndt' ? 'dauthau' : 'dongthoi'; }
+  else if (lm === 'chuyen_muc_dich' || lm === 'dat_dan_dung_muc_dich') { c.dat = 'thoathuan'; c.lcndt = 'dongthoi'; }
+  else if (lm === 'thue_lai_kcn') c.dat = 'thuelai';
+  const auth = computeAuthority();
+  if (auth.tier !== 'none') c.tt = 'ctdt';
+  else if (lm || w.investorType) c.tt = c.nd === 'nn' ? 'irc' : 'khong';
+  if (w.communeQuery.trim()) { const db = computeDiaBan(); d.xa = db.status === 'found' ? db.commune : w.communeQuery.trim(); }
+  const ng = [...w.nganh]; if (ng.length) d.nganhUd = ng[0];
+  if (w.xaHoiHoa) d.xhh = true;
+  const ty = v => { const n = Number(v); return n > 0 ? String(Math.round(n * 1e9)) : ''; };
+  if (ty(w.vonDauTu)) d.tongVon = ty(w.vonDauTu);
+  if (Number(w.soLaoDong) > 0) d.ldVN = String(w.soLaoDong);
+  if (ty(w.doanhThuNam)) d.fDoanhThu = ty(w.doanhThuNam);
+  if (ty(w.chiPhiNam)) d.fChiPhi = ty(w.chiPhiNam);
+  if (Number(w.soNamDuAn) > 0) d.fNam = String(w.soNamDuAn);
+  if (String(w.tyLeChietKhau) !== '') d.fChietKhau = String(w.tyLeChietKhau);
+  if (Number(w.thueSuatTNDN) > 0) d.fThue = String(w.thueSuatTNDN);
+  hsNormalize(); hsSave(); hsToHb();
+  hsFlash = 'Đã chuyển thông tin từ tab “Sơ đồ tra cứu nhanh” (nhà đầu tư, địa điểm, đất, thủ tục, xã/phường, ngành ưu đãi, vốn, lao động, doanh thu, chi phí). Kiểm tra lại mục 1 và mục 3 trước khi tải hồ sơ.';
+  document.querySelector('.tab[data-view="hoso"]').click();
+  window.scrollTo({ top: 0 });
+}
+function hsBindEl(el) {
+  if (!el) return;
   let tmr = null;
   el.addEventListener('input', e => {
     const f = e.target.closest('[data-hs]'); if (!f) return;
     hsSet(f.dataset.hs, f.value); hsSave();
+    if (/^(cn|dd)\.qt$/.test(f.dataset.hs)) {
+      const base = f.dataset.hs.split('.')[0]; const inp = el.querySelector('#hs-' + base + '-mdd');
+      if (inp) { const fr = (base === 'cn' && hs.c.nd === 'nn') || hsIsForeignQt(f.value); inp.closest('label').querySelector('span').textContent = fr ? HT('Số hộ chiếu', 'Passport number') : HT('Mã số định danh cá nhân', 'Personal identification number'); inp.placeholder = fr ? HT('Số hộ chiếu', 'Passport number') : HT('12 số', '12 digits'); }
+    }
     clearTimeout(tmr); tmr = setTimeout(hsRefreshSide, 250);
-    if (f.dataset.hs === 'da.xa') { clearTimeout(tmr); tmr = setTimeout(() => { const b = document.getElementById('hsUdBox'); if (b) b.innerHTML = hsUdHint(); hsRefreshSide(); }, 300); }
   });
   el.addEventListener('change', e => {
     const k = e.target.closest('[data-hs-chk]'); if (k) { hsSet(k.dataset.hsChk, k.checked); hsSave(); renderHoso(); return; }
     const imp = e.target.closest('[data-hs-act="import"]');
-    if (imp && imp.files[0]) { imp.files[0].text().then(t => { try { const v = JSON.parse(t); if (!v || !v.c) throw 0; const d = HS_DEFAULT(); for (const kk of Object.keys(d)) d[kk] = Object.assign(d[kk], v[kk] || {}); hs = d; hsSave(); renderHoso(); } catch (er) { alert('File dữ liệu không hợp lệ.'); } }); }
+    if (imp && imp.files[0]) { imp.files[0].text().then(t => { try { const v = JSON.parse(t); if (!v || !v.c) throw 0; const d = HS_DEFAULT(); for (const kk of Object.keys(d)) d[kk] = Object.assign(d[kk], v[kk] || {}); hs = d; hsSave(); renderHoso(); } catch (er) { alert(HT('File dữ liệu không hợp lệ.', 'Invalid data file.')); } }); }
   });
   el.addEventListener('click', e => {
-    const s = e.target.closest('[data-hs-set]'); if (s) { hsSet(s.dataset.hsSet, s.dataset.hsVal); if (s.dataset.hsSet === 'c.tt' && s.dataset.hsVal === 'irc_sau' && !['daugia', 'dauthau', 'cnndt'].includes(hs.c.lcndt)) hs.c.lcndt = 'daugia'; if (s.dataset.hsSet === 'c.tt' && s.dataset.hsVal === 'ctdt' && !['dongthoi', 'daugia', 'dauthau'].includes(hs.c.lcndt)) hs.c.lcndt = 'dongthoi'; if (s.dataset.hsSet === 'c.nd' && hs.c.nd === 'tn' && hs.c.tt === 'dacbiet') hs.c.tt = 'irc'; if (s.dataset.hsSet === 'c.dd' && hs.c.dd !== 'kcn' && hs.c.tt === 'dacbiet') hs.c.tt = 'irc'; if (s.dataset.hsSet === 'c.nd' && hs.c.nd === 'nn' && hs.c.tt === 'khong') hs.c.tt = 'irc'; hsSave(); const y = window.scrollY; renderHoso(); window.scrollTo(0, y); return; }
+    const s = e.target.closest('[data-hs-set]');
+    if (s) {
+      hsSet(s.dataset.hsSet, s.dataset.hsVal); hsNormalize(); hsSave();
+      if (/^c\.(nd|dd|dat|xd)$/.test(s.dataset.hsSet)) hsToHb();
+      const y = window.scrollY; renderHoso(); window.scrollTo(0, y); return;
+    }
     const a = e.target.closest('[data-hs-act]');
     if (a) {
       const act = a.dataset.hsAct;
       if (act === 'addmt') { hs.da.mt.push({ mt: '', vsic: '', cpc: '' }); hsSave(); renderHoso(); }
       if (act === 'delmt') { hs.da.mt.splice(+a.dataset.i, 1); hsSave(); renderHoso(); }
-      if (act === 'example') { if (!(hsV(hs.da.ten) || hsTenNdt()) || confirm('Thay dữ liệu đang nhập bằng dữ liệu ví dụ?')) { hs = HS_EXAMPLE(); hsSave(); renderHoso(); } }
-      if (act === 'clear') { if (confirm('Xóa toàn bộ dữ liệu đã nhập trên máy này?')) { hs = HS_DEFAULT(); hsSave(); renderHoso(); } }
+      if (act === 'example') { if (!(hsV(hs.da.ten) || hsTenNdt()) || confirm(HT('Thay dữ liệu đang nhập bằng dữ liệu ví dụ?', 'Replace your data with the sample data?'))) { hs = HS_EXAMPLE(); hsSave(); renderHoso(); } }
+      if (act === 'clear') { if (confirm(HT('Xóa toàn bộ dữ liệu đã nhập trên máy này?', 'Delete all data entered on this device?'))) { hs = HS_DEFAULT(); hsSave(); renderHoso(); } }
       if (act === 'export') hsDownload(new Blob([JSON.stringify(hs, null, 1)], { type: 'application/json' }), `du-lieu-ho-so-${hsSlug(hs.da.ten || hsTenNdt())}.json`);
       if (act === 'zip') hsMake('zip');
       if (act === 'udfill') {
-        const lv = a.dataset.lv; const x = hsV(hs.da.xa);
-        hs.ud.tndn = lv === 'dbkk' ? 'Áp dụng thuế suất 10% trong 15 năm; miễn thuế 4 năm, giảm 50% số thuế phải nộp trong 9 năm tiếp theo đối với thu nhập từ dự án đầu tư mới tại địa bàn có điều kiện kinh tế - xã hội đặc biệt khó khăn.' : 'Áp dụng thuế suất 17% trong 10 năm; miễn thuế 2 năm, giảm 50% số thuế phải nộp trong 4 năm tiếp theo đối với thu nhập từ dự án đầu tư mới tại địa bàn có điều kiện kinh tế - xã hội khó khăn.';
-        hs.ud.tndnCS = `Luật Thuế thu nhập doanh nghiệp số 67/2025/QH15; Điều 19, Điều 20 Nghị định 320/2025/NĐ-CP (sửa đổi bởi Nghị định 441/2026/NĐ-CP); Điều 22 Nghị định 96/2026/NĐ-CP và Quyết định 1717/QĐ-UBND tỉnh Đồng Tháp (${x}).`;
-        hs.ud.dat = `Miễn, giảm tiền thuê đất đối với dự án thuộc ngành, nghề ưu đãi đầu tư hoặc đầu tư tại địa bàn có điều kiện kinh tế - xã hội ${lv === 'dbkk' ? 'đặc biệt khó khăn' : 'khó khăn'}.`;
-        hs.ud.datCS = 'Điều 39 Nghị định 103/2024/NĐ-CP về tiền sử dụng đất, tiền thuê đất.';
-        hsSave(); renderHoso();
+        HS_FORCE_VI = true; let sg; try { sg = hsUdSuggest(); } finally { HS_FORCE_VI = false; }
+        if (sg) { ['tndn', 'tndnCS', 'dat', 'datCS', 'nk', 'nkCS'].forEach(f => { if (sg[f]) hs.ud[f] = sg[f]; }); hsSave(); renderHoso(); }
       }
       return;
     }
     const o = e.target.closest('[data-hs-out]'); if (o) { hsMake(o.dataset.hsOut); return; }
-    const h = e.target.closest('[data-hs-hb]'); if (h) { document.querySelector('.tab[data-view="handbook"]').click(); const t = document.getElementById(h.dataset.hsHb); if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 120); }
+    const h = e.target.closest('[data-hs-hb]');
+    if (h) {
+      if (hsEn()) { enTab = 'handbook'; renderEn(); const t = document.getElementById('en-' + h.dataset.hsHb); setTimeout(() => { if (t) t.scrollIntoView({ block: 'start' }); else window.scrollTo({ top: 0 }); }, 120); }
+      else { document.querySelector('.tab[data-view="handbook"]').click(); const t = document.getElementById(h.dataset.hsHb); if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 120); }
+    }
   });
-  renderHoso();
-})();
+}
+hsBindEl(document.getElementById('hosoView'));
+renderHoso();
+document.getElementById('wizardView').addEventListener('click', e => { if (e.target.closest('[data-wiz-hs]')) wizToHoso(); });
 
 /* ---------------- Tab switching ---------------- */
 const tabs = document.querySelectorAll('.tab');
@@ -7153,6 +7394,8 @@ tabs.forEach(btn => {
     processView.style.display = view === 'process' ? 'block' : 'none';
     incentiveView.style.display = view === 'incentive' ? 'block' : 'none';
     wizardView.style.display = view === 'wizard' ? 'block' : 'none';
+    if (view === 'hoso') renderHoso();
+    if (view === 'handbook') renderHandbook();
   });
 });
 if (location.hash === '#lap-ho-so') document.querySelector('.tab[data-view="hoso"]').click();
@@ -7171,7 +7414,8 @@ const EN_TABS = [
   { v: 'incentives', l: 'Investment Incentives' },
   { v: 'zones', l: 'Industrial Parks & Clusters' },
   { v: 'legal', l: 'Legal Framework' },
-  { v: 'handbook', l: 'Investor Handbook' }
+  { v: 'handbook', l: 'Investor Handbook' },
+  { v: 'dossier', l: 'Dossier Builder' }
 ];
 let enTab = 'overview', enZoneQuery = '', enZoneType = 'all', enCommuneQuery = '';
 
@@ -7266,7 +7510,7 @@ function enTimeline(key) {
       title: 'Indicative timeline — PROJECT OUTSIDE INDUSTRIAL PARKS',
       sub: 'Scenario: a domestic investor builds a processing plant (Group B project, Grade II works) on land acquired by agreement from land users, with land use purpose already suitable for production — <b>not subject to investment policy approval</b>.',
       rows: [
-        ['Provincial People’s Committee approval of the agreement to receive land use rights (3 + 15 + 5 days)', 'Department of Agriculture and Environment → Provincial People’s Committee'],
+        ['Approval of the agreement to receive land use rights (3 + 15 + 5 days)', 'Department of Agriculture and Environment → Provincial People’s Committee (Chairperson of the Commune People’s Committee where the land is then allocated without levy or leased with annual rent — Decision No. 72/2026/QĐ-UBND)'],
         ['Notarisation of the contract and registration of changes in land use rights (excluding time for payment of financial obligations)', 'Land Registration Office'],
         ['Environmental registration (filed before construction; no appraisal step)', 'Commune-level or Provincial People’s Committee'],
         ['Master layout plan — only where no detailed plan exists for the site', 'Commune-level People’s Committee'],
@@ -7769,7 +8013,7 @@ const EN_HB_Q = [
   { k: 'dat', label: 'Land for the project', opts: [['giao', 'Allocated or leased by the State (public land, auction, bidding)'], ['thoathuan', 'Acquired by agreement (transfer, lease, capital contribution)'], ['dangco', 'Already holds land use rights'], ['thuelai', 'Sublease of land or a factory in an industrial park or cluster']] },
   { k: 'xd', label: 'Construction of works', opts: [['co', 'Yes'], ['khong', 'No — leasing an existing factory']] }
 ];
-let enHbState = { nd: '', dd: '', dat: '', xd: '', only: false };
+let enHbState = Object.assign({}, hbState);
 let enHbQuery = '';
 const EN_HB_PART = { I: 'Part I. Đồng Tháp at a glance', II: 'Part II. General reference', III: 'Part III. Step-by-step procedures', PL: 'Appendices' };
 const EN_HB_TAG = { true: '<span class="hb-tag hb-yes">Applies</span>', maybe: '<span class="hb-tag hb-maybe">Depends</span>', false: '<span class="hb-tag hb-no">Does not apply</span>' };
@@ -7829,7 +8073,7 @@ const EN_HB_SECTIONS = [
       <li>Foreign investors enjoy the same market access conditions as domestic investors, except for business lines on the restricted list published by the Government (Article 8).</li>
       <li>They may <b>establish the enterprise first</b> and then apply for the IRC; market access conditions must be met when establishing the enterprise (Clause 2, Article 19).</li>
       <li>An enterprise with more than 50% foreign ownership follows the procedures for foreign investors when making further investments (Clause 1, Article 20).</li>
-      <li>Capital contribution or share purchase in a Vietnamese enterprise: register using Form ${enHbForms(['I.1.13'])}.</li>
+      <li>Capital contribution or share purchase in a Vietnamese enterprise: register using ${enHbForms(['I.1.13'])}.</li>
       <li>Foreign experts and managers need a work permit under ${enDoc('nd-393-2026', 'Decree No. 393/2026/NĐ-CP')} (effective 5 December 2026, replacing Decree No. 219/2025 — permits issued under Decree No. 219 remain valid until they expire; the Labour Code is amended by Law No. 52/2026/QH16 from 1 March 2027). Applications are filed at the Public Administrative Service Centre and decided within 10 working days — see step 6.3.</li>
       <li>Foreign exchange management for foreign direct investment capital: Circular No. 38/2026/TT-NHNN (31 July 2026) of the State Bank of Viet Nam.</li>
       <li><b>From 31 March 2027</b> (${enDoc('luat-34-2026', 'Law No. 34/2026/QH16')}): a mechanism for easing market access conditions for foreign investors; <b>from 1 March 2027</b> (${enDoc('luat-24-2026', 'Law No. 24/2026/QH16')}): the new Appendix IV on conditional business lines applies.</li>
@@ -7890,7 +8134,7 @@ const EN_HB_SECTIONS = [
     <div class="zone-table-wrap"><table class="timeline-table"><thead><tr><th>Method</th><th>When</th><th>Guiding documents</th></tr></thead><tbody>
       <tr><td><b>Auction of land use rights</b></td><td>Cleared public land and land subject to auction</td><td>Land Law 2024, Decree No. 102/2024 (Article 55); ${enDoc('luat-dau-gia', 'Law on Property Auction')} — until 30 June 2027; then the ${enDoc('luat-dat-dai-2026', 'Land Law 2026')} and the Law on Auction 2026</td></tr>
       <tr><td><b>Bidding for investor selection</b></td><td>Urban area and rural residential projects on the Provincial People’s Council’s list of bidding sites; sectors where bidding is required</td><td>${enDoc('nd-274-2026', 'Decree No. 274/2026/NĐ-CP')}; ${enDoc('nq-40-46-2026-dt', 'Resolutions No. 40 and 46/2026/NQ-HĐND')}</td></tr>
-      <tr><td><b>Investor approval</b></td><td>Two unsuccessful auctions; only one investor meets the expression-of-interest requirements (separate procedure, Form ${enHbForms(['I.1.4'])}); or investment policy approval together with investor approval where the investor already holds the land, acquires agricultural land by agreement, the project is in an industrial park, or the land is allocated without auction or bidding</td><td>Clauses 3 and 4, Article 23, Law on Investment; Articles 30 and 31, Decree No. 96/2026</td></tr>
+      <tr><td><b>Investor approval</b></td><td>Two unsuccessful auctions; only one investor meets the expression-of-interest requirements (separate procedure, ${enHbForms(['I.1.4'])}); or investment policy approval together with investor approval where the investor already holds the land, acquires agricultural land by agreement, the project is in an industrial park, or the land is allocated without auction or bidding</td><td>Clauses 3 and 4, Article 23, Law on Investment; Articles 30 and 31, Decree No. 96/2026</td></tr>
     </tbody></table></div>
     ${enHbCard({
       title: 'Auction of land use rights — steps for the investor',
@@ -7914,7 +8158,7 @@ const EN_HB_SECTIONS = [
         { d: 'Step 6', t: 'The Chairman of the competent People’s Committee issues the decision recognising the winning bid. The deposit becomes a security deposit.' },
         { d: 'Step 7', t: 'Pay land use fees or rent as notified by the tax authority, within the deadline in the auction plan. If payment is not made in full on time, the recognition decision is cancelled and the deposit is forfeited.' },
         { d: 'Step 8', t: 'Receive the land allocation or lease decision; sign the land lease contract; receive the certificate and take over the site.' },
-        { d: 'Step 9', t: `Investment procedures: foreign investors and enterprises with more than 50% foreign ownership submit Form ${enHbForms(['I.1.5'])} and receive the IRC within ${enDaysBtn('<b>5 working days</b>', 'lc:irc')}. Then environmental, construction and fire-safety procedures (sections 3.8–3.10).` }
+        { d: 'Step 9', t: `Investment procedures: foreign investors and enterprises with more than 50% foreign ownership submit ${enHbForms(['I.1.5'])} and receive the IRC within ${enDaysBtn('<b>5 working days</b>', 'lc:irc')}. Then environmental, construction and fire-safety procedures (sections 3.8–3.10).` }
       ],
       legal: [enL('ldd125'), enL('ldg35'), enL('ldg38'), enL('ldg39'), enL('ldd229'), enL('nd102d55'), enL('nq254d4'), enL('nd102d54k3'), enL('nd96d38')],
       note: `<b>An auction fails</b> when only one person registers, only one attends, only one valid bid is made, or in other cases under the Law on Property Auction. Land that <b>fails twice for lack of bidders</b>: the People’s Committee gives ${enDaysBtn('30 days', 'lc:dgck')} of public notice; if one investor proposes a project, the land is allocated or leased without auction (investor approval procedure below); if two or more do, a new auction is held. Housing projects need only a zoning plan (or general or detailed plan) to be auctioned (Clause 5, Article 4, Resolution No. 254/2025/QH15). From 1 July 2027 the Land Law No. 47/2026/QH16 and the Law on Property Auction No. 29/2026/QH16 apply.`
@@ -7942,7 +8186,7 @@ const EN_HB_SECTIONS = [
         { d: 'Step 6', t: `The Chairman of the Provincial People’s Committee approves the result; the bid solicitor publishes it on the Network and notifies the bidders within ${enDaysBtn('5 working days', 'lc:dtkq')}.` },
         { d: 'Step 7', t: 'Negotiate, finalise and sign the project contract. Provide <b>contract performance security of 1%–3% of total investment</b> before or when the contract takes effect. Failing to negotiate, or refusing to finalise or sign the contract, means <b>losing the bid security</b>.' },
         { d: 'Step 8', t: 'Establish an economic organisation if proposed in the bid; foreign investors <b>must</b> do so to receive land. The economic organisation must be 100% owned by the winning investor (section 3.4).' },
-        { d: 'Step 9', t: `Investment procedures: where an IRC is required, submit Form ${enHbForms(['I.1.5'])}; the IRC is issued within ${enDaysBtn('<b>5 working days</b>', 'lc:irc')} (section 3.5).` },
+        { d: 'Step 9', t: `Investment procedures: where an IRC is required, submit ${enHbForms(['I.1.5'])}; the IRC is issued within ${enDaysBtn('<b>5 working days</b>', 'lc:irc')} (section 3.5).` },
         { d: 'Step 10', t: `Advance compensation, support and resettlement funds when requested: failing to advance the full amount within ${enDaysBtn('6 months', 'lc:dt36')} leads to cancellation of the winning result and loss of the performance security. The People’s Committee must complete compensation within ${enDaysBtn('36 months', 'lc:dt36')} (or as agreed in the contract) to allocate or lease the land (section 3.7).` }
       ],
       legal: [enL('ldd126'), enL('nd274d4'), enL('nd274d9'), enL('nd274d11k3'), enL('nd274d17'), enL('ldt49'), enL('ldt14'), enL('nd274d50'), enL('nd274d54'), enL('nd274d29'), enL('ldt75'), enL('nq254d4'), enL('nd96d38')],
@@ -8009,8 +8253,8 @@ const EN_HB_SECTIONS = [
   { id: 'hb-hoatdong', part: 'III', num: '3.12', title: 'Commencing operations: sector licences, tax and labour', html: s => `${enHbProc('6.1')}${enHbProc('6.2')}${s.nd === 'tn' ? '' : enHbProc('6.3', s.dd === 'kcn' ? 'kcn' : 'ngoai')}` },
   { id: 'hb-sau', part: 'III', num: '3.13', title: 'After licensing: reporting, adjustment, extension and termination', html: () => `${enHbProc('7.1')}
     <ul>
-      <li><b>Periodic reports</b> on the National Investment Information System: quarterly report (Form ${enHbForms(['I.3.1'])}), annual report (Form ${enHbForms(['I.3.2'])}); projects without an IRC report before implementation (Form ${enHbForms(['I.3.3'])}).</li>
-      <li><b>Project adjustment:</b> Form ${enHbForms(['I.1.8'])} (general); transfer of the project ${enHbForms(['I.1.8.a'])}; capital contribution with land use rights ${enHbForms(['I.1.8.e'])}; delayed land handover ${enHbForms(['I.1.6'])}; update of location after administrative reorganisation ${enHbForms(['I.1.7'])}.</li>
+      <li><b>Periodic reports</b> on the National Investment Information System: quarterly report (${enHbForms(['I.3.1'])}), annual report (${enHbForms(['I.3.2'])}); projects without an IRC report before implementation (${enHbForms(['I.3.3'])}).</li>
+      <li><b>Project adjustment:</b> ${enHbForms(['I.1.8'])} (general); transfer of the project ${enHbForms(['I.1.8.a'])}; capital contribution with land use rights ${enHbForms(['I.1.8.e'])}; delayed land handover ${enHbForms(['I.1.6'])}; update of location after administrative reorganisation ${enHbForms(['I.1.7'])}.</li>
       <li><b>Extension, suspension, termination:</b> ${enHbForms(['I.1.10', 'I.1.11', 'I.1.12'])}.</li>
     </ul>
     <div class="note"><b>Transitional note:</b> from 1 July 2027, adjustment and extension of projects using land follow the ${enDoc('luat-dat-dai-2026', 'Land Law 2026')} (extension of land use, handling of delayed projects); transfer of real estate projects follows the ${enDoc('luat-kd-bds-2026', 'Law on Real Estate Business 2026')} (the transferee commits to continue the approved project). From 1 July 2027, abandoned land is subject to non-agricultural land use tax of 0.2% and land used for the wrong purpose to 0.15% (Law No. 33/2026/QH16, as announced on its adoption). Reporting and adjustment forms remain those of Circular No. 55/2026/TT-BTC.</div>` },
@@ -8081,7 +8325,7 @@ function enHandbook() {
         <p>Procedures for implementing non-State-budget investment projects — legal documents updated to <b>${enDate(HB_UPDATED)}</b>. Click a legal reference to view the original Vietnamese text.</p>
         <div class="note">For reference only; this handbook does not replace the guidance of the competent authorities or the legal texts, and only the Vietnamese texts are legally authoritative. Upcoming changes: <b>Land Law No. 47/2026/QH16</b> effective 1 July 2027; <b>Law on Bidding No. 60/2026/QH16</b> effective 1 March 2027 (investor selection continues under the old law until before 1 July 2027); <b>Law No. 24/2026/QH16</b> amending the Law on Investment effective 1 March 2027; <b>Law No. 34/2026/QH16</b> further amending the Law on Investment effective 31 March 2027; <b>Law No. 42/2026/QH16</b> amending the Law on Fire Prevention effective 1 March 2027; <b>Law No. 46/2026/QH16</b> amending the Law on Environmental Protection effective 1 March 2027; <b>Law on Housing No. 56/2026/QH16</b> and <b>Law on Real Estate Business No. 48/2026/QH16</b> effective 1 July 2027. The procedures in this handbook follow the law currently in force.</div>
       </header>
-      ${plan.length ? `<section class="hb-plan"><h3>Action list for your project</h3><ol>${plan.map(r => `<li><a href="#en-${r.sec.id}" data-enhb-jump="en-${r.sec.id}">${r.sec.num}. ${r.sec.title}</a> ${EN_HB_TAG[r.ap]}${r.sec.time ? ` <span class="hb-muted">· ${r.sec.time}</span>` : ''}</li>`).join('')}</ol><p class="hb-muted">Based on your answers in “My handbook”. Many steps run in parallel; for steps marked “Depends”, check the conditions in each section.</p></section>` : ''}
+      ${plan.length ? `<section class="hb-plan"><h3>Action list for your project</h3><ol>${plan.map(r => `<li><a href="#en-${r.sec.id}" data-enhb-jump="en-${r.sec.id}">${r.sec.num}. ${r.sec.title}</a> ${EN_HB_TAG[r.ap]}${r.sec.time ? ` <span class="hb-muted">· ${r.sec.time}</span>` : ''}</li>`).join('')}</ol><p class="hb-muted">Based on your answers in “My handbook” (shared with the Dossier Builder). Many steps run in parallel; for steps marked “Depends”, check the conditions in each section.</p><p><button type="button" class="hb-print" data-en-go="dossier">Build the dossier for this project →</button></p></section>` : ''}
       ${q ? `<div class="hb-muted hb-found">Found <b>${shown.length}</b> section(s) containing “${enHbQuery.replace(/</g, '&lt;')}”.</div>` : ''}
       ${(() => { let lp = ''; return shown.map(r => { const p = r.sec.part !== lp ? `<h2 class="hb-part">${EN_HB_PART[r.sec.part]}</h2>` : ''; lp = r.sec.part; return `${p}<section class="hb-sec${r.ap === false ? ' hb-off' : ''}" id="en-${r.sec.id}"><h3><span class="hb-num">${r.sec.num}</span> ${r.sec.title} ${r.ap !== null && r.ap !== undefined ? EN_HB_TAG[r.ap] : ''}<button type="button" class="hb-link" data-enhb-copy="en-${r.sec.id}" title="Copy a link to this section">#</button></h3>${r.body}</section>`; }).join(''); })()}
     </div>
@@ -8092,9 +8336,9 @@ function enHbBind(el) {
   if (enHbQuery.trim()) hbHighlight(main, enHbQuery.trim());
   const s = el.querySelector('#enHbSearch');
   s.addEventListener('input', () => { enHbQuery = s.value; renderEn(); const n = document.getElementById('enHbSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); });
-  el.querySelectorAll('[data-enhb-q]').forEach(x => x.addEventListener('change', () => { enHbState[x.dataset.enhbQ] = x.value; if (!(enHbState.nd || enHbState.dd || enHbState.dat || enHbState.xd)) enHbState.only = false; renderEn(); }));
+  el.querySelectorAll('[data-enhb-q]').forEach(x => x.addEventListener('change', () => { hbToHs(x.dataset.enhbQ, x.value); if (!(enHbState.nd || enHbState.dd || enHbState.dat || enHbState.xd)) enHbState.only = false; renderEn(); }));
   const only = el.querySelector('#enHbOnly'); if (only) only.addEventListener('change', () => { enHbState.only = only.checked; renderEn(); });
-  const reset = el.querySelector('#enHbReset'); if (reset) reset.addEventListener('click', () => { enHbState = { nd: '', dd: '', dat: '', xd: '', only: false }; renderEn(); });
+  const reset = el.querySelector('#enHbReset'); if (reset) reset.addEventListener('click', () => { enHbState = { nd: '', dd: '', dat: '', xd: '', only: false }; hbState = Object.assign({}, enHbState); hbSave(); renderEn(); });
   el.querySelector('#enHbPrint').addEventListener('click', () => window.print());
   el.querySelectorAll('[data-enhb-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = document.getElementById(a.dataset.enhbJump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', location.search + '#' + a.dataset.enhbJump); }));
   el.querySelectorAll('[data-enhb-copy]').forEach(b => b.addEventListener('click', () => { const url = location.href.split('#')[0] + '#' + b.dataset.enhbCopy; history.replaceState(null, '', location.search + '#' + b.dataset.enhbCopy); try { navigator.clipboard.writeText(url); b.textContent = '✓'; setTimeout(() => { b.textContent = '#'; }, 1200); } catch (e) { } }));
@@ -8110,12 +8354,13 @@ function enHbBind(el) {
 
 function renderEn() {
   const el = document.getElementById('enView');
-  const body = { overview: enOverview, procedure: enProcedure, incentives: enIncentives, zones: enZones, legal: enLegal, handbook: enHandbook }[enTab]();
+  const body = { overview: enOverview, procedure: enProcedure, incentives: enIncentives, zones: enZones, legal: enLegal, handbook: enHandbook, dossier: () => '<div id="enHoso"></div>' }[enTab]();
   el.innerHTML = `
     <nav class="tabs en-tabs">${EN_TABS.map(t => `<button type="button" class="tab" data-en-tab="${t.v}" data-active="${enTab === t.v}">${t.l}</button>`).join('')}</nav>
     <div class="en-body">${body}</div>
-    <footer><div><b style="color:var(--text)">Disclaimer:</b> This English version is an informal summary prepared for reference by investors. It does not constitute legal advice or an official response from a State authority. In case of any discrepancy, the Vietnamese legal texts prevail. Investors should consult the competent authorities of Đồng Tháp Province before making investment decisions.</div><div>Last updated: 25 December 2026</div></footer>`;
+    <footer><div><b style="color:var(--text)">Disclaimer:</b> This English version is an informal summary prepared for reference by investors. It does not constitute legal advice or an official response from a State authority. In case of any discrepancy, the Vietnamese legal texts prevail. Investors should consult the competent authorities of Đồng Tháp Province before making investment decisions.</div><div>Last updated: 27 December 2026</div></footer>`;
   if (enTab === 'handbook') enHbBind(el);
+  if (enTab === 'dossier') { hsBindEl(el.querySelector('#enHoso')); renderHoso(); }
 }
 
 document.getElementById('enView').addEventListener('click', e => {
@@ -8141,7 +8386,7 @@ function setLang(lang) {
   document.getElementById('topEyebrow').textContent = en ? 'Investment promotion · Đồng Tháp Province' : 'Công cụ tra cứu · Xúc tiến đầu tư';
   document.getElementById('topTitle').textContent = en ? 'Investment Legal Guide' : 'Tra cứu Pháp luật Đầu tư';
   document.getElementById('topSub').textContent = en ? 'A concise guide to the Law on Investment 2025 and related regulations governing the preparation, licensing and implementation of investment projects in Đồng Tháp Province, Viet Nam.' : 'Tổng hợp nhanh Luật Đầu tư 2025 và các quy định liên quan đến chuẩn bị, cấp phép và triển khai dự án đầu tư tại Việt Nam.';
-  if (en) renderEn();
+  if (en) renderEn(); else renderHoso();
   try { localStorage.setItem('lang', lang); } catch (e) {}
   const u = new URL(location.href);
   if (en) u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
